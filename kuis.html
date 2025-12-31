@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Fluida Dinamis Super Seru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+        }
+      }
+
+      @keyframes slide-in-left {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slide-in-right {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes bounce-in {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-10px);
+        }
+        75% {
+          transform: translateX(10px);
+        }
+      }
+
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-100%) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes water-flow {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(300%);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+
+      .slide-in-left {
+        animation: slide-in-left 0.5s ease-out forwards;
+      }
+
+      .slide-in-right {
+        animation: slide-in-right 0.5s ease-out forwards;
+      }
+
+      .bounce-in {
+        animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+      }
+
+      .shake {
+        animation: shake 0.5s ease-in-out;
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        animation: confetti-fall 3s ease-out forwards;
+        pointer-events: none;
+        z-index: 1000;
+      }
+
+      .water-particle {
+        animation: water-flow 3s linear infinite;
+      }
+
+      .option-button {
+        transition: all 0.3s ease;
+        border: 3px solid transparent;
+      }
+
+      .option-button:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .option-button.correct {
+        border-color: #10b981;
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      }
+
+      .option-button.incorrect {
+        border-color: #ef4444;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      }
+
+      .match-item {
+        transition: all 0.3s ease;
+        cursor: grab;
+      }
+
+      .match-item:active {
+        cursor: grabbing;
+      }
+
+      .match-item.selected {
+        border-color: #3b82f6;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        transform: scale(1.05);
+      }
+
+      .match-item.matched {
+        border-color: #10b981;
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        opacity: 0.7;
+      }
+
+      .drop-zone {
+        transition: all 0.3s ease;
+        min-height: 60px;
+      }
+
+      .drop-zone.drag-over {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border-color: #3b82f6;
+        transform: scale(1.05);
+      }
+
+      .drop-zone.filled {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      }
+
+      .true-false-option {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .true-false-option:hover {
+        transform: scale(1.05);
+      }
+
+      .true-false-option.selected {
+        border-width: 4px;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .progress-bar {
+        transition: width 0.5s ease;
+      }
+
+      #quiz-screen:not(.hidden) ~ #back-btn {
+        display: none;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body class="h-full w-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 overflow-auto">
+    <div class="min-h-full w-full">
+      <!-- Header -->
+      <header class="gradient-bg text-white py-8 px-4 shadow-2xl">
+        <div class="max-w-5xl mx-auto text-center">
+          <div class="float-animation inline-block mb-4">
+            <svg width="80" height="80" viewbox="0 0 100 100" class="mx-auto">
+              <!-- Water Drop -->
+              <path d="M 50 20 Q 60 40, 60 55 Q 60 70, 50 75 Q 40 70, 40 55 Q 40 40, 50 20" fill="#60a5fa" opacity="0.8" />
+              <circle cx="50" cy="50" r="3" fill="#ffffff" />
+              <!-- Flow Lines -->
+              <path class="water-particle" d="M 10 50 L 30 50" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+              <path class="water-particle" d="M 70 50 L 90 50" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" opacity="0.6" style="animation-delay: 1s" />
+            </svg>
+          </div>
+          <h1 id="quiz-title" class="text-5xl font-bold mb-3 drop-shadow-lg">Quiz Fluida Dinamis Super Seru! 💧</h1>
+          <p id="welcome-message" class="text-xl opacity-95">3 Jenis Soal: Pilihan Ganda, Benar/Salah, dan Mencocokkan!</p>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Welcome Screen -->
+        <div class="fixed top-10 left-10 z-50">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+
+            <span>Kembali ke Beranda</span>
+          </a>
+        </div>
+        <div id="welcome-screen" class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Selamat Datang di Quiz Interaktif! 🎮</h2>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border-3 border-blue-300">
+                <div class="text-5xl mb-3">📝</div>
+                <h3 class="font-bold text-lg text-blue-900 mb-2">Pilihan Ganda</h3>
+                <p class="text-sm text-gray-700">Pilih jawaban yang paling tepat!</p>
+              </div>
+              <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border-3 border-green-300">
+                <div class="text-5xl mb-3">✅</div>
+                <h3 class="font-bold text-lg text-green-900 mb-2">Benar/Salah</h3>
+                <p class="text-sm text-gray-700">Tentukan pernyataan benar atau salah!</p>
+              </div>
+              <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border-3 border-purple-300">
+                <div class="text-5xl mb-3">🔗</div>
+                <h3 class="font-bold text-lg text-purple-900 mb-2">Mencocokkan</h3>
+                <p class="text-sm text-gray-700">Pasangkan item yang sesuai!</p>
+              </div>
+            </div>
+            <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+              <strong class="text-blue-600">20 Soal Menarik</strong> tentang aliran fluida, kontinuitas, dan Hukum Bernoulli.<br />
+              Setiap jawaban benar = <strong class="text-green-600">100 poin</strong>. Siap untuk tantangan? 🚀
+            </p>
+            <div class="mb-8 max-w-md mx-auto">
+              <label for="player-name" class="block text-left text-gray-700 font-semibold mb-3 text-lg"> Masukkan Namamu: </label>
+              <input
+                type="text"
+                id="player-name"
+                class="w-full p-4 border-3 border-blue-300 rounded-xl text-lg focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-200 transition-all"
+                placeholder="Contoh: Budi Santoso"
+                maxlength="50"
+              />
+            </div>
+            <button
+              id="start-button"
+              class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-12 py-4 rounded-xl text-xl font-bold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              disabled
+            >
+              🚀 Mulai Quiz Sekarang!
+            </button>
+          </div>
+        </div>
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+          <!-- Progress Bar -->
+          <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-gray-700 font-semibold text-lg"> Soal <span id="current-question-num" class="text-blue-600">1</span> dari <span id="total-questions" class="text-blue-600">20</span> </span>
+              <div class="flex gap-3">
+                <div class="bg-gradient-to-r from-green-400 to-green-500 text-white px-5 py-2 rounded-full font-bold text-lg">✅ <span id="correct-count">0</span></div>
+                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-5 py-2 rounded-full font-bold text-lg">🏆 <span id="current-score">0</span></div>
+              </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+              <div id="progress-bar" class="progress-bar bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+          <!-- Question Type Badge -->
+          <div class="mb-4 text-center"><span id="question-type-badge" class="inline-block px-6 py-2 rounded-full text-white font-bold text-sm"></span></div>
+          <!-- Question Container -->
+          <div id="question-container" class="bg-white rounded-2xl shadow-2xl p-8 mb-6"></div>
+        </div>
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+          <div class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+            <div class="text-center">
+              <div id="result-icon" class="text-8xl mb-6 bounce-in"></div>
+              <h2 id="result-title" class="text-4xl font-bold mb-4"></h2>
+              <p class="text-xl text-gray-700 mb-8">Kamu telah menyelesaikan semua soal! 🎉</p>
+              <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-8 mb-8">
+                <div class="grid md:grid-cols-4 gap-6">
+                  <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="text-blue-600 text-4xl mb-2">🏆</div>
+                    <div class="text-3xl font-bold text-gray-800" id="final-score">0</div>
+                    <div class="text-gray-600 mt-2">Total Skor</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="text-green-600 text-4xl mb-2">✅</div>
+                    <div class="text-3xl font-bold text-gray-800"><span id="correct-answers">0</span>/20</div>
+                    <div class="text-gray-600 mt-2">Benar</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="text-red-600 text-4xl mb-2">❌</div>
+                    <div class="text-3xl font-bold text-gray-800" id="wrong-answers">0</div>
+                    <div class="text-gray-600 mt-2">Salah</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="text-purple-600 text-4xl mb-2">📈</div>
+                    <div class="text-3xl font-bold text-gray-800" id="percentage-score">0%</div>
+                    <div class="text-gray-600 mt-2">Persentase</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 justify-center flex-wrap">
+                <button id="retry-button" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all shadow-lg">
+                  🔄 Coba Lagi
+                </button>
+                <button
+                  id="save-score-button"
+                  class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition-all shadow-lg"
+                >
+                  💾 Simpan Skor
+                </button>
+              </div>
+              <div id="save-message" class="hidden mt-4 p-4 rounded-xl font-semibold"></div>
+            </div>
+          </div>
+          <!-- Leaderboard -->
+          <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6 text-center flex items-center justify-center gap-3"><span>🏆</span> <span>Papan Peringkat Top 10</span> <span>🏆</span></h3>
+            <div id="leaderboard-container" class="space-y-3"></div>
+            <div id="leaderboard-empty" class="text-center text-gray-500 py-8 text-lg">Belum ada data peringkat. Jadilah yang pertama! 🚀</div>
+          </div>
+        </div>
+      </main>
+      <!-- Footer -->
+      <footer class="gradient-bg text-white py-6 px-4 mt-12">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="text-lg font-semibold">Quiz Fluida Dinamis Interaktif - Belajar Sambil Bermain! 💧</p>
+          <p class="text-sm opacity-80 mt-2">Tingkatkan pemahamanmu tentang fisika dengan cara yang menyenangkan! 🎯</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Quiz Data
+      const quizData = [
+        // PILIHAN GANDA (10 soal dari user)
+        {
+          type: "multiple-choice",
+          question: "Aliran disebut laminar jika fluida mengalir dengan cara...",
+          options: ["Berlapis dan rapi", "Berputar-putar", "Mendorong udara", "Mengalir ke atas"],
+          correct: 0,
+          explanation: "Aliran laminar adalah aliran fluida yang mengalir secara berlapis-lapis, teratur, dan rapi tanpa tercampur antar lapisan.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Aliran turbulen terjadi ketika fluida...",
+          options: ["Bergerak sangat pelan", "Mengalir dengan pola kacau dan banyak pusaran", "Tidak bergerak sama sekali", "Mengalir lurus tanpa hambatan"],
+          correct: 1,
+          explanation: "Aliran turbulen ditandai dengan pola aliran yang kacau, tidak teratur, dan terdapat banyak pusaran (vortex) serta pencampuran antar lapisan fluida.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Kecepatan aliran fluida artinya...",
+          options: ["Seberapa cepat fluida bergerak", "Berat fluida", "Warna fluida", "Tekanan fluida"],
+          correct: 0,
+          explanation: "Kecepatan aliran fluida menunjukkan seberapa cepat partikel fluida berpindah dari satu titik ke titik lain, diukur dalam satuan m/s.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Jika pipa diperbesar, kecepatan fluida biasanya...",
+          options: ["Naik", "Turun", "Hilang", "Tidak bisa dihitung"],
+          correct: 1,
+          explanation: "Menurut persamaan kontinuitas (A₁v₁ = A₂v₂), jika luas penampang pipa diperbesar, maka kecepatan fluida akan turun untuk menjaga debit aliran tetap konstan.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Jika pipa diperkecil, maka kecepatan fluida...",
+          options: ["Berkurang", "Bertambah", "Tidak berubah", "Menjadi nol"],
+          correct: 1,
+          explanation: "Saat luas penampang pipa mengecil, kecepatan fluida harus bertambah untuk mempertahankan debit aliran yang sama (A₁v₁ = A₂v₂).",
+        },
+        {
+          type: "multiple-choice",
+          question: "Menurut persamaan kontinuitas, luas penampang dan kecepatan...",
+          options: ["Saling bertambah", "Saling mengecil", "Saling berbanding terbalik", "Tidak berhubungan"],
+          correct: 2,
+          explanation: "Persamaan kontinuitas menyatakan A₁v₁ = A₂v₂, yang berarti luas penampang (A) dan kecepatan (v) berbanding terbalik. Saat A besar, v kecil, dan sebaliknya.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Tekanan dinamis muncul karena...",
+          options: ["Kecepatan fluida", "Massa fluida", "Temperatur fluida", "Bentuk wadah"],
+          correct: 0,
+          explanation: "Tekanan dinamis (½ρv²) timbul akibat kecepatan aliran fluida. Semakin cepat fluida bergerak, semakin besar tekanan dinamisnya.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Menurut Bernoulli, jika kecepatan fluida naik, tekanannya...",
+          options: ["Naik", "Turun", "Tetap", "Hilang"],
+          correct: 1,
+          explanation: "Hukum Bernoulli: P + ½ρv² = konstan. Jika kecepatan (v) naik, maka tekanan (P) harus turun agar jumlahnya tetap konstan.",
+        },
+        {
+          type: "multiple-choice",
+          question: "Pada pipa venturi, bagian yang menyempit membuat fluida...",
+          options: ["Lebih lambat", "Lebih cepat", "Berhenti", "Mendidih"],
+          correct: 1,
+          explanation: "Efek Venturi: saat fluida melewati bagian yang menyempit, kecepatan meningkat (sesuai persamaan kontinuitas) dan tekanan menurun (sesuai Bernoulli).",
+        },
+        {
+          type: "multiple-choice",
+          question: "Penyemprot parfum bekerja karena...",
+          options: ["Efek venturi", "Tekanan udara panas", "Hukum Newton", "Gaya gesek"],
+          correct: 0,
+          explanation: "Penyemprot parfum menggunakan efek Venturi: udara cepat melewati pipa sempit menciptakan tekanan rendah yang menghisap cairan parfum ke atas dan menyemprotkannya.",
+        },
+
+        // BENAR/SALAH (5 soal)
+        {
+          type: "true-false",
+          question: "Semakin besar luas penampang pipa, semakin cepat aliran fluida di dalamnya.",
+          correct: false,
+          explanation: "SALAH. Menurut persamaan kontinuitas, semakin besar luas penampang, semakin lambat kecepatan fluida (berbanding terbalik).",
+        },
+        {
+          type: "true-false",
+          question: "Tekanan statis adalah tekanan yang timbul akibat gerakan fluida.",
+          correct: false,
+          explanation: "SALAH. Tekanan statis adalah tekanan internal fluida yang tidak bergantung pada kecepatan aliran. Yang timbul dari gerakan adalah tekanan dinamis.",
+        },
+        {
+          type: "true-false",
+          question: "Hukum Bernoulli menyatakan bahwa tekanan total dalam fluida ideal adalah konstan.",
+          correct: true,
+          explanation: "BENAR. Hukum Bernoulli: P + ½ρv² + ρgh = konstan. Jumlah tekanan statis, dinamis, dan hidrostatik tetap konstan sepanjang garis alir.",
+        },
+        {
+          type: "true-false",
+          question: "Aliran turbulen lebih teratur dan rapi dibanding aliran laminar.",
+          correct: false,
+          explanation: "SALAH. Aliran laminar yang lebih teratur dan rapi. Aliran turbulen justru kacau dengan banyak pusaran.",
+        },
+        {
+          type: "true-false",
+          question: "Sayap pesawat menghasilkan gaya angkat karena perbedaan kecepatan udara di bagian atas dan bawah sayap.",
+          correct: true,
+          explanation: "BENAR. Udara bergerak lebih cepat di atas sayap, menciptakan tekanan lebih rendah. Perbedaan tekanan ini menghasilkan gaya angkat (sesuai prinsip Bernoulli).",
+        },
+
+        // MENCOCOKKAN (5 soal)
+        {
+          type: "matching",
+          question: "Cocokkan istilah dengan definisi yang tepat!",
+          pairs: [
+            { left: "Aliran Laminar", right: "Aliran berlapis dan teratur" },
+            { left: "Aliran Turbulen", right: "Aliran kacau dengan pusaran" },
+            { left: "Persamaan Kontinuitas", right: "A₁v₁ = A₂v₂" },
+            { left: "Hukum Bernoulli", right: "P + ½ρv² = konstan" },
+          ],
+          explanation: "Istilah-istilah dasar dalam fluida dinamis ini menggambarkan jenis aliran dan hukum-hukum yang mengaturnya.",
+        },
+        {
+          type: "matching",
+          question: "Pasangkan jenis tekanan dengan penjelasannya!",
+          pairs: [
+            { left: "Tekanan Statis", right: "Tekanan internal fluida" },
+            { left: "Tekanan Dinamis", right: "½ρv² (dari kecepatan)" },
+            { left: "Tekanan Total", right: "P₀ = P + ½ρv²" },
+            { left: "Tekanan Hidrostatik", right: "ρgh (dari ketinggian)" },
+          ],
+          explanation: "Berbagai jenis tekanan dalam fluida dinamis memiliki sumber dan rumus yang berbeda.",
+        },
+        {
+          type: "matching",
+          question: "Cocokkan aplikasi dengan prinsip fluida yang digunakan!",
+          pairs: [
+            { left: "Pipa Pitot", right: "Mengukur kecepatan fluida" },
+            { left: "Penyemprot Parfum", right: "Efek Venturi" },
+            { left: "Karburator", right: "Pencampuran udara-bahan bakar" },
+            { left: "Sayap Pesawat", right: "Gaya angkat Bernoulli" },
+          ],
+          explanation: "Prinsip fluida dinamis diterapkan dalam berbagai teknologi dan peralatan sehari-hari.",
+        },
+        {
+          type: "matching",
+          question: "Pasangkan besaran dengan satuannya dalam SI!",
+          pairs: [
+            { left: "Tekanan", right: "Pascal (Pa)" },
+            { left: "Kecepatan", right: "meter per sekon (m/s)" },
+            { left: "Massa Jenis", right: "kg/m³" },
+            { left: "Luas Penampang", right: "meter persegi (m²)" },
+          ],
+          explanation: "Setiap besaran fisika dalam fluida dinamis memiliki satuan SI yang standar.",
+        },
+        {
+          type: "matching",
+          question: "Cocokkan hubungan sebab-akibat dalam fluida dinamis!",
+          pairs: [
+            { left: "Pipa menyempit", right: "Kecepatan naik" },
+            { left: "Kecepatan naik", right: "Tekanan turun" },
+            { left: "Pipa melebar", right: "Kecepatan turun" },
+            { left: "Kecepatan turun", right: "Tekanan naik" },
+          ],
+          explanation: "Dalam fluida dinamis, perubahan dimensi pipa mempengaruhi kecepatan dan tekanan secara berkesinambungan.",
+        },
+      ];
+
+      // State
+      let currentQuestion = 0;
+      let score = 0;
+      let correctAnswers = 0;
+      let playerName = "";
+      let allScores = [];
+      let hasAnswered = false;
+
+      // Matching game state
+      let selectedLeftItem = null;
+      let matchedPairs = [];
+
+      // Default Config
+      const defaultConfig = {
+        quiz_title: "Quiz Fluida Dinamis Super Seru! 💧",
+        welcome_message: "3 Jenis Soal: Pilihan Ganda, Benar/Salah, dan Mencocokkan!",
+      };
+
+      // Element SDK Implementation
+      const elementApi = {
+        defaultConfig: defaultConfig,
+
+        onConfigChange: async (config) => {
+          const title = config.quiz_title || defaultConfig.quiz_title;
+          const welcome = config.welcome_message || defaultConfig.welcome_message;
+
+          const titleElement = document.getElementById("quiz-title");
+          const welcomeElement = document.getElementById("welcome-message");
+
+          if (titleElement) titleElement.textContent = title;
+          if (welcomeElement) welcomeElement.textContent = welcome;
+        },
+
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        }),
+
+        mapToEditPanelValues: (config) =>
+          new Map([
+            ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+            ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+          ]),
+      };
+
+      // Data SDK Implementation
+      const dataHandler = {
+        onDataChanged(data) {
+          allScores = data || [];
+          updateLeaderboard();
+        },
+      };
+
+      // Initialize SDKs
+      async function initializeApp() {
+        if (window.elementSdk) {
+          await window.elementSdk.init(elementApi);
+        }
+
+        if (window.dataSdk) {
+          const initResult = await window.dataSdk.init(dataHandler);
+          if (!initResult.isOk) {
+            console.error("Failed to initialize data SDK");
+          }
+        }
+      }
+
+      // DOM Elements
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const resultScreen = document.getElementById("result-screen");
+      const startButton = document.getElementById("start-button");
+      const playerNameInput = document.getElementById("player-name");
+      const retryButton = document.getElementById("retry-button");
+      const saveScoreButton = document.getElementById("save-score-button");
+      const backButton = document.getElementById("back-btn");
+
+      // Event Listeners
+      startButton.addEventListener("click", startQuiz);
+      retryButton.addEventListener("click", resetQuiz);
+      saveScoreButton.addEventListener("click", saveScore);
+
+      playerNameInput.addEventListener("input", () => {
+        startButton.disabled = playerNameInput.value.trim().length === 0;
+      });
+
+      function startQuiz() {
+        playerName = playerNameInput.value.trim();
+        if (!playerName) return;
+
+        welcomeScreen.classList.add("hidden");
+        quizScreen.classList.remove("hidden");
+
+        if (backButton) backButton.classList.add("hidden"); // ← INI
+
+        loadQuestion();
+      }
+
+      function loadQuestion() {
+        hasAnswered = false;
+        selectedLeftItem = null;
+        matchedPairs = [];
+
+        const question = quizData[currentQuestion];
+
+        // Update progress
+        document.getElementById("current-question-num").textContent = currentQuestion + 1;
+        document.getElementById("total-questions").textContent = quizData.length;
+        const progress = ((currentQuestion + 1) / quizData.length) * 100;
+        document.getElementById("progress-bar").style.width = progress + "%";
+
+        // Update score
+        document.getElementById("current-score").textContent = score;
+        document.getElementById("correct-count").textContent = correctAnswers;
+
+        // Update question type badge
+        const badge = document.getElementById("question-type-badge");
+        if (question.type === "multiple-choice") {
+          badge.textContent = "📝 PILIHAN GANDA";
+          badge.className = "inline-block px-6 py-2 rounded-full text-white font-bold text-sm bg-gradient-to-r from-blue-500 to-blue-600";
+        } else if (question.type === "true-false") {
+          badge.textContent = "✅ BENAR / SALAH";
+          badge.className = "inline-block px-6 py-2 rounded-full text-white font-bold text-sm bg-gradient-to-r from-green-500 to-green-600";
+        } else if (question.type === "matching") {
+          badge.textContent = "🔗 MENCOCOKKAN";
+          badge.className = "inline-block px-6 py-2 rounded-full text-white font-bold text-sm bg-gradient-to-r from-purple-500 to-purple-600";
+        }
+
+        // Load question based on type
+        const container = document.getElementById("question-container");
+        container.innerHTML = "";
+
+        if (question.type === "multiple-choice") {
+          loadMultipleChoice(question);
+        } else if (question.type === "true-false") {
+          loadTrueFalse(question);
+        } else if (question.type === "matching") {
+          loadMatching(question);
+        }
+      }
+
+      function loadMultipleChoice(question) {
+        const container = document.getElementById("question-container");
+
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "mb-8";
+        questionDiv.innerHTML = `<h3 class="text-2xl font-bold text-gray-800 leading-relaxed slide-in-left">${question.question}</h3>`;
+        container.appendChild(questionDiv);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "space-y-4";
+
+        question.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.className = "option-button w-full p-5 rounded-xl text-left bg-white border-3 border-gray-200 hover:border-blue-300 text-gray-800 font-semibold text-lg";
+          button.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold flex-shrink-0">
+                            ${String.fromCharCode(65 + index)}
+                        </div>
+                        <div class="flex-1">${option}</div>
+                    </div>
+                `;
+          button.addEventListener("click", () => selectMultipleChoice(index));
+          optionsDiv.appendChild(button);
+
+          setTimeout(() => {
+            button.classList.add("slide-in-left");
+          }, index * 100);
+        });
+
+        container.appendChild(optionsDiv);
+      }
+
+      function selectMultipleChoice(selectedIndex) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const question = quizData[currentQuestion];
+        const isCorrect = selectedIndex === question.correct;
+        const buttons = document.querySelectorAll(".option-button");
+
+        buttons.forEach((btn, index) => {
+          btn.disabled = true;
+
+          if (index === question.correct) {
+            btn.classList.add("correct");
+            btn.classList.add("bounce-in");
+          } else if (index === selectedIndex && !isCorrect) {
+            btn.classList.add("incorrect");
+            btn.classList.add("shake");
+          }
+        });
+
+        if (isCorrect) {
+          score += 100;
+          correctAnswers++;
+          document.getElementById("current-score").textContent = score;
+          document.getElementById("correct-count").textContent = correctAnswers;
+          createConfetti();
+        }
+
+        showFeedbackAndNext(isCorrect, question.explanation);
+      }
+
+      function loadTrueFalse(question) {
+        const container = document.getElementById("question-container");
+
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "mb-8 text-center";
+        questionDiv.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-800 leading-relaxed mb-8 slide-in-left">${question.question}</h3>
+                <p class="text-lg text-gray-600 mb-8">Pilih BENAR atau SALAH:</p>
+            `;
+        container.appendChild(questionDiv);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "grid md:grid-cols-2 gap-6 max-w-2xl mx-auto";
+
+        // TRUE button
+        const trueBtn = document.createElement("button");
+        trueBtn.className = "true-false-option bg-green-50 border-4 border-green-300 rounded-2xl p-8 hover:bg-green-100 transition-all";
+        trueBtn.innerHTML = `
+                <div class="text-6xl mb-4">✅</div>
+                <div class="text-2xl font-bold text-green-800">BENAR</div>
+            `;
+        trueBtn.addEventListener("click", () => selectTrueFalse(true));
+
+        // FALSE button
+        const falseBtn = document.createElement("button");
+        falseBtn.className = "true-false-option bg-red-50 border-4 border-red-300 rounded-2xl p-8 hover:bg-red-100 transition-all";
+        falseBtn.innerHTML = `
+                <div class="text-6xl mb-4">❌</div>
+                <div class="text-2xl font-bold text-red-800">SALAH</div>
+            `;
+        falseBtn.addEventListener("click", () => selectTrueFalse(false));
+
+        optionsDiv.appendChild(trueBtn);
+        optionsDiv.appendChild(falseBtn);
+
+        setTimeout(() => {
+          trueBtn.classList.add("slide-in-left");
+        }, 0);
+        setTimeout(() => {
+          falseBtn.classList.add("slide-in-right");
+        }, 100);
+
+        container.appendChild(optionsDiv);
+      }
+
+      function selectTrueFalse(selectedAnswer) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const question = quizData[currentQuestion];
+        const isCorrect = selectedAnswer === question.correct;
+        const buttons = document.querySelectorAll(".true-false-option");
+
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          const isTrue = btn.textContent.includes("BENAR");
+
+          if (isTrue === question.correct) {
+            btn.classList.remove("border-green-300", "border-red-300");
+            btn.classList.add("border-green-600", "bg-green-100");
+            btn.classList.add("bounce-in");
+          } else if (isTrue === selectedAnswer && !isCorrect) {
+            btn.classList.add("shake");
+          }
+        });
+
+        if (isCorrect) {
+          score += 100;
+          correctAnswers++;
+          document.getElementById("current-score").textContent = score;
+          document.getElementById("correct-count").textContent = correctAnswers;
+          createConfetti();
+        }
+
+        showFeedbackAndNext(isCorrect, question.explanation);
+      }
+
+      function loadMatching(question) {
+        const container = document.getElementById("question-container");
+
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "mb-8";
+        questionDiv.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-800 leading-relaxed mb-4 slide-in-left">${question.question}</h3>
+                <p class="text-gray-600 mb-6">Klik item di kolom kiri, lalu klik pasangannya di kolom kanan:</p>
+            `;
+        container.appendChild(questionDiv);
+
+        const matchingDiv = document.createElement("div");
+        matchingDiv.className = "grid md:grid-cols-2 gap-6";
+
+        // Left column
+        const leftCol = document.createElement("div");
+        leftCol.className = "space-y-3";
+        leftCol.innerHTML = '<h4 class="font-bold text-lg text-blue-900 mb-3">Kolom A:</h4>';
+
+        // Right column (shuffled)
+        const rightCol = document.createElement("div");
+        rightCol.className = "space-y-3";
+        rightCol.innerHTML = '<h4 class="font-bold text-lg text-green-900 mb-3">Kolom B:</h4>';
+
+        const shuffledRight = [...question.pairs].map((p) => p.right).sort(() => Math.random() - 0.5);
+
+        question.pairs.forEach((pair, index) => {
+          const leftItem = document.createElement("div");
+          leftItem.className = "match-item bg-blue-50 border-3 border-blue-300 rounded-xl p-4 font-semibold text-gray-800";
+          leftItem.textContent = pair.left;
+          leftItem.dataset.index = index;
+          leftItem.addEventListener("click", () => selectLeftItem(leftItem, index));
+          leftCol.appendChild(leftItem);
+
+          setTimeout(() => {
+            leftItem.classList.add("slide-in-left");
+          }, index * 100);
+        });
+
+        shuffledRight.forEach((rightText, index) => {
+          const rightItem = document.createElement("div");
+          rightItem.className = "match-item bg-green-50 border-3 border-green-300 rounded-xl p-4 font-semibold text-gray-800";
+          rightItem.textContent = rightText;
+          rightItem.dataset.text = rightText;
+          rightItem.addEventListener("click", () => selectRightItem(rightItem, rightText));
+          rightCol.appendChild(rightItem);
+
+          setTimeout(() => {
+            rightItem.classList.add("slide-in-right");
+          }, index * 100);
+        });
+
+        matchingDiv.appendChild(leftCol);
+        matchingDiv.appendChild(rightCol);
+        container.appendChild(matchingDiv);
+
+        // Check button
+        const checkBtn = document.createElement("button");
+        checkBtn.id = "check-matching-btn";
+        checkBtn.className =
+          "hidden mt-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all shadow-lg mx-auto block";
+        checkBtn.textContent = "✅ Periksa Jawaban";
+        checkBtn.addEventListener("click", checkMatching);
+        container.appendChild(checkBtn);
+      }
+
+      function selectLeftItem(element, index) {
+        if (hasAnswered) return;
+
+        document.querySelectorAll(".match-item").forEach((item) => {
+          if (item.dataset.index !== undefined) {
+            item.classList.remove("selected");
+          }
+        });
+
+        selectedLeftItem = { element, index };
+        element.classList.add("selected");
+      }
+
+      function selectRightItem(element, rightText) {
+        if (hasAnswered || !selectedLeftItem) return;
+
+        const question = quizData[currentQuestion];
+        const leftIndex = selectedLeftItem.index;
+        const correctRight = question.pairs[leftIndex].right;
+
+        matchedPairs.push({
+          leftIndex: leftIndex,
+          rightText: rightText,
+          isCorrect: rightText === correctRight,
+        });
+
+        selectedLeftItem.element.classList.remove("selected");
+        selectedLeftItem.element.classList.add("matched");
+        element.classList.add("matched");
+
+        selectedLeftItem = null;
+
+        if (matchedPairs.length === question.pairs.length) {
+          document.getElementById("check-matching-btn").classList.remove("hidden");
+          document.getElementById("check-matching-btn").classList.add("bounce-in");
+        }
+      }
+
+      function checkMatching() {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const question = quizData[currentQuestion];
+        const allCorrect = matchedPairs.every((pair) => pair.isCorrect);
+
+        const matchItems = document.querySelectorAll(".match-item");
+        matchItems.forEach((item) => {
+          item.style.pointerEvents = "none";
+        });
+
+        if (allCorrect) {
+          score += 100;
+          correctAnswers++;
+          document.getElementById("current-score").textContent = score;
+          document.getElementById("correct-count").textContent = correctAnswers;
+          createConfetti();
+
+          matchItems.forEach((item) => {
+            item.classList.remove("border-blue-300", "border-green-300");
+            item.classList.add("border-green-600");
+          });
+        } else {
+          matchItems.forEach((item) => {
+            if (item.classList.contains("matched")) {
+              item.classList.remove("border-blue-300", "border-green-300");
+              item.classList.add("border-red-600");
+            }
+          });
+        }
+
+        document.getElementById("check-matching-btn").classList.add("hidden");
+        showFeedbackAndNext(allCorrect, question.explanation);
+      }
+
+      function showFeedbackAndNext(isCorrect, explanation) {
+        const container = document.getElementById("question-container");
+
+        const feedbackDiv = document.createElement("div");
+        feedbackDiv.className = `mt-8 p-6 rounded-xl border-3 ${isCorrect ? "bg-green-50 border-green-500" : "bg-red-50 border-red-500"} bounce-in`;
+        feedbackDiv.innerHTML = `
+                <div class="flex items-start gap-4">
+                    <div class="text-4xl">${isCorrect ? "✅" : "❌"}</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-xl mb-2 ${isCorrect ? "text-green-800" : "text-red-800"}">
+                            ${isCorrect ? "Benar! Luar Biasa! 🎉" : "Kurang Tepat 😅"}
+                        </h4>
+                        <p class="text-gray-700 leading-relaxed">${explanation}</p>
+                    </div>
+                </div>
+            `;
+        container.appendChild(feedbackDiv);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className =
+          "mt-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-10 py-4 rounded-xl text-lg font-bold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all shadow-lg mx-auto block bounce-in";
+        nextBtn.textContent = currentQuestion < quizData.length - 1 ? "Soal Berikutnya →" : "Lihat Hasil 🏆";
+        nextBtn.addEventListener("click", nextQuestion);
+        container.appendChild(nextBtn);
+      }
+
+      function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      function showResults() {
+        quizScreen.classList.add("hidden");
+        resultScreen.classList.remove("hidden");
+
+        const percentage = Math.round((correctAnswers / quizData.length) * 100);
+        const wrongAnswers = quizData.length - correctAnswers;
+
+        document.getElementById("final-score").textContent = score;
+        document.getElementById("correct-answers").textContent = correctAnswers;
+        document.getElementById("wrong-answers").textContent = wrongAnswers;
+        document.getElementById("percentage-score").textContent = percentage + "%";
+
+        const resultIcon = document.getElementById("result-icon");
+        const resultTitle = document.getElementById("result-title");
+
+        if (percentage >= 90) {
+          resultIcon.textContent = "🏆";
+          resultTitle.textContent = "MASTER FLUIDA DINAMIS!";
+          resultTitle.className = "text-4xl font-bold mb-4 text-yellow-600";
+          createConfetti(60);
+        } else if (percentage >= 75) {
+          resultIcon.textContent = "🎉";
+          resultTitle.textContent = "Hebat Sekali!";
+          resultTitle.className = "text-4xl font-bold mb-4 text-green-600";
+          createConfetti(40);
+        } else if (percentage >= 60) {
+          resultIcon.textContent = "👍";
+          resultTitle.textContent = "Bagus!";
+          resultTitle.className = "text-4xl font-bold mb-4 text-blue-600";
+          createConfetti(20);
+        } else {
+          resultIcon.textContent = "💪";
+          resultTitle.textContent = "Terus Belajar!";
+          resultTitle.className = "text-4xl font-bold mb-4 text-orange-600";
+        }
+      }
+
+      async function saveScore() {
+        if (!window.dataSdk) return;
+
+        if (allScores.length >= 999) {
+          showSaveMessage("❌ Batas maksimal 999 data tercapai. Tidak dapat menyimpan skor baru.", false);
+          return;
+        }
+
+        saveScoreButton.disabled = true;
+        saveScoreButton.innerHTML = '<span class="animate-pulse">💾 Menyimpan...</span>';
+
+        const percentage = Math.round((correctAnswers / quizData.length) * 100);
+        const scoreData = {
+          player_name: playerName,
+          score: score,
+          total_questions: quizData.length,
+          percentage: percentage,
+          completed_at: new Date().toISOString(),
+        };
+
+        const result = await window.dataSdk.create(scoreData);
+
+        if (result.isOk) {
+          showSaveMessage("✅ Skor berhasil disimpan ke Canva Sheet!", true);
+        } else {
+          showSaveMessage("❌ Gagal menyimpan skor. Silakan coba lagi.", false);
+          saveScoreButton.disabled = false;
+          saveScoreButton.innerHTML = "💾 Simpan Skor";
+        }
+      }
+
+      function showSaveMessage(message, success) {
+        const saveMessage = document.getElementById("save-message");
+        saveMessage.textContent = message;
+        saveMessage.className = success ? "mt-4 p-4 bg-green-100 border-2 border-green-500 rounded-xl text-green-800 font-semibold" : "mt-4 p-4 bg-red-100 border-2 border-red-500 rounded-xl text-red-800 font-semibold";
+        saveMessage.classList.remove("hidden");
+        saveMessage.classList.add("bounce-in");
+      }
+
+      function updateLeaderboard() {
+        const container = document.getElementById("leaderboard-container");
+        const emptyMessage = document.getElementById("leaderboard-empty");
+
+        if (allScores.length === 0) {
+          container.innerHTML = "";
+          emptyMessage.classList.remove("hidden");
+          return;
+        }
+
+        emptyMessage.classList.add("hidden");
+
+        const sortedScores = [...allScores].sort((a, b) => b.score - a.score).slice(0, 10);
+
+        container.innerHTML = sortedScores
+          .map((item, index) => {
+            const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `${index + 1}.`;
+            const bgColor = index === 0 ? "from-yellow-100 to-yellow-200" : index === 1 ? "from-gray-100 to-gray-200" : index === 2 ? "from-orange-100 to-orange-200" : "from-blue-50 to-purple-50";
+
+            const date = new Date(item.completed_at);
+            const formattedDate = date.toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+
+            return `
+                    <div class="bg-gradient-to-r ${bgColor} rounded-xl p-5 shadow-md hover:shadow-xl transition-all transform hover:scale-102">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 flex-1">
+                                <div class="text-3xl font-bold w-12 text-center">${medal}</div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-lg text-gray-800">${item.player_name}</div>
+                                    <div class="text-sm text-gray-600">${formattedDate}</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">${item.score}</div>
+                                <div class="text-sm font-semibold ${item.percentage >= 80 ? "text-green-600" : "text-orange-600"}">${item.percentage}% • ${item.total_questions} soal</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function resetQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        correctAnswers = 0;
+        playerName = "";
+
+        resultScreen.classList.add("hidden");
+        welcomeScreen.classList.remove("hidden");
+
+        playerNameInput.value = "";
+        startButton.disabled = true;
+        saveScoreButton.disabled = false;
+        saveScoreButton.innerHTML = "💾 Simpan Skor";
+        document.getElementById("save-message").classList.add("hidden");
+      }
+
+      function createConfetti(count = 30) {
+        const colors = ["#ff6b6b", "#4ecdc4", "#45b7d1", "#f9ca24", "#6c5ce7", "#a29bfe", "#fd79a8", "#fdcb6e"];
+
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.top = "-20px";
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 0.3 + "s";
+            confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 4000);
+          }, i * 30);
+        }
+      }
+
+      // Initialize
+      initializeApp();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b008d742188d210',t:'MTc2NjA4MDc1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

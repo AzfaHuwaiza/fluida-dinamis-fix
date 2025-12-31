@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Debit Fluida Dinamis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      * {
+        font-family: "Nunito", sans-serif;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .tab-btn {
+        transition: all 0.25s ease;
+      }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        transform: translateY(-2px);
+      }
+      .tab-btn:not(.active):hover {
+        background: #e0f2fe;
+        transform: translateY(-1px);
+      }
+      .speed-bar {
+        transition: width 0.3s ease;
+      }
+      .data-box {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        border: 2px solid #7dd3fc;
+      }
+      .debit-box {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        border: 3px solid #4ade80;
+      }
+      @keyframes flowPulse {
+        0%,
+        100% {
+          opacity: 0.7;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .flow-active {
+        animation: flowPulse 1s ease-in-out infinite;
+      }
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.02);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .animate-in {
+        animation: bounceIn 0.4s ease-out;
+      }
+      .slider-track {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(to right, #bae6fd, #0ea5e9);
+      }
+      .slider-track::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0369a1, #0ea5e9);
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
+        border: 3px solid white;
+      }
+      .slider-track::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0369a1, #0ea5e9);
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
+        border: 3px solid white;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-br from-sky-50 via-white to-cyan-50 overflow-auto">
+    <div id="app-wrapper" class="w-full h-full min-h-full">
+      <div id="app-wrapper" class="w-full h-full min-h-full">
+      <div class="fixed top-7 left-7 z-50">
+        <a
+          href="aliran-fluida.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+
+          <span>Kembali</span>
+        </a>
+      </div>
+      <!-- Header -->
+      <header class="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-500 text-white py-5 px-4 shadow-xl">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 id="main-title" class="text-2xl md:text-3xl font-extrabold tracking-tight">💧 Simulasi Debit Fluida</h1>
+          <p class="text-sky-100 mt-1 text-sm md:text-base font-medium">Memahami Volume Fluida yang Mengalir per Satuan Waktu</p>
+        </div>
+      </header>
+      <!-- Navigation Tabs -->
+      <nav class="bg-white/90 backdrop-blur-sm shadow-md sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto flex gap-2 p-3">
+          <button id="tab-guide" class="tab-btn active flex-1 py-3 px-4 rounded-2xl font-bold text-sm md:text-base" onclick="showSection('guide')">📖 Panduan</button>
+          <button id="tab-simulation" class="tab-btn flex-1 py-3 px-4 rounded-2xl font-bold text-sm md:text-base bg-gray-100 text-gray-600" onclick="showSection('simulation')">🔬 Simulasi</button>
+          <button id="tab-conclusion" class="tab-btn flex-1 py-3 px-4 rounded-2xl font-bold text-sm md:text-base bg-gray-100 text-gray-600" onclick="showSection('conclusion')">📝 Kesimpulan</button>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="max-w-4xl mx-auto p-4 md:p-6">
+        <!-- Section 1: Panduan -->
+        <section id="section-guide" class="block">
+          <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border-2 border-sky-100">
+            <h2 id="guide-title" class="text-xl md:text-2xl font-extrabold text-sky-800 mb-6 flex items-center gap-3"><span class="bg-sky-100 p-3 rounded-2xl text-2xl">📖</span> Panduan Simulasi</h2>
+            <div class="space-y-5">
+              <!-- Apa itu Debit -->
+              <div class="bg-gradient-to-r from-sky-50 to-cyan-50 rounded-2xl p-5 border-l-4 border-sky-500">
+                <h3 class="font-bold text-sky-800 mb-3 text-lg flex items-center gap-2"><span class="text-2xl">💡</span> Apa itu Debit Fluida?</h3>
+                <p class="text-gray-700 leading-relaxed text-base"><strong>Debit</strong> adalah <span class="bg-yellow-200 px-1 rounded">banyaknya volume air (atau fluida lainnya) yang mengalir dalam waktu tertentu</span>.</p>
+                <div class="mt-4 bg-white rounded-xl p-4 text-center shadow-sm">
+                  <p class="text-gray-600 mb-2">Contoh sederhana:</p>
+                  <p class="text-lg text-sky-800">
+                    Jika <strong>100 cm³ air</strong> mengalir dalam <strong>1 detik</strong>,<br />
+                    maka debitnya = <strong class="text-2xl text-green-600">100 cm³/s</strong>
+                  </p>
+                </div>
+              </div>
+              <!-- Rumus -->
+              <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-2xl p-5 border-2 border-amber-300">
+                <h3 class="font-bold text-amber-800 mb-4 text-lg flex items-center gap-2"><span class="text-2xl">📐</span> Dua Rumus Debit</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="bg-white rounded-xl p-5 text-center shadow-md border-2 border-amber-200">
+                    <p class="text-4xl font-extrabold text-sky-700 mb-3">Q = V / t</p>
+                    <div class="text-left text-sm text-gray-600 space-y-1">
+                      <p>• <strong>Q</strong> = Debit (cm³/s)</p>
+                      <p>• <strong>V</strong> = Volume air (cm³)</p>
+                      <p>• <strong>t</strong> = Waktu (detik)</p>
+                    </div>
+                  </div>
+                  <div class="bg-white rounded-xl p-5 text-center shadow-md border-2 border-amber-200">
+                    <p class="text-4xl font-extrabold text-sky-700 mb-3">Q = A × v</p>
+                    <div class="text-left text-sm text-gray-600 space-y-1">
+                      <p>• <strong>Q</strong> = Debit (cm³/s)</p>
+                      <p>• <strong>A</strong> = Luas penampang (cm²)</p>
+                      <p>• <strong>v</strong> = Kecepatan (cm/s)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Yang Akan Diamati -->
+              <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-5 border-l-4 border-green-500">
+                <h3 class="font-bold text-green-800 mb-3 text-lg flex items-center gap-2"><span class="text-2xl">👀</span> Yang Akan Kamu Amati</h3>
+                <div class="grid md:grid-cols-2 gap-3">
+                  <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
+                    <span class="text-3xl">🔵</span>
+                    <div>
+                      <p class="font-bold text-gray-800">Pipa Lebar</p>
+                      <p class="text-sm text-gray-600">Air mengalir LAMBAT</p>
+                    </div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
+                    <span class="text-3xl">🔴</span>
+                    <div>
+                      <p class="font-bold text-gray-800">Pipa Sempit</p>
+                      <p class="text-sm text-gray-600">Air mengalir CEPAT</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 bg-white rounded-xl p-4 shadow-sm">
+                  <p class="text-center text-gray-700">
+                    <span class="text-2xl">✨</span> <strong>Fakta Menarik:</strong> Meskipun kecepatan berbeda, <br /><span class="text-green-600 font-bold text-lg">DEBIT SELALU SAMA</span> di semua bagian pipa!
+                  </p>
+                </div>
+              </div>
+              <!-- Cara Menggunakan -->
+              <div class="bg-gradient-to-r from-purple-50 to-violet-50 rounded-2xl p-5 border-l-4 border-purple-500">
+                <h3 class="font-bold text-purple-800 mb-3 text-lg flex items-center gap-2"><span class="text-2xl">🎮</span> Cara Menggunakan</h3>
+                <ol class="space-y-3">
+                  <li class="flex items-center gap-3 bg-white rounded-xl p-3 shadow-sm">
+                    <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0">1</span> <span>Buka tab <strong>"Simulasi"</strong></span>
+                  </li>
+                  <li class="flex items-center gap-3 bg-white rounded-xl p-3 shadow-sm">
+                    <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0">2</span> <span>Geser slider untuk mengubah <strong>ukuran pipa tengah</strong></span>
+                  </li>
+                  <li class="flex items-center gap-3 bg-white rounded-xl p-3 shadow-sm">
+                    <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0">3</span> <span>Tekan tombol <strong>"▶ Mulai"</strong></span>
+                  </li>
+                  <li class="flex items-center gap-3 bg-white rounded-xl p-3 shadow-sm">
+                    <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0">4</span> <span>Amati pergerakan partikel dan <strong>bandingkan kecepatannya</strong></span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Section 2: Simulasi -->
+        <section id="section-simulation" class="hidden">
+          <div class="bg-white rounded-3xl shadow-xl p-5 md:p-6 border-2 border-sky-100">
+            <h2 class="text-xl md:text-2xl font-extrabold text-sky-800 mb-5 flex items-center gap-3"><span class="bg-sky-100 p-3 rounded-2xl text-2xl">🔬</span> Simulasi Interaktif</h2>
+            <!-- Control Panel -->
+            <div class="bg-gradient-to-r from-slate-50 to-gray-100 rounded-2xl p-5 mb-5 border-2 border-slate-200">
+              <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <!-- Slider -->
+                <div class="flex-1">
+                  <label class="block text-sm font-bold text-gray-700 mb-2"> 📏 Ukuran Pipa Tengah: <span id="area-value" class="text-sky-600 text-lg">10</span> cm² </label>
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs text-gray-500 font-medium">Sempit</span> <input type="range" id="area-slider" min="4" max="20" value="10" class="slider-track flex-1 cursor-pointer" />
+                    <span class="text-xs text-gray-500 font-medium">Lebar</span>
+                  </div>
+                </div>
+                <!-- Buttons -->
+                <div class="flex gap-2">
+                  <button
+                    id="btn-start"
+                    onclick="toggleSimulation()"
+                    class="bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-200 flex items-center gap-2 text-lg"
+                  >
+                    <span id="btn-icon">▶</span> <span id="btn-text">Mulai</span>
+                  </button>
+                  <button onclick="resetSimulation()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-xl shadow-md transition-all duration-200">🔄</button>
+                </div>
+              </div>
+            </div>
+            <!-- Simulation Canvas -->
+            <div class="bg-gradient-to-b from-slate-100 to-slate-200 rounded-2xl p-4 mb-5 overflow-hidden border-2 border-slate-300">
+              <p class="text-center text-gray-600 font-medium mb-2">→ Arah Aliran Air →</p>
+              <div id="simulation-container" class="relative w-full" style="height: 180px">
+                <svg id="pipe-svg" viewbox="0 0 800 160" class="w-full h-full" preserveaspectratio="xMidYMid meet">
+                  <defs>
+                    <lineargradient id="pipeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #475569" />
+                      <stop offset="50%" style="stop-color: #64748b" />
+                      <stop offset="100%" style="stop-color: #475569" />
+                    </lineargradient>
+                    <lineargradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color: #38bdf8" />
+                      <stop offset="50%" style="stop-color: #0ea5e9" />
+                      <stop offset="100%" style="stop-color: #38bdf8" />
+                    </lineargradient>
+                  </defs>
+                  <!-- Background -->
+                  <rect width="800" height="160" fill="#e2e8f0" rx="8" />
+                  <!-- Labels above pipes -->
+                  <text x="100" y="20" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="700">PIPA LEBAR</text>
+                  <text x="400" y="20" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="700" id="center-label">PIPA TENGAH</text>
+                  <text x="700" y="20" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="700">PIPA LEBAR</text>
+                  <!-- Left wide section -->
+                  <rect x="0" y="35" width="200" height="90" fill="url(#pipeGrad)" rx="6" />
+                  <rect id="water-left" x="8" y="43" width="184" height="74" fill="url(#waterGrad)" opacity="0.8" rx="4" />
+                  <!-- Center adjustable section -->
+                  <path id="pipe-center-wall" d="M 200 35 L 280 55 L 520 55 L 600 35 L 600 125 L 520 105 L 280 105 L 200 125 Z" fill="url(#pipeGrad)" />
+                  <path id="water-center" d="M 208 43 L 283 60 L 517 60 L 592 43 L 592 117 L 517 100 L 283 100 L 208 117 Z" fill="url(#waterGrad)" opacity="0.8" />
+                  <!-- Right wide section -->
+                  <rect x="600" y="35" width="200" height="90" fill="url(#pipeGrad)" rx="6" />
+                  <rect id="water-right" x="608" y="43" width="184" height="74" fill="url(#waterGrad)" opacity="0.8" rx="4" />
+                  <!-- Speed indicators -->
+                  <g id="speed-arrows">
+                    <!-- Left - slow -->
+                    <g transform="translate(100, 80)">
+                      <rect x="-15" y="-4" width="30" height="8" fill="#22c55e" rx="2" />
+                      <polygon points="20,-8 20,8 32,0" fill="#22c55e" />
+                    </g>
+                    <!-- Center - fast -->
+                    <g id="center-arrow" transform="translate(400, 80)">
+                      <rect x="-30" y="-5" width="60" height="10" fill="#ef4444" rx="2" />
+                      <polygon points="35,-10 35,10 50,0" fill="#ef4444" />
+                    </g>
+                    <!-- Right - slow -->
+                    <g transform="translate(700, 80)">
+                      <rect x="-15" y="-4" width="30" height="8" fill="#22c55e" rx="2" />
+                      <polygon points="20,-8 20,8 32,0" fill="#22c55e" />
+                    </g>
+                  </g>
+                  <!-- Speed labels below -->
+                  <text x="100" y="148" text-anchor="middle" fill="#16a34a" font-size="13" font-weight="700">🐢 Lambat</text>
+                  <text x="400" y="148" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700" id="center-speed-label">🐇 Cepat</text>
+                  <text x="700" y="148" text-anchor="middle" fill="#16a34a" font-size="13" font-weight="700">🐢 Lambat</text></svg
+                ><!-- Particle Container -->
+                <div id="particle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+              </div>
+            </div>
+            <!-- Speed Comparison Visual -->
+            <div class="bg-slate-50 rounded-2xl p-4 mb-5 border-2 border-slate-200">
+              <h3 class="font-bold text-slate-700 mb-3 text-center">📊 Perbandingan Kecepatan Aliran</h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="text-center">
+                  <p class="text-sm font-medium text-gray-600 mb-2">Pipa Lebar</p>
+                  <div class="bg-gray-200 rounded-full h-6 overflow-hidden">
+                    <div class="speed-bar bg-green-500 h-full rounded-full" style="width: 25%"></div>
+                  </div>
+                  <p id="v1-bar-value" class="text-sm font-bold text-green-600 mt-1">5 cm/s</p>
+                </div>
+                <div class="text-center">
+                  <p class="text-sm font-medium text-gray-600 mb-2">Pipa Tengah</p>
+                  <div class="bg-gray-200 rounded-full h-6 overflow-hidden">
+                    <div id="v2-bar" class="speed-bar bg-red-500 h-full rounded-full" style="width: 50%"></div>
+                  </div>
+                  <p id="v2-bar-value" class="text-sm font-bold text-red-600 mt-1">10 cm/s</p>
+                </div>
+                <div class="text-center">
+                  <p class="text-sm font-medium text-gray-600 mb-2">Pipa Lebar</p>
+                  <div class="bg-gray-200 rounded-full h-6 overflow-hidden">
+                    <div class="speed-bar bg-green-500 h-full rounded-full" style="width: 25%"></div>
+                  </div>
+                  <p id="v3-bar-value" class="text-sm font-bold text-green-600 mt-1">5 cm/s</p>
+                </div>
+              </div>
+            </div>
+            <!-- Data Cards -->
+            <div class="grid md:grid-cols-3 gap-4 mb-5">
+              <!-- Pipa Lebar Kiri -->
+              <div class="data-box rounded-2xl p-4">
+                <h4 class="font-bold text-sky-700 mb-3 text-center border-b-2 border-sky-200 pb-2">🔵 Pipa Lebar</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Luas (A):</span> <span class="font-bold text-gray-800 text-lg">20 cm²</span></div>
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Kecepatan (v):</span> <span id="v1-display" class="font-bold text-green-600 text-lg">5 cm/s</span></div>
+                  <div class="bg-green-100 rounded-lg p-2 text-center mt-2">
+                    <span class="text-gray-600 text-xs">Q = A × v</span>
+                    <p class="font-bold text-green-700 text-xl">100 cm³/s</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Pipa Tengah -->
+              <div class="data-box rounded-2xl p-4 ring-2 ring-amber-400">
+                <h4 class="font-bold text-amber-700 mb-3 text-center border-b-2 border-amber-200 pb-2">🟡 Pipa Tengah (Variabel)</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Luas (A):</span> <span id="a2-display" class="font-bold text-amber-600 text-lg">10 cm²</span></div>
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Kecepatan (v):</span> <span id="v2-display" class="font-bold text-red-600 text-lg">10 cm/s</span></div>
+                  <div class="bg-green-100 rounded-lg p-2 text-center mt-2">
+                    <span class="text-gray-600 text-xs">Q = A × v</span>
+                    <p id="q2-display" class="font-bold text-green-700 text-xl">100 cm³/s</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Pipa Lebar Kanan -->
+              <div class="data-box rounded-2xl p-4">
+                <h4 class="font-bold text-sky-700 mb-3 text-center border-b-2 border-sky-200 pb-2">🔵 Pipa Lebar</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Luas (A):</span> <span class="font-bold text-gray-800 text-lg">20 cm²</span></div>
+                  <div class="flex justify-between items-center bg-white rounded-lg p-2"><span class="text-gray-600">Kecepatan (v):</span> <span id="v3-display" class="font-bold text-green-600 text-lg">5 cm/s</span></div>
+                  <div class="bg-green-100 rounded-lg p-2 text-center mt-2">
+                    <span class="text-gray-600 text-xs">Q = A × v</span>
+                    <p class="font-bold text-green-700 text-xl">100 cm³/s</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Timer & Volume -->
+            <div class="bg-slate-100 rounded-2xl p-4 mb-5 border-2 border-slate-200">
+              <h3 class="font-bold text-slate-700 mb-3 text-center">⏱️ Pengukuran Volume &amp; Waktu</h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                  <p class="text-gray-500 text-xs mb-1">Waktu Berjalan</p>
+                  <p id="time-display" class="text-2xl md:text-3xl font-extrabold text-sky-700">0.0 s</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                  <p class="text-gray-500 text-xs mb-1">Volume Teralir</p>
+                  <p id="volume-display" class="text-2xl md:text-3xl font-extrabold text-sky-700">0 cm³</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                  <p class="text-gray-500 text-xs mb-1">Q = V ÷ t</p>
+                  <p id="qt-display" class="text-2xl md:text-3xl font-extrabold text-sky-700">—</p>
+                </div>
+              </div>
+            </div>
+            <!-- Final Result Box -->
+            <div class="debit-box rounded-2xl p-5 animate-in">
+              <h4 class="font-bold text-green-800 mb-3 text-center flex items-center justify-center gap-2 text-lg"><span class="text-2xl">✅</span> HASIL PENGAMATAN</h4>
+              <div class="bg-white rounded-xl p-4 text-center shadow-inner">
+                <p class="text-gray-600 mb-2">Debit fluida di SEMUA bagian pipa:</p>
+                <p id="final-debit" class="text-4xl md:text-5xl font-extrabold text-green-600">Q = 100 cm³/s</p>
+                <p class="text-sm text-gray-500 mt-3 bg-green-50 rounded-lg p-2">💡 Meskipun kecepatan berbeda-beda, <strong>DEBIT SELALU SAMA</strong> di sepanjang pipa!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Section 3: Kesimpulan -->
+        <section id="section-conclusion" class="hidden">
+          <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border-2 border-sky-100">
+            <h2 id="conclusion-title" class="text-xl md:text-2xl font-extrabold text-sky-800 mb-6 flex items-center gap-3"><span class="bg-sky-100 p-3 rounded-2xl text-2xl">📝</span> Kesimpulan</h2>
+            <div class="space-y-5">
+              <!-- Main Points -->
+              <div class="bg-gradient-to-r from-sky-600 to-cyan-600 rounded-2xl p-6 text-white">
+                <h3 class="font-bold text-xl mb-4 text-center">🎯 Yang Sudah Kita Pelajari</h3>
+                <div class="space-y-4">
+                  <div class="flex items-start gap-4 bg-white/10 rounded-xl p-4">
+                    <span class="text-3xl">1️⃣</span>
+                    <div>
+                      <p class="font-bold text-lg">Debit = Volume ÷ Waktu</p>
+                      <p class="text-sky-100">Debit menyatakan seberapa banyak air yang mengalir setiap detiknya.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4 bg-white/10 rounded-xl p-4">
+                    <span class="text-3xl">2️⃣</span>
+                    <div>
+                      <p class="font-bold text-lg">Debit = Luas × Kecepatan</p>
+                      <p class="text-sky-100">Debit juga bisa dihitung dari luas penampang pipa dikali kecepatan aliran.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4 bg-white/10 rounded-xl p-4">
+                    <span class="text-3xl">3️⃣</span>
+                    <div>
+                      <p class="font-bold text-lg">Debit Selalu Tetap!</p>
+                      <p class="text-sky-100">Pada aliran tunak, debit sama di semua bagian pipa meskipun ukuran pipa berbeda.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Visual Comparison -->
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-5 border-2 border-red-200">
+                  <div class="text-center mb-3">
+                    <span class="text-4xl">🔴</span>
+                    <h4 class="font-bold text-red-700 text-lg">Pipa Sempit</h4>
+                  </div>
+                  <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-center gap-2"><span class="text-red-500">▸</span> Luas penampang <strong>KECIL</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-red-500">▸</span> Kecepatan aliran <strong>BESAR</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Debit tetap <strong>SAMA</strong></li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-5 border-2 border-green-200">
+                  <div class="text-center mb-3">
+                    <span class="text-4xl">🟢</span>
+                    <h4 class="font-bold text-green-700 text-lg">Pipa Lebar</h4>
+                  </div>
+                  <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-center gap-2"><span class="text-green-500">▸</span> Luas penampang <strong>BESAR</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">▸</span> Kecepatan aliran <strong>KECIL</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Debit tetap <strong>SAMA</strong></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Key Formula -->
+              <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-2xl p-5 border-2 border-amber-300">
+                <h4 class="font-bold text-amber-800 mb-3 text-center text-lg">🔑 Rumus Kunci</h4>
+                <div class="bg-white rounded-xl p-5 text-center shadow-md">
+                  <p class="text-3xl md:text-4xl font-extrabold text-sky-700 mb-3">A₁ × v₁ = A₂ × v₂ = Q</p>
+                  <p class="text-gray-600">Debit di titik 1 = Debit di titik 2 = <strong>Selalu Konstan</strong></p>
+                </div>
+              </div>
+              <!-- Real Life Examples -->
+              <div class="bg-slate-50 rounded-2xl p-5">
+                <h4 class="font-bold text-slate-800 mb-4 text-center flex items-center justify-center gap-2"><span class="text-2xl">🌍</span> Contoh dalam Kehidupan</h4>
+                <div class="grid md:grid-cols-3 gap-3">
+                  <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-200">
+                    <span class="text-4xl mb-2 block">🚿</span>
+                    <p class="text-sm text-gray-700">Menekan ujung selang membuat air <strong>menyemprot lebih kencang</strong></p>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-200">
+                    <span class="text-4xl mb-2 block">🏞️</span>
+                    <p class="text-sm text-gray-700">Air sungai <strong>mengalir deras</strong> di bagian yang menyempit</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-200">
+                    <span class="text-4xl mb-2 block">🩸</span>
+                    <p class="text-sm text-gray-700">Darah mengalir <strong>lebih cepat</strong> di pembuluh darah kecil</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-slate-800 text-slate-300 py-4 px-6 mt-6">
+        <div class="max-w-4xl mx-auto text-center text-sm">
+          <p class="font-medium">Media Pembelajaran Fisika — Simulasi Debit Fluida</p>
+          <p class="text-slate-500 mt-1">Tingkat SMA • Fluida Dinamis</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        main_title: "Simulasi Debit Fluida",
+        guide_title: "Panduan Simulasi",
+        conclusion_title: "Kesimpulan",
+        background_color: "#f0f9ff",
+        header_color: "#0369a1",
+        text_color: "#0c4a6e",
+        accent_color: "#0ea5e9",
+        surface_color: "#ffffff",
+      };
+
+      // Constants
+      const BASE_DEBIT = 100;
+      const FIXED_AREA = 20;
+      const FIXED_VELOCITY = 5;
+
+      // State
+      let isRunning = false;
+      let animationFrameId = null;
+      let particles = [];
+      let elapsedTime = 0;
+      let lastTimestamp = 0;
+      let currentArea = 10;
+
+      function calculateVelocity(area) {
+        return BASE_DEBIT / area;
+      }
+
+      // Particle class
+      class Particle {
+        constructor(container) {
+          this.container = container;
+          this.reset();
+          this.createElement();
+        }
+
+        reset() {
+          this.x = Math.random() * 30;
+          this.baseY = 0.25 + Math.random() * 0.5;
+          this.size = 8 + Math.random() * 6;
+          this.opacity = 0.7 + Math.random() * 0.3;
+        }
+
+        createElement() {
+          this.element = document.createElement("div");
+          this.element.className = "particle";
+          this.element.style.width = this.size + "px";
+          this.element.style.height = this.size + "px";
+          this.element.style.background = "radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7)";
+          this.element.style.boxShadow = "0 0 6px rgba(14, 165, 233, 0.6)";
+          this.container.appendChild(this.element);
+        }
+
+        getSpeed() {
+          if (this.x < 200) return FIXED_VELOCITY * 0.5;
+          else if (this.x < 280) {
+            const progress = (this.x - 200) / 80;
+            const v2 = calculateVelocity(currentArea);
+            return (FIXED_VELOCITY + progress * (v2 - FIXED_VELOCITY)) * 0.5;
+          } else if (this.x < 520) return calculateVelocity(currentArea) * 0.5;
+          else if (this.x < 600) {
+            const progress = (this.x - 520) / 80;
+            const v2 = calculateVelocity(currentArea);
+            return (v2 - progress * (v2 - FIXED_VELOCITY)) * 0.5;
+          } else return FIXED_VELOCITY * 0.5;
+        }
+
+        getYBounds() {
+          const centerY = 80;
+          const wideHalfHeight = 34;
+          const variableHalfHeight = (currentArea / FIXED_AREA) * wideHalfHeight;
+
+          if (this.x < 200) return { center: centerY, halfHeight: wideHalfHeight };
+          else if (this.x < 280) {
+            const progress = (this.x - 200) / 80;
+            return { center: centerY, halfHeight: wideHalfHeight - progress * (wideHalfHeight - variableHalfHeight) };
+          } else if (this.x < 520) return { center: centerY, halfHeight: variableHalfHeight };
+          else if (this.x < 600) {
+            const progress = (this.x - 520) / 80;
+            return { center: centerY, halfHeight: variableHalfHeight + progress * (wideHalfHeight - variableHalfHeight) };
+          } else return { center: centerY, halfHeight: wideHalfHeight };
+        }
+
+        update() {
+          this.x += this.getSpeed();
+          if (this.x > 800) this.reset();
+
+          const bounds = this.getYBounds();
+          const y = bounds.center + (this.baseY - 0.5) * 2 * bounds.halfHeight;
+
+          const rect = this.container.getBoundingClientRect();
+          const scaleX = rect.width / 800;
+          const scaleY = rect.height / 160;
+
+          this.element.style.left = this.x * scaleX + "px";
+          this.element.style.top = y * scaleY + "px";
+          this.element.style.opacity = this.opacity;
+        }
+
+        destroy() {
+          if (this.element?.parentNode) this.element.remove();
+        }
+      }
+
+      function updatePipeVisualization() {
+        const ratio = currentArea / FIXED_AREA;
+        const centerY = 80;
+        const wideHalf = 45;
+        const varHalf = wideHalf * ratio;
+
+        const topY = centerY - varHalf;
+        const bottomY = centerY + varHalf;
+
+        document.getElementById("pipe-center-wall").setAttribute("d", `M 200 35 L 280 ${topY - 5} L 520 ${topY - 5} L 600 35 L 600 125 L 520 ${bottomY + 5} L 280 ${bottomY + 5} L 200 125 Z`);
+        document.getElementById("water-center").setAttribute("d", `M 208 43 L 283 ${topY} L 517 ${topY} L 592 43 L 592 117 L 517 ${bottomY} L 283 ${bottomY} L 208 117 Z`);
+
+        // Update center arrow size based on velocity
+        const v2 = calculateVelocity(currentArea);
+        const arrowScale = Math.min(v2 / 10, 2.5);
+        document.getElementById("center-arrow").setAttribute("transform", `translate(400, 80) scale(${arrowScale}, 1)`);
+
+        // Update label
+        const labelText = currentArea < 10 ? "PIPA SEMPIT" : currentArea > 15 ? "PIPA LEBAR" : "PIPA TENGAH";
+        document.getElementById("center-label").textContent = labelText;
+
+        // Update speed label
+        const speedLabel = v2 > 12 ? "🐇🐇 Sangat Cepat" : v2 > 8 ? "🐇 Cepat" : v2 > 6 ? "🚶 Sedang" : "🐢 Lambat";
+        document.getElementById("center-speed-label").textContent = speedLabel;
+      }
+
+      function updateDataDisplays() {
+        const v2 = calculateVelocity(currentArea);
+
+        document.getElementById("a2-display").textContent = currentArea + " cm²";
+        document.getElementById("v2-display").textContent = v2.toFixed(1) + " cm/s";
+        document.getElementById("q2-display").textContent = BASE_DEBIT + " cm³/s";
+
+        // Update speed bar
+        const barWidth = Math.min((v2 / 25) * 100, 100);
+        document.getElementById("v2-bar").style.width = barWidth + "%";
+        document.getElementById("v2-bar-value").textContent = v2.toFixed(1) + " cm/s";
+
+        // Color based on speed
+        const bar = document.getElementById("v2-bar");
+        if (v2 > 15) {
+          bar.className = "speed-bar bg-red-600 h-full rounded-full";
+        } else if (v2 > 8) {
+          bar.className = "speed-bar bg-orange-500 h-full rounded-full";
+        } else {
+          bar.className = "speed-bar bg-yellow-500 h-full rounded-full";
+        }
+      }
+
+      function updateTimeVolume() {
+        // Pastikan elapsedTime adalah angka valid
+        if (isNaN(elapsedTime) || elapsedTime === undefined) {
+          elapsedTime = 0;
+        }
+
+        const time = elapsedTime.toFixed(1);
+        const volume = Math.round(BASE_DEBIT * elapsedTime);
+
+        document.getElementById("time-display").textContent = time + " s";
+        document.getElementById("volume-display").textContent = volume + " cm³";
+
+        if (elapsedTime > 0.5) {
+          const calculatedQ = volume / elapsedTime;
+          if (!isNaN(calculatedQ) && isFinite(calculatedQ)) {
+            document.getElementById("qt-display").textContent = calculatedQ.toFixed(0) + " cm³/s";
+          } else {
+            document.getElementById("qt-display").textContent = "—";
+          }
+        } else {
+          document.getElementById("qt-display").textContent = "—";
+        }
+      }
+
+      function showSection(section) {
+        ["guide", "simulation", "conclusion"].forEach((s) => {
+          document.getElementById("section-" + s).classList.add("hidden");
+          const tab = document.getElementById("tab-" + s);
+          tab.classList.remove("active");
+          tab.classList.add("bg-gray-100", "text-gray-600");
+        });
+
+        document.getElementById("section-" + section).classList.remove("hidden");
+        const activeTab = document.getElementById("tab-" + section);
+        activeTab.classList.add("active");
+        activeTab.classList.remove("bg-gray-100", "text-gray-600");
+      }
+
+      function toggleSimulation() {
+        isRunning ? stopSimulation() : startSimulation();
+      }
+
+      function startSimulation() {
+        isRunning = true;
+        lastTimestamp = performance.now();
+
+        document.getElementById("btn-icon").textContent = "⏸";
+        document.getElementById("btn-text").textContent = "Jeda";
+        document.getElementById("btn-start").classList.add("from-amber-500", "to-orange-500");
+        document.getElementById("btn-start").classList.remove("from-sky-500", "to-cyan-500");
+
+        if (particles.length === 0) {
+          const container = document.getElementById("particle-container");
+          for (let i = 0; i < 35; i++) {
+            const p = new Particle(container);
+            p.x = Math.random() * 800;
+            particles.push(p);
+          }
+        }
+        animate();
+      }
+
+      function stopSimulation() {
+        isRunning = false;
+        document.getElementById("btn-icon").textContent = "▶";
+        document.getElementById("btn-text").textContent = "Lanjut";
+        document.getElementById("btn-start").classList.remove("from-amber-500", "to-orange-500");
+        document.getElementById("btn-start").classList.add("from-sky-500", "to-cyan-500");
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      }
+
+      function resetSimulation() {
+        stopSimulation();
+        particles.forEach((p) => p.destroy());
+        particles = [];
+        elapsedTime = 0;
+        updateTimeVolume();
+        document.getElementById("btn-text").textContent = "Mulai";
+      }
+
+      function animate(timestamp) {
+        if (!isRunning) return;
+
+        // Pastikan timestamp valid
+        if (!timestamp || isNaN(timestamp)) {
+          animationFrameId = requestAnimationFrame(animate);
+          return;
+        }
+
+        // Hitung delta time dengan validasi
+        let delta = 0;
+        if (lastTimestamp > 0) {
+          delta = (timestamp - lastTimestamp) / 1000;
+          // Batasi delta agar tidak terlalu besar (misal saat tab tidak aktif)
+          if (delta > 0.1) delta = 0.1;
+          if (delta < 0 || isNaN(delta)) delta = 0;
+        }
+        lastTimestamp = timestamp;
+        elapsedTime += delta;
+
+        updateTimeVolume();
+        particles.forEach((p) => p.update());
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      document.getElementById("area-slider").addEventListener("input", function (e) {
+        currentArea = parseInt(e.target.value);
+        document.getElementById("area-value").textContent = currentArea;
+        updatePipeVisualization();
+        updateDataDisplays();
+      });
+
+      // Initialize
+      updatePipeVisualization();
+      updateDataDisplays();
+      updateTimeVolume();
+
+      // Element SDK
+      async function onConfigChange(config) {
+        document.getElementById("main-title").textContent = config.main_title || defaultConfig.main_title;
+        document.getElementById("guide-title").innerHTML = `<span class="bg-sky-100 p-3 rounded-2xl text-2xl">📖</span> ${config.guide_title || defaultConfig.guide_title}`;
+        document.getElementById("conclusion-title").innerHTML = `<span class="bg-sky-100 p-3 rounded-2xl text-2xl">📝</span> ${config.conclusion_title || defaultConfig.conclusion_title}`;
+
+        const bgColor = config.background_color || defaultConfig.background_color;
+        const headerColor = config.header_color || defaultConfig.header_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+
+        document.body.style.background = `linear-gradient(135deg, ${bgColor} 0%, white 50%, ${bgColor} 100%)`;
+        document.querySelector("header").style.background = `linear-gradient(to right, ${headerColor}, ${accentColor})`;
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => {
+                config.background_color = v;
+                window.elementSdk.setConfig({ background_color: v });
+              },
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => {
+                config.surface_color = v;
+                window.elementSdk.setConfig({ surface_color: v });
+              },
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => {
+                config.text_color = v;
+                window.elementSdk.setConfig({ text_color: v });
+              },
+            },
+            {
+              get: () => config.header_color || defaultConfig.header_color,
+              set: (v) => {
+                config.header_color = v;
+                window.elementSdk.setConfig({ header_color: v });
+              },
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (v) => {
+                config.accent_color = v;
+                window.elementSdk.setConfig({ accent_color: v });
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || "Nunito",
+            set: (v) => {
+              config.font_family = v;
+              window.elementSdk.setConfig({ font_family: v });
+            },
+          },
+          fontSizeable: {
+            get: () => config.font_size || 16,
+            set: (v) => {
+              config.font_size = v;
+              window.elementSdk.setConfig({ font_size: v });
+            },
+          },
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["guide_title", config.guide_title || defaultConfig.guide_title],
+          ["conclusion_title", config.conclusion_title || defaultConfig.conclusion_title],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({ defaultConfig, onConfigChange, mapToCapabilities, mapToEditPanelValues });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b6157d0d469e78b',t:'MTc2NzA5NTY3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tekanan pada Fluida Dinamis - Pembelajaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #6366f1 100%);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Animasi Aliran Air dalam Pipa */
+      @keyframes flowWater {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .water-particle {
+        animation: flowWater 3s linear infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+      }
+
+      .pulse-animation {
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      /* Animasi Tekanan */
+      @keyframes pressureWave {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .pressure-wave {
+        animation: pressureWave 2s ease-out infinite;
+      }
+
+      /* Animasi Velocity */
+      @keyframes speedLine {
+        0% {
+          transform: translateX(0) scaleX(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100px) scaleX(1);
+          opacity: 0;
+        }
+      }
+
+      .speed-line {
+        animation: speedLine 1s linear infinite;
+      }
+
+      /* Gradient untuk tekanan */
+      .pressure-gradient-low {
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      }
+
+      .pressure-gradient-high {
+        background: linear-gradient(90deg, #dc2626, #ef4444);
+      }
+
+      /* Animasi Venturi Effect */
+      @keyframes venturiFlow {
+        0% {
+          transform: translateX(-50px);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(250px);
+          opacity: 0;
+        }
+      }
+
+      .venturi-particle {
+        animation: venturiFlow 2s ease-in-out infinite;
+      }
+
+      /* Interactive Slider Styling */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-track {
+        background-color: #dbeafe;
+        height: 8px;
+        border-radius: 4px;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        background-color: #3b82f6;
+        height: 24px;
+        width: 24px;
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      input[type="range"]::-webkit-slider-thumb:hover {
+        background-color: #2563eb;
+        transform: scale(1.1);
+      }
+
+      /* Glassmorphism Effect */
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Number Animation */
+      @keyframes numberChange {
+        0%,
+        100% {
+          color: #3b82f6;
+        }
+        50% {
+          color: #ef4444;
+        }
+      }
+
+      .animate-number {
+        animation: numberChange 0.5s ease;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50">
+    <div class="min-h-full w-full">
+      <!-- Header -->
+      <header class="gradient-bg text-white py-12 px-4 shadow-2xl">
+        <div class="max-w-7xl mx-auto">
+          <h1 class="text-5xl md:text-6xl font-bold text-center mb-3 drop-shadow-lg">Tekanan pada Fluida Dinamis</h1>
+          <p class="text-center text-xl opacity-95 font-light">Memahami Tekanan Statis, Dinamis, dan Total dalam Aliran Fluida</p>
+          <div class="mt-6 flex justify-center gap-4 flex-wrap">
+            <div class="glass-effect px-6 py-2 rounded-full text-sm"><span class="font-semibold">P (Statis)</span> + <span class="font-semibold">½ρv² (Dinamis)</span> = <span class="font-semibold">P₀ (Total)</span></div>
+          </div>
+        </div>
+      </header>
+      <!-- Main Content -->
+      <div class="fixed top-10 left-10 z-50">
+        <a
+          href="fluida-dinamis.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+
+          <span>Kembali ke Materi</span>
+        </a>
+      </div>
+      <main class="max-w-7xl mx-auto px-4 py-12">
+        <!-- STIMULUS UMUM -->
+        <section class="bg-white rounded-2xl shadow-2xl p-8 mb-12 card-hover">
+          <h2 class="text-4xl font-bold text-blue-900 mb-6 flex items-center gap-3"><span class="text-5xl">💨</span> Stimulus: Fenomena Angin Topan dan Jendela Rumah</h2>
+          <!-- Animasi Ilustrasi Rumah dan Angin -->
+          <div class="relative bg-gradient-to-b from-sky-200 to-green-100 rounded-xl h-96 mb-8 overflow-hidden">
+            <!-- Rumah -->
+            <svg class="absolute bottom-0 left-1/2 transform -translate-x-1/2" width="300" height="250" viewbox="0 0 300 250">
+              <!-- Atap -->
+              <polygon points="150,30 50,130 250,130" fill="#8b4513" stroke="#654321" stroke-width="3" />
+              <!-- Dinding -->
+              <rect x="70" y="130" width="160" height="120" fill="#d4a373" stroke="#8b6f47" stroke-width="3" />
+              <!-- Pintu -->
+              <rect x="130" y="180" width="40" height="70" fill="#654321" stroke="#4a3319" stroke-width="2" />
+              <!-- Jendela Kiri -->
+              <rect x="90" y="150" width="35" height="35" fill="#87ceeb" stroke="#4682b4" stroke-width="2" class="pulse-animation" />
+              <line x1="107.5" y1="150" x2="107.5" y2="185" stroke="#4682b4" stroke-width="2" />
+              <line x1="90" y1="167.5" x2="125" y2="167.5" stroke="#4682b4" stroke-width="2" />
+              <!-- Jendela Kanan -->
+              <rect x="175" y="150" width="35" height="35" fill="#87ceeb" stroke="#4682b4" stroke-width="2" class="pulse-animation" />
+              <line x1="192.5" y1="150" x2="192.5" y2="185" stroke="#4682b4" stroke-width="2" />
+              <line x1="175" y1="167.5" x2="210" y2="167.5" stroke="#4682b4" stroke-width="2" />
+              <!-- Cerobong -->
+              <rect x="190" y="60" width="30" height="50" fill="#8b4513" stroke="#654321" stroke-width="2" /></svg
+            ><!-- Angin Bergerak Cepat di Luar -->
+            <div class="absolute top-32 left-0 w-full">
+              <div class="relative h-20">
+                <div class="speed-line absolute top-2 left-0 h-2 w-20 bg-blue-400 rounded-full opacity-70" style="animation-delay: 0s"></div>
+                <div class="speed-line absolute top-6 left-0 h-2 w-16 bg-blue-500 rounded-full opacity-70" style="animation-delay: 0.3s"></div>
+                <div class="speed-line absolute top-10 left-0 h-2 w-24 bg-blue-300 rounded-full opacity-70" style="animation-delay: 0.6s"></div>
+                <div class="speed-line absolute top-14 left-0 h-2 w-18 bg-blue-400 rounded-full opacity-70" style="animation-delay: 0.9s"></div>
+              </div>
+            </div>
+            <!-- Label Tekanan -->
+            <div class="absolute top-20 left-10 bg-red-500 text-white px-4 py-2 rounded-lg font-bold text-sm shadow-lg pulse-animation">
+              Tekanan Rendah<br />
+              P<sub>luar</sub> ↓
+            </div>
+            <div class="absolute top-20 right-10 bg-green-500 text-white px-4 py-2 rounded-lg font-bold text-sm shadow-lg pulse-animation">
+              Tekanan Tinggi<br />
+              P<sub>dalam</sub> ↑
+            </div>
+            <!-- Panah Gaya -->
+            <svg class="absolute" style="top: 150px; left: 50%; transform: translateX(-50%)" width="100" height="80">
+              <defs>
+                <marker id="arrowhead" markerwidth="10" markerheight="10" refx="9" refy="3" orient="auto">
+                  <polygon points="0 0, 10 3, 0 6" fill="#ef4444" />
+                </marker>
+              </defs>
+              <line x1="50" y1="40" x2="10" y2="40" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowhead)" class="pulse-animation" />
+              <line x1="50" y1="40" x2="90" y2="40" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowhead)" class="pulse-animation" /></svg
+            ><!-- Keterangan -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white bg-opacity-95 rounded-xl p-4 shadow-lg">
+              <p class="text-sm text-gray-800 leading-relaxed">
+                <span class="font-bold text-blue-600">Kecepatan angin tinggi di luar</span> → <span class="font-bold text-red-600">Tekanan udara rendah</span> | <span class="font-bold text-green-600">Udara diam di dalam</span> →
+                <span class="font-bold text-green-600">Tekanan udara tinggi</span> | <span class="font-bold text-purple-600">Hasil: Jendela terdorong keluar!</span>
+              </p>
+            </div>
+          </div>
+          <!-- Deskripsi Stimulus -->
+          <div class="prose max-w-none">
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Pernahkah Anda mendengar cerita tentang rumah-rumah yang jendelanya pecah atau bahkan atapnya terangkat saat terjadi angin topan? Fenomena ini bukan disebabkan oleh angin yang "menekan" dari luar seperti yang banyak orang
+              kira, melainkan justru karena perbedaan tekanan antara bagian dalam dan luar rumah. Ini adalah salah satu bukti nyata dari konsep tekanan pada fluida dinamis yang akan kita pelajari.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Ketika angin topan bertiup dengan kecepatan sangat tinggi di luar rumah, terjadi penurunan tekanan udara di area luar rumah sesuai dengan prinsip Bernoulli. Sementara itu, udara di dalam rumah relatif tenang dan memiliki
+              kecepatan yang jauh lebih rendah, sehingga tekanan udara di dalam rumah tetap tinggi. Perbedaan tekanan ini menciptakan gaya yang mendorong jendela, pintu, bahkan atap rumah dari dalam ke luar.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Dalam aliran fluida, kita mengenal tiga jenis tekanan yang saling berkaitan: <strong class="text-blue-600">Tekanan Statis</strong> (tekanan yang diukur saat fluida dalam keadaan diam relatif terhadap pengamat),
+              <strong class="text-green-600">Tekanan Dinamis</strong> (tekanan yang timbul akibat kecepatan aliran fluida), dan <strong class="text-purple-600">Tekanan Total</strong> (penjumlahan dari tekanan statis dan tekanan dinamis).
+              Ketiga konsep ini fundamental dalam memahami berbagai fenomena alam dan aplikasi teknologi, mulai dari penerbangan pesawat, sistem ventilasi gedung, hingga desain kendaraan aerodinamis.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed">
+              Mari kita pelajari secara mendalam ketiga jenis tekanan ini beserta aplikasinya dalam kehidupan sehari-hari. Pemahaman yang baik tentang konsep ini akan membantu kita menjelaskan mengapa pesawat bisa terbang, bagaimana
+              karburator mesin bekerja, mengapa bola melengkung saat ditendang dengan efek, dan masih banyak fenomena menarik lainnya.
+            </p>
+          </div>
+        </section>
+        <!-- BAGIAN 1: TEKANAN STATIS -->
+        <section class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-2xl p-10 mb-12 border-4 border-blue-300">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg">1</div>
+            <h2 class="text-4xl font-bold text-blue-900">Tekanan Statis (P)</h2>
+          </div>
+          <!-- Definisi dan Penjelasan Lengkap -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-6">Pengertian Tekanan Statis</h3>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Tekanan statis adalah tekanan yang diukur pada fluida yang bergerak, tetapi diukur dalam arah sejajar dengan aliran, sehingga tidak terpengaruh oleh kecepatan aliran tersebut. Istilah "statis" di sini bukan berarti fluida
+              dalam keadaan diam mutlak, melainkan merujuk pada pengukuran tekanan yang dilakukan sedemikian rupa sehingga kecepatan aliran tidak memberikan kontribusi tambahan pada pembacaan tekanan.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Bayangkan Anda berada di dalam kereta api yang bergerak dengan kecepatan konstan. Jika Anda mengukur tekanan udara di dalam gerbong dengan cara yang tidak melawan arah gerak kereta, maka yang Anda ukur adalah tekanan statis
+              udara tersebut. Tekanan ini adalah tekanan termodinamika sebenarnya dari fluida, yang ditentukan oleh molekul-molekul fluida yang bergerak secara acak (gerak termal), bukan oleh gerak aliran secara keseluruhan.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Dalam konteks fluida yang mengalir dalam pipa atau saluran, tekanan statis dapat diukur dengan memasang lubang kecil pada dinding pipa yang tegak lurus terhadap aliran. Lubang ini dihubungkan dengan manometer atau alat
+              pengukur tekanan lainnya. Karena lubang tersebut sejajar dengan aliran dan tidak menghadang aliran fluida, maka yang terukur adalah tekanan statis murni tanpa komponen tekanan dinamis.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed">
+              Tekanan statis sangat penting dalam berbagai aplikasi teknik, seperti sistem ventilasi gedung, di mana tekanan statis menentukan kemampuan sistem untuk mendistribusikan udara ke berbagai ruangan. Dalam sistem pipa air, tekanan
+              statis menentukan apakah air dapat mencapai lantai-lantai atas bangunan dengan tekanan yang cukup. Besarnya tekanan statis dipengaruhi oleh faktor-faktor seperti ketinggian (tekanan hidrostatik), suhu fluida, dan kondisi
+              lingkungan sekitar.
+            </p>
+          </div>
+          <!-- Rumus Tekanan Statis -->
+          <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-8 mb-8 shadow-xl text-white">
+            <h3 class="text-2xl font-bold mb-6 text-center">Rumus Tekanan Statis</h3>
+            <div class="text-center mb-6">
+              <div class="text-5xl font-bold mb-4">P = F / A</div>
+              <div class="text-xl opacity-90">atau untuk fluida pada ketinggian tertentu:</div>
+              <div class="text-4xl font-bold mt-4">P = P₀ + ρgh</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">P = Tekanan statis (Pa atau N/m²)</p>
+                <p class="text-sm opacity-90">Tekanan yang bekerja tegak lurus pada permukaan</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">F = Gaya (Newton)</p>
+                <p class="text-sm opacity-90">Gaya yang bekerja pada permukaan fluida</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">A = Luas penampang (m²)</p>
+                <p class="text-sm opacity-90">Luas permukaan tempat gaya bekerja</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">ρ = Massa jenis fluida (kg/m³)</p>
+                <p class="text-sm opacity-90">Kepadatan fluida yang mengalir</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">g = Percepatan gravitasi (9,8 m/s²)</p>
+                <p class="text-sm opacity-90">Percepatan gravitasi bumi</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">h = Ketinggian (m)</p>
+                <p class="text-sm opacity-90">Ketinggian fluida dari titik referensi</p>
+              </div>
+            </div>
+          </div>
+          <!-- Ilustrasi dan Animasi Tekanan Statis -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-6">Ilustrasi: Pengukuran Tekanan Statis pada Pipa</h3>
+            <div class="relative bg-gradient-to-b from-gray-100 to-gray-200 rounded-xl h-80 overflow-hidden mb-6">
+              <!-- Pipa Horizontal dengan Aliran -->
+              <svg class="absolute top-1/2 left-0 transform -translate-y-1/2" width="100%" height="120">
+                <defs>
+                  <lineargradient id="pipeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: #64748b; stop-opacity: 1" />
+                    <stop offset="50%" style="stop-color: #94a3b8; stop-opacity: 1" />
+                    <stop offset="100%" style="stop-color: #64748b; stop-opacity: 1" />
+                  </lineargradient>
+                  <lineargradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: #3b82f6; stop-opacity: 0.8" />
+                    <stop offset="50%" style="stop-color: #60a5fa; stop-opacity: 0.8" />
+                    <stop offset="100%" style="stop-color: #3b82f6; stop-opacity: 0.8" />
+                  </lineargradient>
+                </defs>
+                <!-- Pipa Luar -->
+                <rect x="5%" y="35" width="90%" height="50" fill="url(#pipeGradient)" rx="8" />
+                <!-- Air di dalam pipa -->
+                <rect x="6%" y="40" width="88%" height="40" fill="url(#waterGradient)" rx="6" />
+                <!-- Partikel Air Bergerak -->
+                <circle class="water-particle" cx="10%" cy="60" r="4" fill="#1e40af" opacity="0.6" />
+                <circle class="water-particle" cx="10%" cy="60" r="4" fill="#1e40af" opacity="0.6" style="animation-delay: 0.5s" />
+                <circle class="water-particle" cx="10%" cy="60" r="4" fill="#1e40af" opacity="0.6" style="animation-delay: 1s" />
+                <circle class="water-particle" cx="10%" cy="60" r="4" fill="#1e40af" opacity="0.6" style="animation-delay: 1.5s" />
+                <!-- Panah Aliran -->
+                <defs>
+                  <marker id="arrowBlue" markerwidth="10" markerheight="10" refx="9" refy="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#1e40af" />
+                  </marker>
+                </defs>
+                <line x1="20%" y1="20" x2="40%" y2="20" stroke="#1e40af" stroke-width="3" marker-end="url(#arrowBlue)" />
+                <text x="30%" y="15" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle">Aliran</text></svg
+              ><!-- Manometer Vertikal (Pengukur Tekanan Statis) -->
+              <div class="absolute" style="left: 50%; top: 50%; transform: translate(-50%, -50%)">
+                <svg width="80" height="200">
+                  <!-- Pipa Vertikal -->
+                  <rect x="30" y="60" width="20" height="140" fill="#94a3b8" stroke="#64748b" stroke-width="2" rx="3" />
+                  <!-- Lubang Dinding Pipa (Static Tap) -->
+                  <circle cx="40" cy="60" r="6" fill="#ef4444" class="pulse-animation" />
+                  <!-- Air dalam Manometer -->
+                  <rect x="32" y="100" width="16" height="100" fill="#3b82f6" opacity="0.8" rx="2" />
+                  <!-- Permukaan Air -->
+                  <ellipse cx="40" cy="100" rx="8" ry="3" fill="#2563eb" />
+                  <!-- Label -->
+                  <text x="40" y="30" fill="#1e40af" font-size="12" font-weight="bold" text-anchor="middle">Manometer</text>
+                  <!-- Garis Ukur -->
+                  <line x1="52" y1="100" x2="65" y2="100" stroke="#dc2626" stroke-width="2" />
+                  <line x1="52" y1="200" x2="65" y2="200" stroke="#dc2626" stroke-width="2" />
+                  <line x1="60" y1="100" x2="60" y2="200" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowRed)" marker-start="url(#arrowRed)" />
+                  <defs>
+                    <marker id="arrowRed" markerwidth="8" markerheight="8" refx="4" refy="4" orient="auto">
+                      <circle cx="4" cy="4" r="3" fill="#dc2626" />
+                    </marker>
+                  </defs>
+                </svg>
+                <div class="text-center mt-2">
+                  <div class="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm font-bold inline-block">h = P/ρg</div>
+                </div>
+              </div>
+              <!-- Keterangan Lubang Statis -->
+              <div class="absolute top-20 left-10 bg-yellow-100 border-2 border-yellow-500 px-4 py-2 rounded-lg shadow-lg">
+                <p class="text-sm font-bold text-yellow-900">Lubang Statis (Static Tap)</p>
+                <p class="text-xs text-yellow-800">Tegak lurus aliran</p>
+              </div>
+              <!-- Info Box -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white bg-opacity-95 rounded-xl p-4 shadow-lg">
+                <p class="text-sm text-gray-800 leading-relaxed">
+                  <span class="font-bold text-blue-600">Tekanan Statis</span> diukur menggunakan lubang kecil pada dinding pipa yang tegak lurus terhadap arah aliran. Tinggi air dalam manometer menunjukkan besarnya tekanan statis:
+                  <strong>P = ρgh</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Simulasi Interaktif Tekanan Statis -->
+          <div class="bg-white rounded-xl p-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-6">Simulasi Interaktif: Hitung Tekanan Statis</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Input Controls -->
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3"> Ketinggian Air (h): <span id="static-height-value" class="text-blue-600 text-xl">5.0</span> meter </label>
+                  <input type="range" id="static-height-slider" min="0" max="20" step="0.5" value="5" class="w-full" />
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3">Jenis Fluida:</label>
+                  <select id="static-fluid-type" class="w-full p-3 border-2 border-blue-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                    <option value="1000">Air (ρ = 1000 kg/m³)</option>
+                    <option value="1025">Air Laut (ρ = 1025 kg/m³)</option>
+                    <option value="800">Minyak (ρ = 800 kg/m³)</option>
+                    <option value="13600">Merkuri (ρ = 13600 kg/m³)</option>
+                    <option value="790">Alkohol (ρ = 790 kg/m³)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3"> Tekanan Atmosfer (P₀): <span id="static-atm-value" class="text-blue-600 text-xl">101325</span> Pa </label>
+                  <input type="range" id="static-atm-slider" min="90000" max="110000" step="1000" value="101325" class="w-full" />
+                </div>
+              </div>
+              <!-- Output Display -->
+              <div class="space-y-4">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Tekanan Hidrostatik (ρgh)</h4>
+                  <p class="text-4xl font-bold" id="static-hydro-result">50,000 Pa</p>
+                  <p class="text-sm opacity-80 mt-2">Tekanan akibat ketinggian</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Tekanan Statis Total (P)</h4>
+                  <p class="text-4xl font-bold" id="static-total-result">151,325 Pa</p>
+                  <p class="text-sm opacity-80 mt-2">P = P₀ + ρgh</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Dalam Satuan Atmosfer</h4>
+                  <p class="text-4xl font-bold" id="static-atm-result">1.49 atm</p>
+                  <p class="text-sm opacity-80 mt-2">1 atm = 101,325 Pa</p>
+                </div>
+              </div>
+            </div>
+            <!-- Grafik -->
+            <div class="mt-8">
+              <canvas id="static-pressure-chart" class="w-full" style="max-height: 400px"></canvas>
+            </div>
+          </div>
+          <!-- Contoh Soal Tekanan Statis -->
+          <div class="bg-white rounded-xl p-8 mt-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-6">Contoh Soal: Tekanan Statis</h3>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-6">
+              <h4 class="font-bold text-gray-800 mb-3 text-lg">Soal:</h4>
+              <p class="text-gray-800 leading-relaxed">Sebuah tangki air memiliki keran yang terletak 8 meter di bawah permukaan air. Jika tekanan atmosfer adalah 101.325 Pa dan massa jenis air 1000 kg/m³, hitunglah:</p>
+              <ol class="list-lower-alpha list-inside mt-3 space-y-2 text-gray-800">
+                <li>Tekanan hidrostatik pada kedalaman 8 meter</li>
+                <li>Tekanan statis total pada keran</li>
+                <li>Tekanan statis jika keran dinaikkan menjadi 3 meter di bawah permukaan</li>
+              </ol>
+            </div>
+            <div class="bg-green-50 border-l-4 border-green-500 p-6">
+              <h4 class="font-bold text-green-900 mb-4 text-lg">Pembahasan:</h4>
+              <div class="space-y-6">
+                <div>
+                  <p class="font-semibold text-gray-800 mb-2">Diketahui:</p>
+                  <ul class="list-disc list-inside ml-4 text-gray-700 space-y-1">
+                    <li>Kedalaman (h) = 8 m</li>
+                    <li>Massa jenis air (ρ) = 1000 kg/m³</li>
+                    <li>Percepatan gravitasi (g) = 10 m/s²</li>
+                    <li>Tekanan atmosfer (P₀) = 101.325 Pa</li>
+                  </ul>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (a): Tekanan Hidrostatik</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> P<sub>hidrostatik</sub> = ρgh</p>
+                    <p>P<sub>hidrostatik</sub> = 1000 × 10 × 8</p>
+                    <p>P<sub>hidrostatik</sub> = 80.000 Pa</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">P<sub>hidrostatik</sub> = 80 kPa</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (b): Tekanan Statis Total</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> P<sub>total</sub> = P₀ + ρgh</p>
+                    <p>P<sub>total</sub> = 101.325 + 80.000</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">P<sub>total</sub> = 181.325 Pa = 181,3 kPa</p>
+                    <p class="text-sm text-gray-600 mt-2 italic">Atau dalam atmosfer: 181.325 / 101.325 = 1,79 atm</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (c): Tekanan pada Kedalaman 3 meter</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p>P<sub>hidrostatik baru</sub> = ρgh = 1000 × 10 × 3 = 30.000 Pa</p>
+                    <p>P<sub>total baru</sub> = P₀ + ρgh = 101.325 + 30.000</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">P<sub>total baru</sub> = 131.325 Pa = 131,3 kPa</p>
+                    <p class="text-sm text-gray-600 mt-2 italic">Perbedaan: 181.325 - 131.325 = 50.000 Pa = 50 kPa</p>
+                  </div>
+                </div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4">
+                  <p class="font-semibold text-yellow-900 mb-2">💡 Kesimpulan:</p>
+                  <p class="text-gray-800 text-sm leading-relaxed">
+                    Tekanan statis berbanding lurus dengan kedalaman. Semakin dalam posisi keran dari permukaan air, semakin besar tekanan statis yang bekerja. Penurunan kedalaman dari 8 m menjadi 3 m (turun 5 m) mengakibatkan penurunan
+                    tekanan sebesar 50 kPa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- BAGIAN 2: TEKANAN DINAMIS -->
+        <section class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-2xl p-10 mb-12 border-4 border-green-300">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg">2</div>
+            <h2 class="text-4xl font-bold text-green-900">Tekanan Dinamis (½ρv²)</h2>
+          </div>
+          <!-- Definisi dan Penjelasan Lengkap -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-green-800 mb-6">Pengertian Tekanan Dinamis</h3>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Tekanan dinamis adalah komponen tekanan yang timbul akibat kecepatan aliran fluida. Berbeda dengan tekanan statis yang merupakan tekanan termodinamika internal fluida, tekanan dinamis merepresentasikan energi kinetik per
+              satuan volume dari fluida yang bergerak. Konsep ini sangat penting dalam memahami perilaku fluida yang mengalir dengan kecepatan tinggi, seperti aliran udara di sekitar sayap pesawat atau aliran air dalam pipa venturi.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Secara matematis, tekanan dinamis dinyatakan dengan rumus ½ρv², di mana ρ adalah massa jenis fluida dan v adalah kecepatan aliran. Perhatikan bahwa tekanan dinamis berbanding lurus dengan kuadrat kecepatan, artinya jika
+              kecepatan aliran berlipat dua, tekanan dinamisnya akan meningkat menjadi empat kali lipat. Inilah mengapa pada kecepatan tinggi, efek tekanan dinamis menjadi sangat signifikan dan bahkan dapat mendominasi dibandingkan tekanan
+              statis.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Untuk memahami tekanan dinamis secara intuitif, bayangkan Anda menjulurkan tangan keluar dari jendela mobil yang bergerak. Semakin cepat mobil melaju, semakin besar gaya yang Anda rasakan mendorong tangan Anda ke belakang.
+              Gaya ini sebanding dengan tekanan dinamis udara yang menghantam tangan Anda. Dalam konteks ini, udara yang relatif diam (dari kerangka acuan tanah) tampak bergerak dengan kecepatan tinggi dari kerangka acuan mobil, dan tekanan
+              dinamis yang timbul menciptakan gaya hambat.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed">
+              Tekanan dinamis memiliki aplikasi praktis yang sangat luas. Dalam penerbangan, perbedaan tekanan dinamis antara permukaan atas dan bawah sayap pesawat menciptakan gaya angkat yang membuat pesawat terbang. Dalam industri
+              otomotif, desainer menggunakan konsep tekanan dinamis untuk menciptakan bodi kendaraan yang aerodinamis, mengurangi hambatan udara dan meningkatkan efisiensi bahan bakar. Dalam sistem perpipaan, pemahaman tentang tekanan
+              dinamis membantu insinyur merancang pipa dengan diameter yang tepat untuk meminimalkan kehilangan energi akibat gesekan.
+            </p>
+          </div>
+          <!-- Rumus Tekanan Dinamis -->
+          <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl p-8 mb-8 shadow-xl text-white">
+            <h3 class="text-2xl font-bold mb-6 text-center">Rumus Tekanan Dinamis</h3>
+            <div class="text-center mb-6">
+              <div class="text-6xl font-bold mb-4">P<sub>dinamis</sub> = ½ρv²</div>
+              <div class="text-xl opacity-90 mt-4">Energi Kinetik per Satuan Volume</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">P<sub>dinamis</sub> = Tekanan dinamis (Pa)</p>
+                <p class="text-sm opacity-90">Tekanan akibat kecepatan aliran fluida</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">ρ = Massa jenis fluida (kg/m³)</p>
+                <p class="text-sm opacity-90">Kepadatan fluida yang mengalir</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">v = Kecepatan aliran (m/s)</p>
+                <p class="text-sm opacity-90">Kecepatan fluida dikuadratkan (v²)</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">½ = Konstanta (0,5)</p>
+                <p class="text-sm opacity-90">Faktor dari energi kinetik</p>
+              </div>
+            </div>
+            <div class="mt-8 bg-yellow-400 bg-opacity-20 border-2 border-yellow-300 rounded-lg p-5">
+              <p class="text-center font-bold text-xl">⚠️ Penting: Tekanan dinamis ∝ v²</p>
+              <p class="text-center text-sm mt-2">Jika kecepatan naik 2x, tekanan dinamis naik 4x!</p>
+            </div>
+          </div>
+          <!-- Ilustrasi Venturi Effect -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-green-800 mb-6">Ilustrasi: Efek Venturi dan Tekanan Dinamis</h3>
+            <div class="relative bg-gradient-to-b from-gray-50 to-gray-100 rounded-xl h-96 overflow-hidden mb-6">
+              <!-- Pipa Venturi -->
+              <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" width="90%" height="200" viewbox="0 0 800 200">
+                <defs>
+                  <lineargradient id="venturiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: #4b5563; stop-opacity: 1" />
+                    <stop offset="50%" style="stop-color: #374151; stop-opacity: 1" />
+                    <stop offset="100%" style="stop-color: #4b5563; stop-opacity: 1" />
+                  </lineargradient>
+                </defs>
+                <!-- Bentuk Venturi Tube -->
+                <path d="M 50,50 L 250,50 L 350,80 L 450,80 L 550,50 L 750,50 L 750,150 L 550,150 L 450,120 L 350,120 L 250,150 L 50,150 Z" fill="url(#venturiGrad)" stroke="#1f2937" stroke-width="3" />
+                <!-- Air/Fluida dalam pipa -->
+                <path d="M 55,55 L 250,55 L 350,83 L 450,83 L 550,55 L 745,55 L 745,145 L 550,145 L 450,117 L 350,117 L 250,145 L 55,145 Z" fill="#3b82f6" opacity="0.6" />
+                <!-- Partikel bergerak lambat di bagian lebar -->
+                <circle class="venturi-particle" cx="100" cy="100" r="6" fill="#1e40af" style="animation-duration: 3s" />
+                <circle class="venturi-particle" cx="100" cy="100" r="6" fill="#1e40af" style="animation-duration: 3s; animation-delay: 0.6s" />
+                <!-- Partikel bergerak cepat di bagian sempit -->
+                <circle class="venturi-particle" cx="400" cy="100" r="6" fill="#ef4444" style="animation-duration: 1s" />
+                <circle class="venturi-particle" cx="400" cy="100" r="6" fill="#ef4444" style="animation-duration: 1s; animation-delay: 0.3s" />
+                <!-- Label Bagian -->
+                <text x="150" y="30" fill="#1f2937" font-size="18" font-weight="bold" text-anchor="middle">Bagian Lebar</text>
+                <text x="400" y="30" fill="#1f2937" font-size="18" font-weight="bold" text-anchor="middle">Bagian Sempit</text>
+                <text x="650" y="30" fill="#1f2937" font-size="18" font-weight="bold" text-anchor="middle">Bagian Lebar</text></svg
+              ><!-- Manometer di Bagian Lebar (Kiri) -->
+              <div class="absolute" style="left: 15%; top: 15%">
+                <svg width="60" height="120">
+                  <rect x="22" y="30" width="16" height="90" fill="#e5e7eb" stroke="#6b7280" stroke-width="2" rx="3" />
+                  <rect x="24" y="50" width="12" height="70" fill="#3b82f6" opacity="0.8" />
+                  <text x="30" y="20" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">P₁</text>
+                </svg>
+                <div class="text-center text-xs font-bold text-blue-600">Tinggi</div>
+              </div>
+              <!-- Manometer di Bagian Sempit -->
+              <div class="absolute" style="left: 48%; top: 15%">
+                <svg width="60" height="120">
+                  <rect x="22" y="30" width="16" height="90" fill="#e5e7eb" stroke="#6b7280" stroke-width="2" rx="3" />
+                  <rect x="24" y="85" width="12" height="35" fill="#ef4444" opacity="0.8" />
+                  <text x="30" y="20" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">P₂</text>
+                </svg>
+                <div class="text-center text-xs font-bold text-red-600">Rendah</div>
+              </div>
+              <!-- Manometer di Bagian Lebar (Kanan) -->
+              <div class="absolute" style="right: 15%; top: 15%">
+                <svg width="60" height="120">
+                  <rect x="22" y="30" width="16" height="90" fill="#e5e7eb" stroke="#6b7280" stroke-width="2" rx="3" />
+                  <rect x="24" y="50" width="12" height="70" fill="#3b82f6" opacity="0.8" />
+                  <text x="30" y="20" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">P₃</text>
+                </svg>
+                <div class="text-center text-xs font-bold text-blue-600">Tinggi</div>
+              </div>
+              <!-- Kecepatan Rendah -->
+              <div class="absolute" style="left: 12%; bottom: 25%">
+                <div class="bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-bold shadow-lg">
+                  v₁ = Rendah<br />
+                  P<sub>dinamis</sub> = Kecil
+                </div>
+              </div>
+              <!-- Kecepatan Tinggi -->
+              <div class="absolute" style="left: 44%; bottom: 25%">
+                <div class="bg-red-500 text-white px-3 py-2 rounded-lg text-sm font-bold shadow-lg pulse-animation">
+                  v₂ = Tinggi<br />
+                  P<sub>dinamis</sub> = Besar
+                </div>
+              </div>
+              <!-- Info Box -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white bg-opacity-95 rounded-xl p-4 shadow-lg">
+                <p class="text-sm text-gray-800 leading-relaxed text-center">
+                  <span class="font-bold text-green-600">Efek Venturi:</span> Saat fluida melewati bagian sempit, <span class="font-bold text-red-600">kecepatan ↑</span> maka
+                  <span class="font-bold text-blue-600">tekanan statis ↓</span> tetapi <span class="font-bold text-orange-600">tekanan dinamis ↑</span> karena P<sub>dinamis</sub> = ½ρv²
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Simulasi Interaktif Tekanan Dinamis -->
+          <div class="bg-white rounded-xl p-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-green-800 mb-6">Simulasi Interaktif: Hitung Tekanan Dinamis</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Input Controls -->
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3"> Kecepatan Aliran (v): <span id="dynamic-velocity-value" class="text-green-600 text-xl">10.0</span> m/s </label>
+                  <input type="range" id="dynamic-velocity-slider" min="0" max="100" step="1" value="10" class="w-full" />
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3">Jenis Fluida:</label>
+                  <select id="dynamic-fluid-type" class="w-full p-3 border-2 border-green-300 rounded-lg text-lg focus:border-green-500 focus:outline-none">
+                    <option value="1.225">Udara (ρ = 1,225 kg/m³)</option>
+                    <option value="1000">Air (ρ = 1000 kg/m³)</option>
+                    <option value="1025">Air Laut (ρ = 1025 kg/m³)</option>
+                    <option value="800">Minyak (ρ = 800 kg/m³)</option>
+                  </select>
+                </div>
+                <div class="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-5">
+                  <h4 class="font-bold text-yellow-900 mb-3">📊 Perbandingan Kecepatan</h4>
+                  <div class="space-y-2 text-sm text-gray-700">
+                    <p><strong>Jika v = 10 m/s:</strong> P<sub>dinamis</sub> = <span id="compare-10" class="font-bold text-green-600">61.25</span> Pa</p>
+                    <p><strong>Jika v = 20 m/s:</strong> P<sub>dinamis</sub> = <span id="compare-20" class="font-bold text-orange-600">245</span> Pa (4x lipat!)</p>
+                    <p><strong>Jika v = 30 m/s:</strong> P<sub>dinamis</sub> = <span id="compare-30" class="font-bold text-red-600">551.25</span> Pa (9x lipat!)</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Output Display -->
+              <div class="space-y-4">
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Tekanan Dinamis (½ρv²)</h4>
+                  <p class="text-5xl font-bold" id="dynamic-pressure-result">61.25 Pa</p>
+                  <p class="text-sm opacity-80 mt-2">Tekanan akibat kecepatan</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Energi Kinetik (per m³)</h4>
+                  <p class="text-4xl font-bold" id="kinetic-energy-result">61.25 J/m³</p>
+                  <p class="text-sm opacity-80 mt-2">Sama dengan P<sub>dinamis</sub></p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Gaya pada Luas 1 m²</h4>
+                  <p class="text-4xl font-bold" id="force-result">61.25 N</p>
+                  <p class="text-sm opacity-80 mt-2">F = P × A (A = 1 m²)</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Setara dengan Ketinggian Air</h4>
+                  <p class="text-4xl font-bold" id="equivalent-height-result">0.61 cm</p>
+                  <p class="text-sm opacity-80 mt-2">h = P<sub>dinamis</sub> / (ρ<sub>air</sub> × g)</p>
+                </div>
+              </div>
+            </div>
+            <!-- Grafik -->
+            <div class="mt-8">
+              <canvas id="dynamic-pressure-chart" class="w-full" style="max-height: 400px"></canvas>
+            </div>
+          </div>
+          <!-- Contoh Soal Tekanan Dinamis -->
+          <div class="bg-white rounded-xl p-8 mt-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-green-800 mb-6">Contoh Soal: Tekanan Dinamis</h3>
+            <div class="bg-green-50 border-l-4 border-green-500 p-6 mb-6">
+              <h4 class="font-bold text-gray-800 mb-3 text-lg">Soal:</h4>
+              <p class="text-gray-800 leading-relaxed mb-3">Sebuah pesawat terbang dengan kecepatan 250 m/s pada ketinggian di mana massa jenis udara adalah 0,8 kg/m³. Hitunglah:</p>
+              <ol class="list-lower-alpha list-inside space-y-2 text-gray-800">
+                <li>Tekanan dinamis yang dialami oleh hidung pesawat</li>
+                <li>Gaya hambat udara jika luas permukaan depan pesawat adalah 15 m²</li>
+                <li>Tekanan dinamis jika kecepatan pesawat berkurang menjadi 125 m/s (setengahnya)</li>
+              </ol>
+            </div>
+            <div class="bg-green-50 border-l-4 border-green-500 p-6">
+              <h4 class="font-bold text-green-900 mb-4 text-lg">Pembahasan:</h4>
+              <div class="space-y-6">
+                <div>
+                  <p class="font-semibold text-gray-800 mb-2">Diketahui:</p>
+                  <ul class="list-disc list-inside ml-4 text-gray-700 space-y-1">
+                    <li>Kecepatan pesawat (v) = 250 m/s</li>
+                    <li>Massa jenis udara (ρ) = 0,8 kg/m³</li>
+                    <li>Luas permukaan depan (A) = 15 m²</li>
+                  </ul>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (a): Tekanan Dinamis</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> P<sub>dinamis</sub> = ½ρv²</p>
+                    <p>P<sub>dinamis</sub> = ½ × 0,8 × (250)²</p>
+                    <p>P<sub>dinamis</sub> = 0,4 × 62.500</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">P<sub>dinamis</sub> = 25.000 Pa = 25 kPa</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (b): Gaya Hambat Udara</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> F = P × A</p>
+                    <p>F = 25.000 × 15</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">F = 375.000 N = 375 kN</p>
+                    <p class="text-sm text-gray-600 mt-2 italic">Gaya sebesar ini harus diatasi oleh mesin pesawat untuk mempertahankan kecepatan.</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-green-800 mb-3">Jawaban (c): Tekanan Dinamis pada Kecepatan 125 m/s</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p>P<sub>dinamis baru</sub> = ½ × 0,8 × (125)²</p>
+                    <p>P<sub>dinamis baru</sub> = 0,4 × 15.625</p>
+                    <p class="font-bold text-green-700 text-lg mt-2">P<sub>dinamis baru</sub> = 6.250 Pa = 6,25 kPa</p>
+                    <p class="text-sm text-gray-600 mt-2"><strong>Perbandingan:</strong> 25.000 / 6.250 = 4</p>
+                  </div>
+                </div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4">
+                  <p class="font-semibold text-yellow-900 mb-2">💡 Kesimpulan:</p>
+                  <p class="text-gray-800 text-sm leading-relaxed">
+                    Ketika kecepatan berkurang menjadi setengahnya (250 → 125 m/s), tekanan dinamis berkurang menjadi seperempatnya (25 kPa → 6,25 kPa). Ini membuktikan bahwa tekanan dinamis berbanding lurus dengan kuadrat kecepatan (P<sub
+                      >dinamis</sub
+                    >
+                    ∝ v²).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- BAGIAN 3: TEKANAN TOTAL -->
+        <section class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-2xl p-10 mb-12 border-4 border-purple-300">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="bg-purple-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg">3</div>
+            <h2 class="text-4xl font-bold text-purple-900">Tekanan Total (P₀ = P + ½ρv²)</h2>
+          </div>
+          <!-- Definisi dan Penjelasan Lengkap -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-purple-800 mb-6">Pengertian Tekanan Total</h3>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Tekanan total, yang juga dikenal sebagai tekanan stagnasi atau tekanan total isentropik, adalah jumlah dari tekanan statis dan tekanan dinamis dalam aliran fluida. Konsep ini merupakan implementasi langsung dari Hukum
+              Bernoulli untuk aliran pada ketinggian yang sama. Tekanan total merepresentasikan total energi mekanik per satuan volume fluida, yang dalam kondisi aliran ideal (tanpa gesekan) akan tetap konstan sepanjang garis alir.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Secara matematis, tekanan total dinyatakan sebagai P₀ = P + ½ρv², di mana P₀ adalah tekanan total, P adalah tekanan statis, dan ½ρv² adalah tekanan dinamis. Yang menarik dari konsep ini adalah prinsip konservasi: dalam aliran
+              ideal, jika fluida diperlambat hingga kecepatan nol (kondisi stagnasi), maka seluruh tekanan dinamis akan berubah menjadi tekanan statis, sehingga tekanan yang terukur pada titik stagnasi adalah tekanan total. Inilah mengapa
+              tekanan total juga disebut tekanan stagnasi.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed mb-4">
+              Untuk memahami konsep tekanan total dengan lebih intuitif, bayangkan sebuah pipa pitot yang digunakan untuk mengukur kecepatan pesawat. Pipa pitot memiliki lubang yang menghadap langsung ke arah aliran udara. Ketika udara
+              menghantam lubang ini, udara dipaksa berhenti (stagnasi), dan seluruh energi kinetiknya diubah menjadi tekanan. Tekanan yang terukur di lubang ini adalah tekanan total. Sementara itu, lubang-lubang kecil di sisi pipa pitot
+              yang sejajar dengan aliran mengukur tekanan statis. Dengan membandingkan kedua pembacaan ini, kita dapat menghitung kecepatan aliran.
+            </p>
+            <p class="text-lg text-gray-800 leading-relaxed">
+              Aplikasi konsep tekanan total sangat luas dalam berbagai bidang teknik. Dalam penerbangan, pipa pitot yang mengukur tekanan total digunakan untuk menentukan kecepatan udara pesawat, yang krusial untuk keselamatan penerbangan.
+              Dalam industri, pengukuran tekanan total membantu memantau efisiensi turbin, kompresor, dan berbagai peralatan yang melibatkan aliran fluida berkecepatan tinggi. Dalam meteorologi, pemahaman tentang tekanan total membantu
+              analisis pola angin dan prediksi cuaca. Prinsip konservasi tekanan total juga menjadi dasar dalam desain sistem ventilasi, sistem hidrolik, dan berbagai aplikasi teknik fluida lainnya.
+            </p>
+          </div>
+          <!-- Rumus Tekanan Total -->
+          <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-8 mb-8 shadow-xl text-white">
+            <h3 class="text-2xl font-bold mb-6 text-center">Rumus Tekanan Total (Hukum Bernoulli)</h3>
+            <div class="text-center mb-6">
+              <div class="text-5xl font-bold mb-4">P₀ = P + ½ρv²</div>
+              <div class="text-xl opacity-90 mt-4">(Untuk aliran pada ketinggian sama)</div>
+              <div class="text-3xl font-bold mt-6 mb-4">atau</div>
+              <div class="text-4xl font-bold">P₀ = P + ½ρv² + ρgh</div>
+              <div class="text-lg opacity-90 mt-3">(Untuk aliran dengan perubahan ketinggian)</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">P₀ = Tekanan Total (Pa)</p>
+                <p class="text-sm opacity-90">Total energi per satuan volume fluida</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">P = Tekanan Statis (Pa)</p>
+                <p class="text-sm opacity-90">Tekanan termodinamika fluida</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">½ρv² = Tekanan Dinamis (Pa)</p>
+                <p class="text-sm opacity-90">Energi kinetik per satuan volume</p>
+              </div>
+              <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-5">
+                <p class="font-semibold text-xl mb-2">ρgh = Tekanan Hidrostatik (Pa)</p>
+                <p class="text-sm opacity-90">Energi potensial per satuan volume</p>
+              </div>
+            </div>
+            <div class="mt-8 bg-yellow-400 bg-opacity-20 border-2 border-yellow-300 rounded-lg p-5">
+              <p class="text-center font-bold text-xl">✨ Prinsip Bernoulli: P₀ = Konstan</p>
+              <p class="text-center text-sm mt-2">Dalam aliran ideal, tekanan total tetap konstan sepanjang garis alir</p>
+            </div>
+          </div>
+          <!-- Ilustrasi Pipa Pitot -->
+          <div class="bg-white rounded-xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-purple-800 mb-6">Ilustrasi: Pipa Pitot - Pengukur Tekanan Total</h3>
+            <div class="relative bg-gradient-to-r from-sky-100 to-blue-100 rounded-xl h-96 overflow-hidden mb-6">
+              <!-- Aliran Udara/Air -->
+              <div class="absolute top-1/2 left-0 w-full transform -translate-y-1/2">
+                <!-- Garis aliran -->
+                <div class="relative h-40">
+                  <div class="speed-line absolute top-8 left-0 h-1 w-32 bg-blue-400 rounded-full opacity-60" style="animation-delay: 0s"></div>
+                  <div class="speed-line absolute top-14 left-0 h-1 w-28 bg-blue-500 rounded-full opacity-60" style="animation-delay: 0.2s"></div>
+                  <div class="speed-line absolute top-20 left-0 h-1 w-30 bg-blue-400 rounded-full opacity-60" style="animation-delay: 0.4s"></div>
+                  <div class="speed-line absolute top-26 left-0 h-1 w-26 bg-blue-500 rounded-full opacity-60" style="animation-delay: 0.6s"></div>
+                </div>
+              </div>
+              <!-- Pipa Pitot -->
+              <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" width="400" height="250" viewbox="0 0 400 250">
+                <!-- Badan Pipa Pitot Horizontal -->
+                <rect x="100" y="115" width="200" height="20" fill="#6b7280" stroke="#374151" stroke-width="3" rx="3" />
+                <!-- Lubang Stagnasi (menghadap aliran) -->
+                <circle cx="100" cy="125" r="12" fill="#ef4444" stroke="#991b1b" stroke-width="3" class="pulse-animation" />
+                <text x="100" y="95" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">Lubang Total</text>
+                <text x="100" y="110" fill="#dc2626" font-size="11" text-anchor="middle">(Stagnasi)</text>
+                <!-- Lubang Statis (samping pipa) -->
+                <circle cx="200" cy="115" r="6" fill="#3b82f6" stroke="#1e40af" stroke-width="2" />
+                <circle cx="200" cy="135" r="6" fill="#3b82f6" stroke="#1e40af" stroke-width="2" />
+                <text x="200" y="100" fill="#1e40af" font-size="13" font-weight="bold" text-anchor="middle">Lubang Statis</text>
+                <!-- Pipa Vertikal ke Manometer (Total) -->
+                <rect x="295" y="30" width="12" height="95" fill="#6b7280" stroke="#374151" stroke-width="2" rx="2" />
+                <!-- Pipa Vertikal ke Manometer (Statis) -->
+                <rect x="320" y="30" width="12" height="95" fill="#6b7280" stroke="#374151" stroke-width="2" rx="2" />
+                <!-- Manometer Total (Tinggi) -->
+                <rect x="290" y="140" width="22" height="100" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="4" />
+                <rect x="292" y="160" width="18" height="80" fill="#ef4444" opacity="0.8" />
+                <text x="301" y="155" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">P₀</text>
+                <!-- Manometer Statis (Lebih Rendah) -->
+                <rect x="315" y="140" width="22" height="100" fill="#dbeafe" stroke="#1e40af" stroke-width="2" rx="4" />
+                <rect x="317" y="180" width="18" height="60" fill="#3b82f6" opacity="0.8" />
+                <text x="326" y="175" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">P</text>
+                <!-- Panah Perbedaan Tinggi -->
+                <line x1="340" y1="160" x2="340" y2="180" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowOrange)" marker-start="url(#arrowOrange)" />
+                <text x="355" y="172" fill="#f59e0b" font-size="12" font-weight="bold">Δh</text>
+                <defs>
+                  <marker id="arrowOrange" markerwidth="8" markerheight="8" refx="4" refy="4" orient="auto">
+                    <circle cx="4" cy="4" r="3" fill="#f59e0b" />
+                  </marker>
+                </defs></svg
+              ><!-- Label Kecepatan -->
+              <div class="absolute top-16 left-10 bg-blue-600 text-white px-4 py-2 rounded-lg font-bold shadow-lg">
+                Aliran dengan<br />
+                kecepatan v
+              </div>
+              <!-- Rumus di Kanan Bawah -->
+              <div class="absolute bottom-16 right-10 bg-white bg-opacity-95 rounded-xl p-4 shadow-xl border-2 border-purple-400">
+                <p class="text-sm font-bold text-purple-900 mb-2">Perhitungan Kecepatan:</p>
+                <p class="text-xs text-gray-800">P₀ - P = ½ρv²</p>
+                <p class="text-xs text-gray-800 mt-1">v = √[2(P₀ - P)/ρ]</p>
+              </div>
+              <!-- Info Box -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white bg-opacity-95 rounded-xl p-4 shadow-lg">
+                <p class="text-sm text-gray-800 leading-relaxed text-center">
+                  <span class="font-bold text-purple-600">Pipa Pitot</span> mengukur <span class="font-bold text-red-600">P₀ (tekanan total)</span> di lubang yang menghadap aliran dan
+                  <span class="font-bold text-blue-600">P (tekanan statis)</span> di lubang samping. Selisihnya = <span class="font-bold text-orange-600">½ρv² (tekanan dinamis)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Simulasi Interaktif Tekanan Total -->
+          <div class="bg-white rounded-xl p-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-purple-800 mb-6">Simulasi Interaktif: Analisis Tekanan Total</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Input Controls -->
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3"> Tekanan Statis (P): <span id="total-static-value" class="text-purple-600 text-xl">100,000</span> Pa </label>
+                  <input type="range" id="total-static-slider" min="50000" max="200000" step="5000" value="100000" class="w-full" />
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3"> Kecepatan Aliran (v): <span id="total-velocity-value" class="text-purple-600 text-xl">20</span> m/s </label>
+                  <input type="range" id="total-velocity-slider" min="0" max="100" step="5" value="20" class="w-full" />
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-semibold mb-3">Jenis Fluida:</label>
+                  <select id="total-fluid-type" class="w-full p-3 border-2 border-purple-300 rounded-lg text-lg focus:border-purple-500 focus:outline-none">
+                    <option value="1.225">Udara (ρ = 1,225 kg/m³)</option>
+                    <option value="1000">Air (ρ = 1000 kg/m³)</option>
+                    <option value="1025">Air Laut (ρ = 1025 kg/m³)</option>
+                  </select>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-400 rounded-lg p-5">
+                  <h4 class="font-bold text-blue-900 mb-3">🔄 Prinsip Konservasi</h4>
+                  <p class="text-sm text-gray-700 leading-relaxed">
+                    Dalam aliran ideal, ketika kecepatan <strong class="text-green-600">naik</strong>, tekanan statis <strong class="text-red-600">turun</strong>, tetapi <strong class="text-purple-600">tekanan total tetap konstan</strong>!
+                  </p>
+                </div>
+              </div>
+              <!-- Output Display -->
+              <div class="space-y-4">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Tekanan Statis (P)</h4>
+                  <p class="text-4xl font-bold" id="total-static-display">100,000 Pa</p>
+                  <p class="text-sm opacity-80 mt-2">Komponen tekanan statis</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Tekanan Dinamis (½ρv²)</h4>
+                  <p class="text-4xl font-bold" id="total-dynamic-display">245 Pa</p>
+                  <p class="text-sm opacity-80 mt-2">Komponen energi kinetik</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white shadow-lg border-4 border-yellow-300">
+                  <h4 class="text-xl font-semibold mb-2 opacity-90">Tekanan Total (P₀)</h4>
+                  <p class="text-5xl font-bold" id="total-pressure-display">100,245 Pa</p>
+                  <p class="text-base opacity-90 mt-2 font-semibold">P₀ = P + ½ρv²</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white shadow-lg">
+                  <h4 class="text-lg font-semibold mb-2 opacity-90">Persentase Komponen</h4>
+                  <div class="text-sm space-y-1 mt-3">
+                    <p>Statis: <span id="percent-static" class="font-bold text-xl">99.76</span>%</p>
+                    <p>Dinamis: <span id="percent-dynamic" class="font-bold text-xl">0.24</span>%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Visualisasi Bar -->
+            <div class="mt-8 bg-gray-50 rounded-xl p-6">
+              <h4 class="font-bold text-gray-800 mb-4 text-center">Visualisasi Komposisi Tekanan Total</h4>
+              <div class="relative h-20 bg-gray-200 rounded-lg overflow-hidden">
+                <div id="bar-static" class="absolute left-0 top-0 h-full bg-blue-500 transition-all duration-500 flex items-center justify-center text-white font-bold" style="width: 99%">Statis</div>
+                <div id="bar-dynamic" class="absolute right-0 top-0 h-full bg-green-500 transition-all duration-500 flex items-center justify-center text-white font-bold text-xs" style="width: 1%">Dinamis</div>
+              </div>
+            </div>
+            <!-- Grafik -->
+            <div class="mt-8">
+              <canvas id="total-pressure-chart" class="w-full" style="max-height: 400px"></canvas>
+            </div>
+          </div>
+          <!-- Contoh Soal Tekanan Total -->
+          <div class="bg-white rounded-xl p-8 mt-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-purple-800 mb-6">Contoh Soal: Tekanan Total dan Pipa Pitot</h3>
+            <div class="bg-purple-50 border-l-4 border-purple-500 p-6 mb-6">
+              <h4 class="font-bold text-gray-800 mb-3 text-lg">Soal:</h4>
+              <p class="text-gray-800 leading-relaxed mb-3">
+                Sebuah pipa pitot dipasang pada pesawat yang terbang pada ketinggian tertentu di mana tekanan statis udara adalah 80.000 Pa dan massa jenis udara 1,0 kg/m³. Pipa pitot menunjukkan tekanan total sebesar 85.000 Pa. Hitunglah:
+              </p>
+              <ol class="list-lower-alpha list-inside space-y-2 text-gray-800">
+                <li>Tekanan dinamis yang dialami pesawat</li>
+                <li>Kecepatan terbang pesawat</li>
+                <li>Jika tekanan total naik menjadi 95.000 Pa (tekanan statis tetap), berapa kecepatan baru pesawat?</li>
+              </ol>
+            </div>
+            <div class="bg-purple-50 border-l-4 border-purple-500 p-6">
+              <h4 class="font-bold text-purple-900 mb-4 text-lg">Pembahasan:</h4>
+              <div class="space-y-6">
+                <div>
+                  <p class="font-semibold text-gray-800 mb-2">Diketahui:</p>
+                  <ul class="list-disc list-inside ml-4 text-gray-700 space-y-1">
+                    <li>Tekanan statis (P) = 80.000 Pa</li>
+                    <li>Tekanan total (P₀) = 85.000 Pa</li>
+                    <li>Massa jenis udara (ρ) = 1,0 kg/m³</li>
+                  </ul>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-purple-800 mb-3">Jawaban (a): Tekanan Dinamis</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> P₀ = P + P<sub>dinamis</sub></p>
+                    <p>P<sub>dinamis</sub> = P₀ - P</p>
+                    <p>P<sub>dinamis</sub> = 85.000 - 80.000</p>
+                    <p class="font-bold text-purple-700 text-lg mt-2">P<sub>dinamis</sub> = 5.000 Pa = 5 kPa</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-purple-800 mb-3">Jawaban (b): Kecepatan Pesawat</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p><strong>Rumus:</strong> P<sub>dinamis</sub> = ½ρv²</p>
+                    <p>5.000 = ½ × 1,0 × v²</p>
+                    <p>5.000 = 0,5 × v²</p>
+                    <p>v² = 10.000</p>
+                    <p class="font-bold text-purple-700 text-lg mt-2">v = 100 m/s = 360 km/jam</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow">
+                  <p class="font-semibold text-purple-800 mb-3">Jawaban (c): Kecepatan Baru saat P₀ = 95.000 Pa</p>
+                  <div class="ml-4 space-y-2 text-gray-800">
+                    <p>P<sub>dinamis baru</sub> = 95.000 - 80.000 = 15.000 Pa</p>
+                    <p>15.000 = ½ × 1,0 × v²</p>
+                    <p>v² = 30.000</p>
+                    <p>v = √30.000 = 173,2 m/s</p>
+                    <p class="font-bold text-purple-700 text-lg mt-2">v<sub>baru</sub> ≈ 173 m/s = 623 km/jam</p>
+                    <p class="text-sm text-gray-600 mt-3"><strong>Perubahan:</strong> Kecepatan naik dari 100 m/s menjadi 173 m/s (naik 73%)</p>
+                  </div>
+                </div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4">
+                  <p class="font-semibold text-yellow-900 mb-2">💡 Kesimpulan:</p>
+                  <p class="text-gray-800 text-sm leading-relaxed">
+                    Pipa pitot sangat efektif mengukur kecepatan fluida dengan memanfaatkan perbedaan antara tekanan total dan tekanan statis. Semakin besar perbedaan ini (tekanan dinamis), semakin tinggi kecepatan aliran. Instrumen ini
+                    menjadi standar dalam aviasi untuk mengukur kecepatan udara pesawat.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- RINGKASAN DAN PERBANDINGAN -->
+        <section class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-2xl shadow-2xl p-10 mb-12 text-white">
+          <h2 class="text-4xl font-bold mb-8 text-center">Ringkasan: Tiga Jenis Tekanan dalam Fluida Dinamis</h2>
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <!-- Card Tekanan Statis -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 border-2 border-white border-opacity-30 hover:bg-opacity-30 transition-all">
+              <div class="text-center mb-4">
+                <div class="bg-blue-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl font-bold">P</div>
+                <h3 class="text-2xl font-bold">Tekanan Statis</h3>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p><strong>Definisi:</strong> Tekanan termodinamika internal fluida</p>
+                <p><strong>Rumus:</strong> P = F/A atau P = ρgh</p>
+                <p><strong>Pengukuran:</strong> Lubang tegak lurus aliran</p>
+                <p><strong>Karakteristik:</strong> Tidak bergantung pada kecepatan aliran</p>
+              </div>
+            </div>
+            <!-- Card Tekanan Dinamis -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 border-2 border-white border-opacity-30 hover:bg-opacity-30 transition-all">
+              <div class="text-center mb-4">
+                <div class="bg-green-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">½ρv²</div>
+                <h3 class="text-2xl font-bold">Tekanan Dinamis</h3>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p><strong>Definisi:</strong> Energi kinetik per satuan volume</p>
+                <p><strong>Rumus:</strong> P<sub>dinamis</sub> = ½ρv²</p>
+                <p><strong>Pengukuran:</strong> Perbedaan tekanan total dan statis</p>
+                <p><strong>Karakteristik:</strong> Berbanding lurus dengan v²</p>
+              </div>
+            </div>
+            <!-- Card Tekanan Total -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 border-2 border-yellow-300 border-opacity-50 hover:bg-opacity-30 transition-all">
+              <div class="text-center mb-4">
+                <div class="bg-purple-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">P₀</div>
+                <h3 class="text-2xl font-bold">Tekanan Total</h3>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p><strong>Definisi:</strong> Jumlah tekanan statis &amp; dinamis</p>
+                <p><strong>Rumus:</strong> P₀ = P + ½ρv²</p>
+                <p><strong>Pengukuran:</strong> Lubang menghadap aliran (stagnasi)</p>
+                <p><strong>Karakteristik:</strong> Konstan dalam aliran ideal</p>
+              </div>
+            </div>
+          </div>
+          <!-- Tabel Perbandingan -->
+          <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b-2 border-white border-opacity-30">
+                  <th class="p-3 text-left">Aspek</th>
+                  <th class="p-3 text-center">Tekanan Statis</th>
+                  <th class="p-3 text-center">Tekanan Dinamis</th>
+                  <th class="p-3 text-center">Tekanan Total</th>
+                </tr>
+              </thead>
+              <tbody class="text-white text-opacity-90">
+                <tr class="border-b border-white border-opacity-20">
+                  <td class="p-3 font-semibold">Simbol</td>
+                  <td class="p-3 text-center">P</td>
+                  <td class="p-3 text-center">P<sub>dinamis</sub> atau ½ρv²</td>
+                  <td class="p-3 text-center">P₀ atau P<sub>total</sub></td>
+                </tr>
+                <tr class="border-b border-white border-opacity-20">
+                  <td class="p-3 font-semibold">Satuan</td>
+                  <td class="p-3 text-center">Pascal (Pa)</td>
+                  <td class="p-3 text-center">Pascal (Pa)</td>
+                  <td class="p-3 text-center">Pascal (Pa)</td>
+                </tr>
+                <tr class="border-b border-white border-opacity-20">
+                  <td class="p-3 font-semibold">Pengaruh Kecepatan</td>
+                  <td class="p-3 text-center">Tidak bergantung</td>
+                  <td class="p-3 text-center">Berbanding lurus v²</td>
+                  <td class="p-3 text-center">Konstan (ideal)</td>
+                </tr>
+                <tr class="border-b border-white border-opacity-20">
+                  <td class="p-3 font-semibold">Aplikasi Utama</td>
+                  <td class="p-3 text-center">Sistem perpipaan</td>
+                  <td class="p-3 text-center">Aerodinamika</td>
+                  <td class="p-3 text-center">Pipa pitot, turbin</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Contoh Alat Ukur</td>
+                  <td class="p-3 text-center">Static port</td>
+                  <td class="p-3 text-center">Differential gauge</td>
+                  <td class="p-3 text-center">Pitot tube</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Prinsip Bernoulli -->
+          <div class="mt-8 bg-yellow-400 bg-opacity-20 border-2 border-yellow-300 rounded-xl p-6">
+            <h3 class="text-2xl font-bold text-center mb-4">🌟 Hukum Bernoulli</h3>
+            <p class="text-center text-xl font-bold mb-2">P + ½ρv² + ρgh = P₀ = Konstan</p>
+            <p class="text-center text-sm opacity-90">Dalam aliran fluida ideal, jumlah tekanan statis, tekanan dinamis, dan tekanan hidrostatik tetap konstan sepanjang garis alir</p>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="gradient-bg text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+          <p class="text-xl font-semibold mb-2">Pembelajaran Interaktif Tekanan pada Fluida Dinamis</p>
+          <p class="text-sm opacity-80">Dikembangkan untuk Pendidikan Fisika Indonesia 🇮🇩</p>
+          <p class="text-xs opacity-70 mt-4">© 2024 - Semua Hak Dilindungi</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // ===== SIMULASI TEKANAN STATIS =====
+      let staticChart = null;
+
+      function updateStaticPressure() {
+        const height = parseFloat(document.getElementById("static-height-slider").value);
+        const density = parseFloat(document.getElementById("static-fluid-type").value);
+        const atmPressure = parseFloat(document.getElementById("static-atm-slider").value);
+        const g = 10;
+
+        document.getElementById("static-height-value").textContent = height.toFixed(1);
+        document.getElementById("static-atm-value").textContent = atmPressure.toLocaleString();
+
+        const hydrostaticPressure = density * g * height;
+        const totalPressure = atmPressure + hydrostaticPressure;
+        const atmValue = (totalPressure / 101325).toFixed(2);
+
+        document.getElementById("static-hydro-result").textContent = hydrostaticPressure.toLocaleString() + " Pa";
+        document.getElementById("static-total-result").textContent = totalPressure.toLocaleString() + " Pa";
+        document.getElementById("static-atm-result").textContent = atmValue + " atm";
+
+        updateStaticChart(height, density);
+      }
+
+      function updateStaticChart(maxHeight, density) {
+        const ctx = document.getElementById("static-pressure-chart");
+        if (!ctx) return;
+
+        const depths = [];
+        const pressures = [];
+        const g = 10;
+
+        for (let d = 0; d <= maxHeight; d += maxHeight / 20) {
+          depths.push(d.toFixed(1));
+          pressures.push((density * g * d) / 1000);
+        }
+
+        if (staticChart) {
+          staticChart.destroy();
+        }
+
+        staticChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: depths,
+            datasets: [
+              {
+                label: "Tekanan Hidrostatik (kPa)",
+                data: pressures,
+                borderColor: "#3b82f6",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                tension: 0.4,
+                fill: true,
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: "top",
+              },
+              title: {
+                display: true,
+                text: "Grafik Tekanan Statis vs Kedalaman",
+                font: { size: 16, weight: "bold" },
+              },
+            },
+            scales: {
+              x: {
+                title: {
+                  display: true,
+                  text: "Kedalaman (m)",
+                  font: { size: 14, weight: "bold" },
+                },
+              },
+              y: {
+                title: {
+                  display: true,
+                  text: "Tekanan (kPa)",
+                  font: { size: 14, weight: "bold" },
+                },
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      // ===== SIMULASI TEKANAN DINAMIS =====
+      let dynamicChart = null;
+
+      function updateDynamicPressure() {
+        const velocity = parseFloat(document.getElementById("dynamic-velocity-slider").value);
+        const density = parseFloat(document.getElementById("dynamic-fluid-type").value);
+
+        document.getElementById("dynamic-velocity-value").textContent = velocity.toFixed(1);
+
+        const dynamicPressure = 0.5 * density * velocity * velocity;
+        const force = dynamicPressure * 1;
+        const equivalentHeight = (dynamicPressure / (1000 * 10)) * 100;
+
+        document.getElementById("dynamic-pressure-result").textContent = dynamicPressure.toFixed(2) + " Pa";
+        document.getElementById("kinetic-energy-result").textContent = dynamicPressure.toFixed(2) + " J/m³";
+        document.getElementById("force-result").textContent = force.toFixed(2) + " N";
+        document.getElementById("equivalent-height-result").textContent = equivalentHeight.toFixed(2) + " cm";
+
+        const p10 = 0.5 * density * 10 * 10;
+        const p20 = 0.5 * density * 20 * 20;
+        const p30 = 0.5 * density * 30 * 30;
+
+        document.getElementById("compare-10").textContent = p10.toFixed(2);
+        document.getElementById("compare-20").textContent = p20.toFixed(2);
+        document.getElementById("compare-30").textContent = p30.toFixed(2);
+
+        updateDynamicChart(density);
+      }
+
+      function updateDynamicChart(density) {
+        const ctx = document.getElementById("dynamic-pressure-chart");
+        if (!ctx) return;
+
+        const velocities = [];
+        const pressures = [];
+
+        for (let v = 0; v <= 100; v += 5) {
+          velocities.push(v);
+          pressures.push((0.5 * density * v * v) / 1000);
+        }
+
+        if (dynamicChart) {
+          dynamicChart.destroy();
+        }
+
+        dynamicChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: velocities,
+            datasets: [
+              {
+                label: "Tekanan Dinamis (kPa)",
+                data: pressures,
+                borderColor: "#10b981",
+                backgroundColor: "rgba(16, 185, 129, 0.1)",
+                tension: 0.4,
+                fill: true,
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: "top",
+              },
+              title: {
+                display: true,
+                text: "Grafik Tekanan Dinamis vs Kecepatan (P ∝ v²)",
+                font: { size: 16, weight: "bold" },
+              },
+            },
+            scales: {
+              x: {
+                title: {
+                  display: true,
+                  text: "Kecepatan (m/s)",
+                  font: { size: 14, weight: "bold" },
+                },
+              },
+              y: {
+                title: {
+                  display: true,
+                  text: "Tekanan Dinamis (kPa)",
+                  font: { size: 14, weight: "bold" },
+                },
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      // ===== SIMULASI TEKANAN TOTAL =====
+      let totalChart = null;
+
+      function updateTotalPressure() {
+        const staticPressure = parseFloat(document.getElementById("total-static-slider").value);
+        const velocity = parseFloat(document.getElementById("total-velocity-slider").value);
+        const density = parseFloat(document.getElementById("total-fluid-type").value);
+
+        document.getElementById("total-static-value").textContent = staticPressure.toLocaleString();
+        document.getElementById("total-velocity-value").textContent = velocity;
+
+        const dynamicPressure = 0.5 * density * velocity * velocity;
+        const totalPressure = staticPressure + dynamicPressure;
+
+        const percentStatic = ((staticPressure / totalPressure) * 100).toFixed(2);
+        const percentDynamic = ((dynamicPressure / totalPressure) * 100).toFixed(2);
+
+        document.getElementById("total-static-display").textContent = staticPressure.toLocaleString() + " Pa";
+        document.getElementById("total-dynamic-display").textContent = dynamicPressure.toFixed(0) + " Pa";
+        document.getElementById("total-pressure-display").textContent = totalPressure.toFixed(0) + " Pa";
+        document.getElementById("percent-static").textContent = percentStatic;
+        document.getElementById("percent-dynamic").textContent = percentDynamic;
+
+        document.getElementById("bar-static").style.width = percentStatic + "%";
+        document.getElementById("bar-dynamic").style.width = percentDynamic + "%";
+
+        updateTotalChart(staticPressure, density);
+      }
+
+      function updateTotalChart(staticPressure, density) {
+        const ctx = document.getElementById("total-pressure-chart");
+        if (!ctx) return;
+
+        const velocities = [];
+        const staticData = [];
+        const dynamicData = [];
+        const totalData = [];
+
+        for (let v = 0; v <= 100; v += 5) {
+          velocities.push(v);
+          const pDynamic = 0.5 * density * v * v;
+          staticData.push(staticPressure / 1000);
+          dynamicData.push(pDynamic / 1000);
+          totalData.push((staticPressure + pDynamic) / 1000);
+        }
+
+        if (totalChart) {
+          totalChart.destroy();
+        }
+
+        totalChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: velocities,
+            datasets: [
+              {
+                label: "Tekanan Statis (kPa)",
+                data: staticData,
+                borderColor: "#3b82f6",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                borderWidth: 2,
+                fill: false,
+              },
+              {
+                label: "Tekanan Dinamis (kPa)",
+                data: dynamicData,
+                borderColor: "#10b981",
+                backgroundColor: "rgba(16, 185, 129, 0.1)",
+                borderWidth: 2,
+                fill: false,
+              },
+              {
+                label: "Tekanan Total (kPa)",
+                data: totalData,
+                borderColor: "#a855f7",
+                backgroundColor: "rgba(168, 85, 247, 0.1)",
+                borderWidth: 3,
+                fill: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: "top",
+              },
+              title: {
+                display: true,
+                text: "Komposisi Tekanan Total (P₀ = P + ½ρv²)",
+                font: { size: 16, weight: "bold" },
+              },
+            },
+            scales: {
+              x: {
+                title: {
+                  display: true,
+                  text: "Kecepatan (m/s)",
+                  font: { size: 14, weight: "bold" },
+                },
+              },
+              y: {
+                title: {
+                  display: true,
+                  text: "Tekanan (kPa)",
+                  font: { size: 14, weight: "bold" },
+                },
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      // Event Listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        // Static Pressure
+        const staticHeightSlider = document.getElementById("static-height-slider");
+        const staticFluidType = document.getElementById("static-fluid-type");
+        const staticAtmSlider = document.getElementById("static-atm-slider");
+
+        if (staticHeightSlider) staticHeightSlider.addEventListener("input", updateStaticPressure);
+        if (staticFluidType) staticFluidType.addEventListener("change", updateStaticPressure);
+        if (staticAtmSlider) staticAtmSlider.addEventListener("input", updateStaticPressure);
+
+        // Dynamic Pressure
+        const dynamicVelocitySlider = document.getElementById("dynamic-velocity-slider");
+        const dynamicFluidType = document.getElementById("dynamic-fluid-type");
+
+        if (dynamicVelocitySlider) dynamicVelocitySlider.addEventListener("input", updateDynamicPressure);
+        if (dynamicFluidType) dynamicFluidType.addEventListener("change", updateDynamicPressure);
+
+        // Total Pressure
+        const totalStaticSlider = document.getElementById("total-static-slider");
+        const totalVelocitySlider = document.getElementById("total-velocity-slider");
+        const totalFluidType = document.getElementById("total-fluid-type");
+
+        if (totalStaticSlider) totalStaticSlider.addEventListener("input", updateTotalPressure);
+        if (totalVelocitySlider) totalVelocitySlider.addEventListener("input", updateTotalPressure);
+        if (totalFluidType) totalFluidType.addEventListener("change", updateTotalPressure);
+
+        // Initialize all simulations
+        updateStaticPressure();
+        updateDynamicPressure();
+        updateTotalPressure();
+      });
+
+      // Smooth Scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b0014f7268c0ddc',t:'MTc2NjA3NTgxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

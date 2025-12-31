@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Prinsip Kontinuitas Fluida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      * {
+        font-family: "Source Sans 3", sans-serif;
+      }
+      .nav-tab {
+        transition: all 0.2s ease;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-tab.active {
+        background: #eff6ff;
+        border-bottom-color: #2563eb;
+        color: #1d4ed8;
+      }
+      .nav-tab:not(.active):hover {
+        background: #f8fafc;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8);
+        box-shadow: 0 0 4px rgba(37, 99, 235, 0.5);
+      }
+      .info-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-left: 4px solid #2563eb;
+      }
+      .formula-box {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 2px solid #f59e0b;
+      }
+      .result-box {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        border: 2px solid #22c55e;
+      }
+      .velocity-indicator {
+        transition: all 0.3s ease;
+      }
+      @keyframes flowRight {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .flow-arrow {
+        animation: flowRight 0.5s ease-out;
+      }
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(to right, #bfdbfe, #2563eb);
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        border: 2px solid white;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        border: 2px solid white;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-b from-blue-50 to-white overflow-auto">
+    <div id="app-wrapper" class="w-full h-full min-h-full">
+      <div id="app-wrapper" class="w-full h-full min-h-full">
+      <div class="fixed top-7 left-7 z-50">
+        <a
+          href="aliran-fluida.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+
+          <span>Kembali</span>
+        </a>
+      </div>
+      <!-- Header -->
+      <header class="bg-gradient-to-r from-blue-700 to-blue-600 text-white py-5 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 id="main-title" class="text-2xl md:text-3xl font-bold tracking-tight">Prinsip Kontinuitas Fluida</h1>
+          <p class="text-blue-100 mt-1 text-sm md:text-base">Fluida Dinamis — Fisika SMA</p>
+        </div>
+      </header>
+      <!-- Navigation -->
+      <nav class="bg-white shadow-sm border-b border-blue-100 sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto flex">
+          <button id="tab-panduan" class="nav-tab active flex-1 py-4 px-4 font-semibold text-sm md:text-base text-gray-600" onclick="showSection('panduan')">Panduan Simulasi</button>
+          <button id="tab-simulasi" class="nav-tab flex-1 py-4 px-4 font-semibold text-sm md:text-base text-gray-600" onclick="showSection('simulasi')">Simulasi</button>
+          <button id="tab-kesimpulan" class="nav-tab flex-1 py-4 px-4 font-semibold text-sm md:text-base text-gray-600" onclick="showSection('kesimpulan')">Kesimpulan</button>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="max-w-4xl mx-auto p-4 md:p-6">
+        <!-- Section: Panduan -->
+        <section id="section-panduan" class="block">
+          <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-blue-100">
+            <h2 id="guide-title" class="text-xl md:text-2xl font-bold text-blue-800 mb-6 pb-3 border-b-2 border-blue-100">Panduan Simulasi</h2>
+            <div class="space-y-6">
+              <!-- Tujuan Simulasi -->
+              <div class="info-card rounded-xl p-5">
+                <h3 class="font-bold text-blue-800 mb-3 text-lg">Tujuan Simulasi</h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Simulasi ini bertujuan untuk membantu siswa <strong>memahami prinsip kontinuitas</strong> pada aliran fluida. Prinsip kontinuitas menyatakan bahwa pada aliran tunak fluida tak termampatkan,
+                  <strong>jumlah fluida yang mengalir setiap satuan waktu adalah sama di setiap penampang saluran</strong>.
+                </p>
+              </div>
+              <!-- Besaran yang Diamati -->
+              <div class="info-card rounded-xl p-5">
+                <h3 class="font-bold text-blue-800 mb-3 text-lg">Besaran yang Diamati</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="bg-white rounded-lg p-4 border border-blue-200">
+                    <p class="font-semibold text-blue-700 mb-1">Luas Penampang (A)</p>
+                    <p class="text-gray-600 text-sm">Luas bidang potong melintang pipa tempat fluida mengalir, dengan satuan cm²</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-4 border border-blue-200">
+                    <p class="font-semibold text-blue-700 mb-1">Kecepatan Aliran (v)</p>
+                    <p class="text-gray-600 text-sm">Kelajuan fluida saat melewati suatu penampang pipa, dengan satuan cm/s</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Persamaan Kontinuitas -->
+              <div class="formula-box rounded-xl p-5">
+                <h3 class="font-bold text-amber-800 mb-3 text-lg">Persamaan Kontinuitas</h3>
+                <div class="bg-white rounded-lg p-5 text-center shadow-sm">
+                  <p class="text-3xl md:text-4xl font-bold text-blue-700 mb-3">A₁ × v₁ = A₂ × v₂</p>
+                  <p class="text-gray-600 text-sm">Hasil kali luas penampang dan kecepatan aliran <strong>selalu konstan</strong> di setiap titik pada pipa</p>
+                </div>
+                <div class="mt-4 bg-white/70 rounded-lg p-3 text-sm text-gray-700">
+                  <p><strong>Implikasi:</strong></p>
+                  <ul class="mt-2 space-y-1 ml-4">
+                    <li>• Jika A mengecil → v meningkat (fluida bergerak lebih cepat)</li>
+                    <li>• Jika A membesar → v menurun (fluida bergerak lebih lambat)</li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Asumsi Simulasi -->
+              <div class="info-card rounded-xl p-5">
+                <h3 class="font-bold text-blue-800 mb-3 text-lg">Asumsi dalam Simulasi</h3>
+                <div class="grid md:grid-cols-2 gap-3">
+                  <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-blue-200">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">1</span> <span class="text-gray-700">Fluida bersifat ideal</span>
+                  </div>
+                  <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-blue-200">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">2</span> <span class="text-gray-700">Fluida tak termampatkan</span>
+                  </div>
+                  <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-blue-200">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">3</span> <span class="text-gray-700">Aliran bersifat tunak (steady)</span>
+                  </div>
+                  <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-blue-200">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">4</span> <span class="text-gray-700">Tidak ada gesekan internal</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Cara Menjalankan -->
+              <div class="info-card rounded-xl p-5">
+                <h3 class="font-bold text-blue-800 mb-3 text-lg">Cara Menjalankan Simulasi</h3>
+                <ol class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">1</span>
+                    <span class="text-gray-700">Buka tab <strong>"Simulasi"</strong> pada menu navigasi di atas</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">2</span>
+                    <span class="text-gray-700">Gunakan <strong>slider</strong> untuk mengatur luas penampang bagian tengah pipa</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">3</span>
+                    <span class="text-gray-700">Tekan tombol <strong>"Mulai"</strong> untuk menjalankan animasi aliran fluida</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">4</span>
+                    <span class="text-gray-700">Amati pergerakan partikel dan <strong>bandingkan kecepatan</strong> di setiap bagian pipa</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">5</span>
+                    <span class="text-gray-700">Perhatikan nilai <strong>A × v</strong> yang selalu konstan di setiap penampang</span>
+                  </li>
+                </ol>
+              </div>
+              <!-- Yang Perlu Diamati -->
+              <div class="bg-blue-50 rounded-xl p-5 border border-blue-200">
+                <h3 class="font-bold text-blue-800 mb-3 text-lg">Yang Perlu Diamati</h3>
+                <ul class="space-y-2 text-gray-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-blue-600 mt-1">▸</span> <span>Perhatikan <strong>kecepatan partikel</strong> saat melewati bagian pipa yang berbeda ukurannya</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-blue-600 mt-1">▸</span> <span>Bandingkan <strong>panjang panah kecepatan</strong> di setiap bagian pipa</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-blue-600 mt-1">▸</span> <span>Amati bahwa hasil kali <strong>A × v bernilai sama</strong> di semua penampang</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Section: Simulasi -->
+        <section id="section-simulasi" class="hidden">
+          <div class="bg-white rounded-2xl shadow-lg p-5 md:p-6 border border-blue-100">
+            <h2 class="text-xl md:text-2xl font-bold text-blue-800 mb-5 pb-3 border-b-2 border-blue-100">Simulasi Prinsip Kontinuitas</h2>
+            <!-- Control Panel -->
+            <div class="bg-gray-50 rounded-xl p-5 mb-5 border border-gray-200">
+              <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex-1">
+                  <label class="block text-sm font-semibold text-gray-700 mb-2"> Luas Penampang Tengah (A₂): <span id="area-value" class="text-blue-600 text-lg">10</span> cm² </label>
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs text-gray-500 font-medium whitespace-nowrap">Sempit (4)</span> <input type="range" id="area-slider" min="4" max="20" value="10" class="flex-1 cursor-pointer" />
+                    <span class="text-xs text-gray-500 font-medium whitespace-nowrap">Lebar (20)</span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button id="btn-start" onclick="toggleSimulation()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow transition-all duration-200 flex items-center gap-2">
+                    <span id="btn-icon">▶</span> <span id="btn-text">Mulai</span>
+                  </button>
+                  <button onclick="resetSimulation()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg shadow transition-all duration-200">↺</button>
+                </div>
+              </div>
+            </div>
+            <!-- Simulation Visualization -->
+            <div class="bg-gradient-to-b from-slate-100 to-slate-200 rounded-xl p-4 mb-5 border border-slate-300">
+              <p class="text-center text-gray-600 font-medium mb-2 text-sm">Arah Aliran Fluida →</p>
+              <div id="simulation-container" class="relative w-full" style="height: 200px">
+                <svg id="pipe-svg" viewbox="0 0 800 180" class="w-full h-full" preserveaspectratio="xMidYMid meet">
+                  <defs>
+                    <lineargradient id="pipeWall" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #4b5563" />
+                      <stop offset="50%" style="stop-color: #6b7280" />
+                      <stop offset="100%" style="stop-color: #4b5563" />
+                    </lineargradient>
+                    <lineargradient id="fluidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color: #60a5fa" />
+                      <stop offset="50%" style="stop-color: #3b82f6" />
+                      <stop offset="100%" style="stop-color: #60a5fa" />
+                    </lineargradient>
+                  </defs>
+                  <!-- Background -->
+                  <rect width="800" height="180" fill="#e2e8f0" rx="8" />
+                  <!-- Section Labels -->
+                  <text x="200" y="22" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="600">Penampang 1 (Lebar)</text>
+                  <text x="600" y="22" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="600" id="section-label">Penampang 2 (Sempit)</text>
+                  <!-- Left Section - Wide -->
+                  <rect x="0" y="40" width="350" height="100" fill="url(#pipeWall)" rx="4" />
+                  <rect x="6" y="46" width="338" height="88" fill="url(#fluidGrad)" opacity="0.75" rx="2" />
+                  <!-- Transition Section -->
+                  <path id="pipe-wall-center" d="M 350 40 L 450 60 L 450 120 L 350 140 Z" fill="url(#pipeWall)" />
+                  <path id="fluid-center" d="M 356 46 L 444 62 L 444 118 L 356 134 Z" fill="url(#fluidGrad)" opacity="0.75" />
+                  <!-- Right Section - Narrow -->
+                  <rect id="pipe-narrow" x="450" y="60" width="350" height="60" fill="url(#pipeWall)" rx="4" />
+                  <rect id="fluid-narrow" x="456" y="66" width="338" height="48" fill="url(#fluidGrad)" opacity="0.75" rx="2" />
+                  <!-- Velocity Arrows -->
+                  <g id="velocity-arrows">
+                    <!-- Left Arrow - Slow -->
+                    <g class="velocity-indicator" transform="translate(175, 90)">
+                      <rect x="-20" y="-6" width="40" height="12" fill="#16a34a" rx="2" />
+                      <polygon points="25,-10 25,10 42,0" fill="#16a34a" />
+                    </g>
+                    <!-- Right Arrow - Fast -->
+                    <g id="center-arrow" class="velocity-indicator" transform="translate(625, 90)">
+                      <rect x="-40" y="-7" width="80" height="14" fill="#dc2626" rx="2" />
+                      <polygon points="45,-12 45,12 65,0" fill="#dc2626" />
+                    </g>
+                  </g>
+                  <!-- Velocity Labels -->
+                  <text x="175" y="165" text-anchor="middle" fill="#15803d" font-size="13" font-weight="600">v₁ = lambat</text>
+                  <text x="625" y="165" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="600" id="v-label-center">v₂ = cepat</text></svg
+                ><!-- Particle Container -->
+                <div id="particle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+              </div>
+            </div>
+            <!-- Data Display -->
+            <div class="grid md:grid-cols-2 gap-5 mb-5">
+              <!-- Penampang 1 - Lebar -->
+              <div class="bg-green-50 rounded-xl p-5 border-2 border-green-300">
+                <h4 class="font-bold text-green-700 mb-4 text-center pb-2 border-b border-green-200 text-lg">Penampang 1 (Lebar)</h4>
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center bg-white rounded-lg p-3"><span class="text-gray-600 font-medium">Luas (A₁)</span> <span class="font-bold text-gray-800 text-xl">20 cm²</span></div>
+                  <div class="flex justify-between items-center bg-white rounded-lg p-3"><span class="text-gray-600 font-medium">Kecepatan (v₁)</span> <span id="v1-display" class="font-bold text-green-600 text-xl">5 cm/s</span></div>
+                  <div class="bg-green-100 rounded-lg p-4 text-center mt-3 border border-green-200">
+                    <span class="text-sm text-gray-600">A₁ × v₁ =</span>
+                    <p class="font-bold text-green-700 text-2xl">100 cm³/s</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Penampang 2 - Sempit (Variabel) -->
+              <div class="bg-red-50 rounded-xl p-5 border-2 border-red-300">
+                <h4 class="font-bold text-red-700 mb-4 text-center pb-2 border-b border-red-200 text-lg">Penampang 2 (Sempit)</h4>
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center bg-white rounded-lg p-3"><span class="text-gray-600 font-medium">Luas (A₂)</span> <span id="a2-display" class="font-bold text-red-600 text-xl">10 cm²</span></div>
+                  <div class="flex justify-between items-center bg-white rounded-lg p-3"><span class="text-gray-600 font-medium">Kecepatan (v₂)</span> <span id="v2-display" class="font-bold text-red-600 text-xl">10 cm/s</span></div>
+                  <div class="bg-green-100 rounded-lg p-4 text-center mt-3 border border-green-200">
+                    <span class="text-sm text-gray-600">A₂ × v₂ =</span>
+                    <p id="av2-display" class="font-bold text-green-700 text-2xl">100 cm³/s</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Continuity Verification -->
+            <div class="result-box rounded-xl p-5">
+              <h4 class="font-bold text-green-800 mb-3 text-center text-lg">Verifikasi Prinsip Kontinuitas</h4>
+              <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+                <p class="text-gray-600 mb-2">Hasil kali A × v di kedua penampang:</p>
+                <p class="text-2xl md:text-3xl font-bold text-green-600 mb-2">A₁ × v₁ = A₂ × v₂ = <span class="text-green-700">100 cm³/s</span></p>
+                <p class="text-sm text-gray-500 bg-green-50 rounded-lg p-2 mt-3">Terbukti: Meskipun luas penampang dan kecepatan berbeda, <strong>hasil kali A × v selalu konstan</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Section: Kesimpulan -->
+        <section id="section-kesimpulan" class="hidden">
+          <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-blue-100">
+            <h2 id="conclusion-title" class="text-xl md:text-2xl font-bold text-blue-800 mb-6 pb-3 border-b-2 border-blue-100">Kesimpulan Simulasi</h2>
+            <div class="space-y-6">
+              <!-- Hasil Pengamatan -->
+              <div class="bg-blue-600 rounded-xl p-6 text-white">
+                <h3 class="font-bold text-xl mb-4 text-center">Hasil Pengamatan</h3>
+                <div class="space-y-4">
+                  <div class="bg-white/10 rounded-lg p-4">
+                    <p class="font-semibold mb-1">1. Prinsip Kekekalan Aliran</p>
+                    <p class="text-blue-100 text-sm">Prinsip kontinuitas menyatakan bahwa aliran fluida bersifat kekal pada setiap penampang. Jumlah fluida yang masuk sama dengan jumlah fluida yang keluar.</p>
+                  </div>
+                  <div class="bg-white/10 rounded-lg p-4">
+                    <p class="font-semibold mb-1">2. Hubungan Luas dan Kecepatan</p>
+                    <p class="text-blue-100 text-sm">Kecepatan aliran fluida bergantung pada luas penampang saluran. Keduanya berbanding terbalik: A besar → v kecil, dan A kecil → v besar.</p>
+                  </div>
+                  <div class="bg-white/10 rounded-lg p-4">
+                    <p class="font-semibold mb-1">3. Persamaan Kontinuitas</p>
+                    <p class="text-blue-100 text-sm">Pada aliran tunak fluida ideal, perubahan luas penampang menyebabkan perubahan kecepatan sedemikian rupa sehingga hasil kali A × v tetap konstan.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Perbandingan Visual -->
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-red-50 rounded-xl p-5 border border-red-200">
+                  <h4 class="font-bold text-red-700 mb-3 text-center">Penampang Sempit</h4>
+                  <ul class="space-y-2 text-gray-700 text-sm">
+                    <li class="flex items-center gap-2"><span class="text-red-500">→</span> Luas penampang (A) <strong>kecil</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-red-500">→</span> Kecepatan aliran (v) <strong>besar</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Hasil kali A × v <strong>tetap</strong></li>
+                  </ul>
+                </div>
+                <div class="bg-green-50 rounded-xl p-5 border border-green-200">
+                  <h4 class="font-bold text-green-700 mb-3 text-center">Penampang Lebar</h4>
+                  <ul class="space-y-2 text-gray-700 text-sm">
+                    <li class="flex items-center gap-2"><span class="text-green-500">→</span> Luas penampang (A) <strong>besar</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">→</span> Kecepatan aliran (v) <strong>kecil</strong></li>
+                    <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Hasil kali A × v <strong>tetap</strong></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Rumus Kunci -->
+              <div class="formula-box rounded-xl p-5">
+                <h4 class="font-bold text-amber-800 mb-3 text-center">Persamaan Kontinuitas</h4>
+                <div class="bg-white rounded-lg p-5 text-center shadow-sm">
+                  <p class="text-3xl md:text-4xl font-bold text-blue-700 mb-3">A₁ × v₁ = A₂ × v₂ = konstan</p>
+                  <p class="text-gray-600 text-sm">Pada fluida ideal tak termampatkan dengan aliran tunak</p>
+                </div>
+              </div>
+              <!-- Manfaat Simulasi -->
+              <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
+                <h4 class="font-bold text-gray-800 mb-3">Manfaat Simulasi</h4>
+                <p class="text-gray-700 leading-relaxed">
+                  Simulasi ini membantu memahami prinsip kontinuitas secara <strong>visual dan konseptual</strong>. Dengan mengamati pergerakan partikel fluida dan perubahan kecepatan di berbagai penampang pipa, siswa dapat memahami
+                  hubungan antara luas penampang dan kecepatan aliran secara intuitif sebelum mempelajari konsep lanjutan seperti debit dan persamaan Bernoulli.
+                </p>
+              </div>
+              <!-- Catatan Penting -->
+              <div class="bg-blue-50 rounded-xl p-5 border border-blue-200">
+                <h4 class="font-bold text-blue-800 mb-3">Catatan Penting</h4>
+                <ul class="space-y-2 text-gray-700 text-sm">
+                  <li class="flex items-start gap-2"><span class="text-blue-600 mt-0.5">•</span> <span>Prinsip kontinuitas berlaku untuk fluida ideal yang tidak termampatkan</span></li>
+                  <li class="flex items-start gap-2"><span class="text-blue-600 mt-0.5">•</span> <span>Aliran harus bersifat tunak (steady), artinya kecepatan di setiap titik tidak berubah terhadap waktu</span></li>
+                  <li class="flex items-start gap-2"><span class="text-blue-600 mt-0.5">•</span> <span>Simulasi ini mengabaikan gesekan internal fluida (viskositas)</span></li>
+                  <li class="flex items-start gap-2"><span class="text-blue-600 mt-0.5">•</span> <span>Prinsip kontinuitas merupakan penerapan hukum kekekalan massa pada fluida</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-slate-700 text-slate-300 py-4 px-6 mt-6">
+        <div class="max-w-4xl mx-auto text-center text-sm">
+          <p class="font-medium">Media Pembelajaran Fisika — Prinsip Kontinuitas Fluida</p>
+          <p class="text-slate-400 mt-1">Tingkat SMA • Fluida Dinamis</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        main_title: "Prinsip Kontinuitas Fluida",
+        guide_title: "Panduan Simulasi",
+        conclusion_title: "Kesimpulan Simulasi",
+        background_color: "#eff6ff",
+        header_color: "#1d4ed8",
+        text_color: "#1e3a8a",
+        accent_color: "#3b82f6",
+        surface_color: "#ffffff",
+      };
+
+      // Physics constants
+      const FIXED_AREA = 20; // cm²
+      const CONSTANT_AV = 100; // A × v = constant (cm³/s)
+      const FIXED_VELOCITY = CONSTANT_AV / FIXED_AREA; // 5 cm/s
+
+      // State variables
+      let isRunning = false;
+      let animationFrameId = null;
+      let particles = [];
+      let lastTimestamp = 0;
+      let currentArea = 10;
+
+      // Calculate velocity based on continuity equation
+      function calculateVelocity(area) {
+        return CONSTANT_AV / area;
+      }
+
+      // Particle class for fluid visualization
+      class Particle {
+        constructor(container) {
+          this.container = container;
+          this.reset();
+          this.createElement();
+        }
+
+        reset() {
+          this.x = Math.random() * 20;
+          this.baseY = 0.2 + Math.random() * 0.6;
+          this.size = 6 + Math.random() * 4;
+          this.opacity = 0.6 + Math.random() * 0.4;
+        }
+
+        createElement() {
+          this.element = document.createElement("div");
+          this.element.className = "particle";
+          this.element.style.width = this.size + "px";
+          this.element.style.height = this.size + "px";
+          this.container.appendChild(this.element);
+        }
+
+        // Get speed based on position in pipe (2 sections: wide then narrow)
+        getSpeed() {
+          const v2 = calculateVelocity(currentArea);
+
+          if (this.x < 350) {
+            // Wide section - slow
+            return FIXED_VELOCITY * 0.4;
+          } else if (this.x < 450) {
+            // Transition section
+            const progress = (this.x - 350) / 100;
+            return (FIXED_VELOCITY + progress * (v2 - FIXED_VELOCITY)) * 0.4;
+          } else {
+            // Narrow section - fast
+            return v2 * 0.4;
+          }
+        }
+
+        // Get Y bounds based on pipe shape (2 sections)
+        getYBounds() {
+          const centerY = 90;
+          const wideHalfHeight = 40;
+          const narrowHalfHeight = (currentArea / FIXED_AREA) * wideHalfHeight;
+
+          if (this.x < 350) {
+            // Wide section
+            return { center: centerY, halfHeight: wideHalfHeight };
+          } else if (this.x < 450) {
+            // Transition section
+            const progress = (this.x - 350) / 100;
+            return { center: centerY, halfHeight: wideHalfHeight - progress * (wideHalfHeight - narrowHalfHeight) };
+          } else {
+            // Narrow section
+            return { center: centerY, halfHeight: narrowHalfHeight };
+          }
+        }
+
+        update() {
+          this.x += this.getSpeed();
+          if (this.x > 800) this.reset();
+
+          const bounds = this.getYBounds();
+          const y = bounds.center + (this.baseY - 0.5) * 2 * bounds.halfHeight;
+
+          const rect = this.container.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+
+          const scaleX = rect.width / 800;
+          const scaleY = rect.height / 180;
+
+          this.element.style.left = this.x * scaleX + "px";
+          this.element.style.top = y * scaleY + "px";
+          this.element.style.opacity = this.opacity;
+        }
+
+        destroy() {
+          if (this.element && this.element.parentNode) {
+            this.element.remove();
+          }
+        }
+      }
+
+      // Update pipe visualization based on current area (2 sections)
+      function updatePipeVisualization() {
+        const ratio = currentArea / FIXED_AREA;
+        const centerY = 90;
+        const wideHalf = 50;
+        const narrowHalf = wideHalf * ratio;
+
+        const narrowTopY = centerY - narrowHalf;
+        const narrowBottomY = centerY + narrowHalf;
+
+        // Update transition path
+        const pipeWall = document.getElementById("pipe-wall-center");
+        pipeWall.setAttribute("d", `M 350 40 L 450 ${narrowTopY - 6} L 450 ${narrowBottomY + 6} L 350 140 Z`);
+
+        const fluid = document.getElementById("fluid-center");
+        fluid.setAttribute("d", `M 356 46 L 444 ${narrowTopY} L 444 ${narrowBottomY} L 356 134 Z`);
+
+        // Update narrow pipe section
+        const pipeNarrow = document.getElementById("pipe-narrow");
+        const fluidNarrow = document.getElementById("fluid-narrow");
+        const narrowHeight = narrowHalf * 2 + 12;
+        const narrowY = centerY - narrowHalf - 6;
+
+        pipeNarrow.setAttribute("y", narrowY);
+        pipeNarrow.setAttribute("height", narrowHeight);
+
+        fluidNarrow.setAttribute("y", narrowY + 6);
+        fluidNarrow.setAttribute("height", narrowHeight - 12);
+
+        // Update arrow based on velocity
+        const v2 = calculateVelocity(currentArea);
+        const arrowScale = Math.min(v2 / 10, 2.5);
+        const centerArrow = document.getElementById("center-arrow");
+        centerArrow.setAttribute("transform", `translate(625, 90) scale(${arrowScale}, 1)`);
+
+        // Update section label
+        const sectionLabel = document.getElementById("section-label");
+        if (currentArea < 8) {
+          sectionLabel.textContent = "Penampang 2 (Sangat Sempit)";
+        } else if (currentArea < 15) {
+          sectionLabel.textContent = "Penampang 2 (Sempit)";
+        } else {
+          sectionLabel.textContent = "Penampang 2 (Lebar)";
+        }
+
+        // Update velocity label
+        const vLabel = document.getElementById("v-label-center");
+        if (v2 > 15) {
+          vLabel.textContent = "v₂ = sangat cepat";
+          vLabel.setAttribute("fill", "#991b1b");
+        } else if (v2 > 8) {
+          vLabel.textContent = "v₂ = cepat";
+          vLabel.setAttribute("fill", "#b91c1c");
+        } else if (v2 > 5.5) {
+          vLabel.textContent = "v₂ = sedang";
+          vLabel.setAttribute("fill", "#d97706");
+        } else {
+          vLabel.textContent = "v₂ = lambat";
+          vLabel.setAttribute("fill", "#15803d");
+        }
+      }
+
+      // Update data displays
+      function updateDataDisplays() {
+        const v2 = calculateVelocity(currentArea);
+
+        document.getElementById("a2-display").textContent = currentArea + " cm²";
+        document.getElementById("v2-display").textContent = v2.toFixed(1) + " cm/s";
+        document.getElementById("av2-display").textContent = CONSTANT_AV + " cm³/s";
+      }
+
+      // Show section
+      function showSection(section) {
+        const sections = ["panduan", "simulasi", "kesimpulan"];
+        sections.forEach((s) => {
+          document.getElementById("section-" + s).classList.add("hidden");
+          const tab = document.getElementById("tab-" + s);
+          tab.classList.remove("active");
+        });
+
+        document.getElementById("section-" + section).classList.remove("hidden");
+        document.getElementById("tab-" + section).classList.add("active");
+      }
+
+      // Toggle simulation
+      function toggleSimulation() {
+        if (isRunning) {
+          stopSimulation();
+        } else {
+          startSimulation();
+        }
+      }
+
+      // Start simulation
+      function startSimulation() {
+        isRunning = true;
+        lastTimestamp = performance.now();
+
+        document.getElementById("btn-icon").textContent = "⏸";
+        document.getElementById("btn-text").textContent = "Jeda";
+        document.getElementById("btn-start").classList.remove("bg-blue-600", "hover:bg-blue-700");
+        document.getElementById("btn-start").classList.add("bg-amber-500", "hover:bg-amber-600");
+
+        // Create particles if not exists
+        if (particles.length === 0) {
+          const container = document.getElementById("particle-container");
+          for (let i = 0; i < 30; i++) {
+            const p = new Particle(container);
+            p.x = Math.random() * 800;
+            particles.push(p);
+          }
+        }
+
+        animate();
+      }
+
+      // Stop simulation
+      function stopSimulation() {
+        isRunning = false;
+        document.getElementById("btn-icon").textContent = "▶";
+        document.getElementById("btn-text").textContent = "Lanjut";
+        document.getElementById("btn-start").classList.add("bg-blue-600", "hover:bg-blue-700");
+        document.getElementById("btn-start").classList.remove("bg-amber-500", "hover:bg-amber-600");
+
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
+      }
+
+      // Reset simulation
+      function resetSimulation() {
+        stopSimulation();
+        particles.forEach((p) => p.destroy());
+        particles = [];
+        document.getElementById("btn-text").textContent = "Mulai";
+      }
+
+      // Animation loop
+      function animate(timestamp) {
+        if (!isRunning) return;
+
+        if (!timestamp || isNaN(timestamp)) {
+          animationFrameId = requestAnimationFrame(animate);
+          return;
+        }
+
+        lastTimestamp = timestamp;
+        particles.forEach((p) => p.update());
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      // Slider event
+      document.getElementById("area-slider").addEventListener("input", function (e) {
+        currentArea = parseInt(e.target.value);
+        document.getElementById("area-value").textContent = currentArea;
+        updatePipeVisualization();
+        updateDataDisplays();
+      });
+
+      // Initialize
+      updatePipeVisualization();
+      updateDataDisplays();
+
+      // Element SDK Integration
+      async function onConfigChange(config) {
+        const mainTitle = document.getElementById("main-title");
+        const guideTitle = document.getElementById("guide-title");
+        const conclusionTitle = document.getElementById("conclusion-title");
+
+        if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+        if (guideTitle) guideTitle.textContent = config.guide_title || defaultConfig.guide_title;
+        if (conclusionTitle) conclusionTitle.textContent = config.conclusion_title || defaultConfig.conclusion_title;
+
+        const bgColor = config.background_color || defaultConfig.background_color;
+        const headerColor = config.header_color || defaultConfig.header_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+
+        document.body.style.background = `linear-gradient(to bottom, ${bgColor}, white)`;
+
+        const header = document.querySelector("header");
+        if (header) {
+          header.style.background = `linear-gradient(to right, ${headerColor}, ${accentColor})`;
+        }
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => {
+                config.background_color = v;
+                window.elementSdk.setConfig({ background_color: v });
+              },
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => {
+                config.surface_color = v;
+                window.elementSdk.setConfig({ surface_color: v });
+              },
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => {
+                config.text_color = v;
+                window.elementSdk.setConfig({ text_color: v });
+              },
+            },
+            {
+              get: () => config.header_color || defaultConfig.header_color,
+              set: (v) => {
+                config.header_color = v;
+                window.elementSdk.setConfig({ header_color: v });
+              },
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (v) => {
+                config.accent_color = v;
+                window.elementSdk.setConfig({ accent_color: v });
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || "Source Sans 3",
+            set: (v) => {
+              config.font_family = v;
+              window.elementSdk.setConfig({ font_family: v });
+            },
+          },
+          fontSizeable: {
+            get: () => config.font_size || 16,
+            set: (v) => {
+              config.font_size = v;
+              window.elementSdk.setConfig({ font_size: v });
+            },
+          },
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["guide_title", config.guide_title || defaultConfig.guide_title],
+          ["conclusion_title", config.conclusion_title || defaultConfig.conclusion_title],
+        ]);
+      }
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b61767b30f5b772',t:'MTc2NzA5NjkyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluida Dinamis - Pembelajaran Fisika SMA</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      .container-fluid {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .section-card {
+        background: white;
+        border-radius: 12px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 4px solid;
+      }
+
+      .content-text {
+        font-size: 1.125rem;
+        line-height: 2;
+        margin-bottom: 1.5rem;
+        text-align: justify;
+      }
+
+      .highlight-box {
+        padding: 2rem;
+        border-radius: 8px;
+        margin: 2rem 0;
+        border-left: 6px solid;
+      }
+
+      .formula-box {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        padding: 2rem;
+        margin: 2rem 0;
+        text-align: center;
+        font-size: 1.5rem;
+        font-family: "Courier New", monospace;
+      }
+
+      .nav-btn {
+        cursor: pointer;
+        border: none;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #e1bee7 0%, #b39ddb 50%, #9fa8da 100%); position: relative">
+    <!-- Background Pattern dengan Awan -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden">
+      <!-- Awan 1 -->
+      <svg style="position: absolute; top: 10%; left: 5%; width: 150px; opacity: 0.15; animation: float1 20s ease-in-out infinite" viewbox="0 0 200 100">
+        <ellipse cx="50" cy="50" rx="40" ry="25" fill="white" />
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="white" />
+        <ellipse cx="110" cy="50" rx="45" ry="28" fill="white" />
+        <ellipse cx="140" cy="55" rx="35" ry="22" fill="white" /></svg
+      ><!-- Awan 2 -->
+      <svg style="position: absolute; top: 25%; right: 10%; width: 180px; opacity: 0.12; animation: float2 25s ease-in-out infinite" viewbox="0 0 200 100">
+        <ellipse cx="50" cy="50" rx="40" ry="25" fill="white" />
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="white" />
+        <ellipse cx="110" cy="50" rx="45" ry="28" fill="white" />
+        <ellipse cx="140" cy="55" rx="35" ry="22" fill="white" /></svg
+      ><!-- Awan 3 -->
+      <svg style="position: absolute; top: 45%; left: 15%; width: 120px; opacity: 0.1; animation: float3 22s ease-in-out infinite" viewbox="0 0 200 100">
+        <ellipse cx="50" cy="50" rx="40" ry="25" fill="white" />
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="white" />
+        <ellipse cx="110" cy="50" rx="45" ry="28" fill="white" /></svg
+      ><!-- Awan 4 -->
+      <svg style="position: absolute; top: 60%; right: 20%; width: 160px; opacity: 0.13; animation: float1 18s ease-in-out infinite" viewbox="0 0 200 100">
+        <ellipse cx="50" cy="50" rx="40" ry="25" fill="white" />
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="white" />
+        <ellipse cx="110" cy="50" rx="45" ry="28" fill="white" />
+        <ellipse cx="140" cy="55" rx="35" ry="22" fill="white" /></svg
+      ><!-- Awan 5 -->
+      <svg style="position: absolute; top: 75%; left: 25%; width: 140px; opacity: 0.11; animation: float2 24s ease-in-out infinite" viewbox="0 0 200 100">
+        <ellipse cx="50" cy="50" rx="40" ry="25" fill="white" />
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="white" />
+        <ellipse cx="110" cy="50" rx="45" ry="28" fill="white" /></svg
+      ><!-- Partikel kecil melayang -->
+      <div style="position: absolute; top: 20%; left: 40%; width: 8px; height: 8px; background: white; border-radius: 50%; opacity: 0.2; animation: sparkle 3s ease-in-out infinite"></div>
+      <div style="position: absolute; top: 35%; left: 60%; width: 6px; height: 6px; background: white; border-radius: 50%; opacity: 0.25; animation: sparkle 4s ease-in-out infinite 0.5s"></div>
+      <div style="position: absolute; top: 50%; left: 80%; width: 10px; height: 10px; background: white; border-radius: 50%; opacity: 0.15; animation: sparkle 3.5s ease-in-out infinite 1s"></div>
+      <div style="position: absolute; top: 70%; left: 30%; width: 7px; height: 7px; background: white; border-radius: 50%; opacity: 0.2; animation: sparkle 4.5s ease-in-out infinite 1.5s"></div>
+    </div>
+    <style>
+      @keyframes float1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, -20px);
+        }
+      }
+
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-25px, 15px);
+        }
+      }
+
+      @keyframes float3 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(20px, 25px);
+        }
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0.1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.5);
+        }
+      }</style
+    ><!-- HEADER -->
+    <div class="fixed top-7 left-7 z-50">
+      <a
+        href="fluida-dinamis.html"
+        class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+
+        <span>Kembali</span>
+      </a>
+    </div>
+    <header class="w-full py-16 text-center" style="background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%); position: relative; z-index: 1">
+      <div class="container-fluid">
+        <h1 id="main-title" class="text-6xl font-bold mb-4" style="color: #6a1b9a">Mengapa Atap Rumah Bisa Terangkat Saat Angin Topan?</h1>
+        <p id="subtitle" class="text-2xl" style="color: #7b1fa2">Memahami Tekanan Statis, Dinamis, dan Total dalam Fluida Bergerak</p>
+        <div class="mt-8 text-lg" style="color: #8e24aa">
+          <p>📚 Materi Pembelajaran Fisika SMA</p>
+        </div>
+      </div>
+    </header>
+    <!-- NAVIGATION -->
+    <nav class="w-full py-6 sticky top-0" style="background: linear-gradient(135deg, #fff9e6 0%, #ffe0f0 100%); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); position: sticky; z-index: 100">
+      <div class="container-fluid">
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="scrollToSection('section1')" class="nav-btn px-8 py-3 rounded-lg font-bold text-lg transition-all" style="background: #90caf9; color: #1565c0">📘 Tekanan Statis</button>
+          <button onclick="scrollToSection('section2')" class="nav-btn px-8 py-3 rounded-lg font-bold text-lg transition-all" style="background: #ce93d8; color: #7b1fa2">📗 Tekanan Dinamis</button>
+          <button onclick="scrollToSection('section3')" class="nav-btn px-8 py-3 rounded-lg font-bold text-lg transition-all" style="background: #ef9a9a; color: #c62828">📕 Tekanan Total</button>
+        </div>
+      </div>
+    </nav>
+    <!-- MAIN CONTENT -->
+    <main class="w-full py-12" style="position: relative; z-index: 1">
+      <div class="container-fluid">
+        <!-- STIMULUS KEHIDUPAN SEHARI-HARI -->
+        <section class="section-card" style="background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%)">
+          <div class="mb-8">
+            <div class="content-text" style="color: #4e342e">
+              Pada saat angin topan melanda suatu daerah, sering terlihat atap rumah terangkat bahkan terlepas, padahal tidak ada gaya dorong langsung dari bawah. Kejadian ini bukan disebabkan oleh lemahnya atap semata, tetapi berkaitan
+              erat dengan perbedaan tekanan udara di sekitar rumah.
+            </div>
+            <div class="content-text" style="color: #4e342e">
+              Ketika angin berhembus sangat kencang di atas atap, tekanan udara di atas atap menjadi lebih kecil dibandingkan tekanan udara di dalam rumah yang relatif diam. Perbedaan tekanan ini menimbulkan gaya ke atas yang dapat
+              mengangkat atap.
+            </div>
+          </div>
+          <!-- VIDEO STIMULUS -->
+          <div style="background: #fff3e0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem">
+            <div style="position: relative; width: 100%; padding-bottom: 56.25%; background: #ffe0b2; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15)">
+              <iframe
+                src="https://www.youtube.com/embed/PcHGR478Yys"
+                title="Stimulus Tekanan - Atap Rumah Terangkat Saat Angin Topan"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"
+              ></iframe>
+            </div>
+          </div>
+
+          <div style="background: #fff9c4; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem">
+            <p class="content-text" style="color: #5d4037">
+              Pada video tersebut terlihat atap rumah terangkat dan terlepas saat angin topan melanda. Tidak ada dorongan dari bawah atap, namun atap tetap bisa terangkat ke atas oleh hembusan angin yang sangat kencang.
+            </p>
+          </div>
+          <div class="highlight-box" style="background: #e1f5fe; border-color: #81d4fa">
+            <p class="content-text" style="color: #01579b; font-size: 1.25rem; font-weight: 600">"Mengapa angin yang bergerak di atas atap justru dapat mengangkat atap rumah, bukan hanya mendorongnya ke samping?"</p>
+          </div>
+          <div class="mt-6 text-center">
+            <p style="color: #4e342e; font-size: 1.25rem; font-weight: 600; line-height: 1.8">
+              ⬇️ Fenomena ini dapat dijelaskan melalui konsep <strong>tekanan statis</strong>, <strong>tekanan dinamis</strong>, dan <strong>tekanan total</strong> dalam fluida dinamis. ⬇️
+            </p>
+          </div>
+        </section>
+        <!-- BAGIAN 1: TEKANAN STATIS -->
+        <section id="section1" class="section-card" style="background: #e3f2fd">
+          <h2 id="section1-title" class="section-title" style="color: #1976d2; border-color: #90caf9">1. Tekanan Statis</h2>
+          <h3 class="text-2xl font-bold mb-4" style="color: #1976d2">Pengantar Konsep</h3>
+          <div class="content-text">
+            Dalam kondisi udara tenang atau aliran yang tidak berubah secara signifikan, udara tetap memberikan dorongan ke permukaan benda di sekitarnya. Dorongan ini berasal dari tumbukan partikel-partikel udara yang bergerak acak.
+            Walaupun tidak terlihat, efek tumbukan ini terjadi terus-menerus dan menghasilkan tekanan pada setiap permukaan yang bersentuhan dengan fluida.
+          </div>
+          <div class="content-text">Tekanan ini bekerja tegak lurus permukaan dan tidak bergantung pada arah aliran fluida.</div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #1976d2">Penurunan Rumus Tekanan Statis</h3>
+          <div class="highlight-box" style="background: #bbdefb; border-color: #90caf9">
+            <p class="content-text"><strong>Langkah 1:</strong> Tekanan didefinisikan sebagai:</p>
+            <div class="formula-box">P = F / A</div>
+            <p class="content-text"><strong>Langkah 2:</strong> Gaya yang bekerja pada suatu bidang berasal dari berat fluida:</p>
+            <div class="formula-box">F = mg</div>
+            <p class="content-text"><strong>Langkah 3:</strong> Massa fluida:</p>
+            <div class="formula-box">m = ρV</div>
+            <p class="content-text"><strong>Langkah 4:</strong> Volume fluida:</p>
+            <div class="formula-box">V = Ah</div>
+            <p class="content-text"><strong>Langkah 5:</strong> Substitusi:</p>
+            <div class="formula-box">F = ρAhg</div>
+            <p class="content-text"><strong>Langkah 6:</strong> Masukkan ke persamaan tekanan:</p>
+            <div class="formula-box">P = ρAhg / A</div>
+            <p class="content-text"><strong>Langkah 7:</strong> Sehingga diperoleh:</p>
+            <div class="formula-box" style="background: #fff3e0; border-color: #ff9800; font-weight: bold">P<sub>s</sub> = ρgh</div>
+            <div class="content-text mt-6">
+              <strong>Keterangan:</strong>
+            </div>
+            <ul class="list-disc list-inside space-y-2 ml-4" style="font-size: 1.125rem; line-height: 2">
+              <li>
+                <strong>P<sub>s</sub></strong> = tekanan statis (Pa)
+              </li>
+              <li><strong>ρ</strong> = massa jenis fluida (kg/m³)</li>
+              <li><strong>g</strong> = percepatan gravitasi (9,8 m/s²)</li>
+              <li><strong>h</strong> = kedalaman atau ketinggian fluida (m)</li>
+            </ul>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #1976d2">Simulasi Eksperimen Sederhana</h3>
+          <div class="highlight-box" style="background: #bbdefb; border-color: #90caf9">
+            <div id="static-experiment" class="text-center">
+              <button id="start-static-experiment" onclick="startStaticExperiment()" class="nav-btn px-10 py-4 rounded-lg font-bold text-xl transition-all mb-6" style="background: #64b5f6; color: #0d47a1">
+                🧪 Mulai Simulasi Eksperimen
+              </button>
+              <div id="experiment-display" style="display: none">
+                <div id="experiment-step" class="mb-6 p-8 rounded-lg" style="background: #e1f5fe; border: 3px solid #81d4fa">
+                  <h4 id="step-title" class="text-2xl font-bold mb-4" style="color: #1976d2"></h4>
+                  <p id="step-description" class="text-xl mb-6" style="line-height: 1.8; color: #01579b"></p>
+                  <div id="step-visual" class="mb-6" style="min-height: 300px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 2rem">
+                    <!-- Visual akan ditampilkan di sini -->
+                  </div>
+                  <div class="flex justify-center gap-4">
+                    <button id="prev-step" onclick="prevStep()" class="px-6 py-3 rounded-lg font-bold transition-all" style="background: #b0bec5; color: #37474f; display: none">← Sebelumnya</button>
+                    <button id="next-step" onclick="nextStep()" class="px-6 py-3 rounded-lg font-bold transition-all" style="background: #64b5f6; color: #0d47a1">Selanjutnya →</button>
+                    <button id="restart-experiment" onclick="restartExperiment()" class="px-6 py-3 rounded-lg font-bold transition-all" style="background: #81c784; color: #1b5e20; display: none">🔄 Ulangi Eksperimen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #1976d2">Ilustrasi Tekanan Statis</h3>
+          <div class="flex justify-center my-6">
+            <img src="img/tekanan-statis.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+          </div>
+          <div class="content-text mt-6" style="color: #01579b">
+            Ilustrasi tersebut menunjukkan kondisi udara yang tenang di sekitar rumah. Udara tetap memberikan tekanan ke seluruh permukaan rumah akibat tumbukan partikel-partikel udara yang bergerak acak.
+          </div>
+          <div class="content-text" style="color: #01579b">
+            Panah-panah kecil yang sama besar menggambarkan bahwa tekanan udara bekerja merata ke segala arah. Tekanan ini bekerja tegak lurus terhadap permukaan, baik pada atap maupun dinding rumah. Karena besar tekanan di setiap sisi
+            relatif sama, tidak terjadi gaya resultan yang dapat mengangkat atau merusak atap. Inilah yang disebut tekanan statis, yaitu tekanan fluida yang tidak dipengaruhi oleh kecepatan aliran.
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #1976d2">Keterkaitan dengan Fenomena Nyata</h3>
+          <div class="highlight-box" style="background: #c8e6c9; border-color: #81c784">
+            <ul class="list-disc list-inside space-y-3 ml-4" style="font-size: 1.125rem; line-height: 2; color: #2e7d32">
+              <li>Tekanan udara di luar rumah ≈ tekanan udara di dalam rumah</li>
+              <li>Tidak ada perbedaan tekanan yang signifikan</li>
+              <li>Atap rumah tetap stabil dan tidak terangkat</li>
+            </ul>
+          </div>
+          <div class="content-text mt-6" style="font-weight: 600; color: #388e3c">
+            Ilustrasi ini menjadi pembanding penting sebelum membahas kondisi saat terjadi angin kencang, di mana tekanan statis berubah akibat adanya tekanan dinamis.
+          </div>
+        </section>
+        <!-- BAGIAN 2: TEKANAN DINAMIS -->
+        <section id="section2" class="section-card" style="background: #f3e5f5">
+          <h2 id="section2-title" class="section-title" style="color: #8e24aa; border-color: #ce93d8">2. Tekanan Dinamis</h2>
+          <h3 class="text-2xl font-bold mb-4" style="color: #8e24aa">Pengantar Konsep</h3>
+          <div class="content-text">
+            Ketika udara mulai bergerak dengan kecepatan tinggi, seperti saat terjadi angin topan, udara membawa energi kinetik. Energi ini berperan penting dalam perubahan tekanan pada daerah aliran. Semakin cepat aliran udara, semakin
+            besar pengaruh gerak udara tersebut terhadap tekanan yang ditimbulkan.
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #8e24aa">Penurunan Rumus Tekanan Dinamis</h3>
+          <div class="highlight-box" style="background: #e1bee7; border-color: #ce93d8">
+            <p class="content-text"><strong>Energi kinetik fluida:</strong></p>
+            <div class="formula-box">E<sub>k</sub> = ½mv²</div>
+            <p class="content-text"><strong>Massa fluida:</strong></p>
+            <div class="formula-box">m = ρV</div>
+            <p class="content-text"><strong>Volume fluida:</strong></p>
+            <div class="formula-box">V = Al</div>
+            <p class="content-text"><strong>Substitusi:</strong></p>
+            <div class="formula-box">E<sub>k</sub> = ½ρAlv²</div>
+            <p class="content-text"><strong>Tekanan adalah energi per satuan volume:</strong></p>
+            <div class="formula-box">P = E / V</div>
+            <p class="content-text"><strong>Sehingga:</strong></p>
+            <div class="formula-box" style="background: #fff3e0; border-color: #ff9800; font-weight: bold">P<sub>d</sub> = ½ρv²</div>
+            <div class="content-text mt-6">
+              <strong>Keterangan:</strong>
+            </div>
+            <ul class="list-disc list-inside space-y-2 ml-4" style="font-size: 1.125rem; line-height: 2">
+              <li>
+                <strong>P<sub>d</sub></strong> = tekanan dinamis (Pa)
+              </li>
+              <li><strong>ρ</strong> = massa jenis fluida (kg/m³)</li>
+              <li><strong>v</strong> = kecepatan aliran fluida (m/s)</li>
+            </ul>
+          </div>
+
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #8e24aa">Ilustrasi Tekanan Dinamis</h3>
+          <div class="highlight-box" style="background: #f3e5f5; border-color: #ce93d8">
+            <div class="flex justify-center my-6">
+              <img src="img/tekanan-dinamis.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <div class="content-text" style="color: #6a1b9a">
+              Ilustrasi menunjukkan kondisi ketika angin kencang mengalir di atas atap rumah. Panah panjang di atas atap melambangkan kecepatan udara yang besar, sehingga udara memiliki energi kinetik tinggi.
+            </div>
+            <div class="content-text" style="color: #6a1b9a">
+              Kondisi ini menyebabkan tekanan dinamis meningkat dan tekanan statis di atas atap menurun. Di bagian bawah atap, udara relatif lebih lambat dan tenang, sehingga tekanannya didominasi oleh tekanan statis yang lebih besar.
+              Karena tekanan di bawah atap lebih besar daripada tekanan di atas atap.
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #8e24aa">Keterkaitan dengan Rumus Tekanan Dinamis</h3>
+          <div class="content-text">Secara matematis, tekanan dinamis dinyatakan oleh:</div>
+          <div class="formula-box">P<sub>d</sub> = ½ρv²</div>
+          <div class="content-text">Karena kecepatan udara di atas atap lebih besar, maka tekanan dinamis di atas atap lebih besar dibandingkan bagian bawah, sehingga tekanan statis di atas atap menjadi lebih kecil.</div>
+          <div class="content-text mt-6" style="font-weight: 600; color: #8e24aa">
+            Ketika aliran udara yang bergerak cepat ini dihentikan atau menabrak suatu permukaan, energi kinetiknya berubah menjadi tekanan maksimum yang disebut tekanan total.
+          </div>
+        </section>
+        <!-- BAGIAN 3: TEKANAN TOTAL -->
+        <section id="section3" class="section-card" style="background: #ffebee">
+          <h2 id="section3-title" class="section-title" style="color: #e57373; border-color: #ef9a9a">3. Tekanan Total</h2>
+          <h3 class="text-2xl font-bold mb-4" style="color: #e57373">Pengantar Konsep</h3>
+          <div class="content-text">
+            Dalam aliran fluida nyata, tekanan yang bekerja pada suatu titik merupakan gabungan dari tekanan akibat keadaan fluida dan tekanan akibat gerakannya. Oleh karena itu, diperlukan konsep tekanan yang mencakup keduanya secara
+            bersamaan.
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #e57373">Rumus Tekanan Total</h3>
+          <div class="highlight-box" style="background: #ffcdd2; border-color: #ef9a9a">
+            <p class="content-text">Tekanan total merupakan penjumlahan dari tekanan statis dan tekanan dinamis:</p>
+            <div class="formula-box" style="background: #fff3e0; border-color: #ff9800; font-weight: bold">P<sub>t</sub> = P<sub>s</sub> + P<sub>d</sub></div>
+            <p class="content-text">Atau dapat ditulis sebagai:</p>
+            <div class="formula-box" style="background: #fff3e0; border-color: #ff9800; font-weight: bold">P<sub>t</sub> = ρgh + ½ρv²</div>
+            <div class="content-text mt-6">
+              <strong>Keterangan:</strong>
+            </div>
+            <ul class="list-disc list-inside space-y-2 ml-4" style="font-size: 1.125rem; line-height: 2">
+              <li>
+                <strong>P<sub>t</sub></strong> = tekanan total (Pa)
+              </li>
+              <li>
+                <strong>P<sub>s</sub></strong> = tekanan statis (Pa)
+              </li>
+              <li>
+                <strong>P<sub>d</sub></strong> = tekanan dinamis (Pa)
+              </li>
+              <li><strong>ρ</strong> = massa jenis fluida (kg/m³)</li>
+              <li><strong>g</strong> = percepatan gravitasi (9,8 m/s²)</li>
+              <li><strong>h</strong> = ketinggian (m)</li>
+              <li><strong>v</strong> = kecepatan aliran fluida (m/s)</li>
+            </ul>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #e57373">Ilustrasi Tekanan Total</h3>
+          <div class="highlight-box" style="background: #ffebee; border-color: #ef9a9a">
+            <div class="flex justify-center my-6">
+              <img src="img/tekanan-total.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #e57373">Keterkaitan dengan Fenomena Atap Rumah</h3>
+          <div class="highlight-box" style="background: #c8e6c9; border-color: #81c784">
+            <ul class="list-disc list-inside space-y-3 ml-4" style="font-size: 1.125rem; line-height: 2">
+              <li>Udara di dalam rumah → tekanan statis besar</li>
+              <li>Udara di atas atap (angin cepat) → tekanan statis kecil</li>
+              <li>Perbedaan tekanan → gaya ke atas</li>
+              <li>Jika gaya ke atas lebih besar dari berat atap → atap terangkat</li>
+            </ul>
+          </div>
+          <h3 class="text-2xl font-bold mt-8 mb-4" style="color: #e57373">Ringkasan</h3>
+          <div class="highlight-box" style="background: #fff9c4; border-color: #ffeb3b">
+            <div class="content-text" style="color: #f57f17"><strong>Ringkasan rumus:</strong></div>
+            <div class="formula-box">P<sub>s</sub> = ρgh</div>
+            <div class="formula-box">P<sub>d</sub> = ½ρv²</div>
+            <div class="formula-box" style="background: #ffebee; border-color: #e57373; font-weight: bold">P<sub>t</sub> = P<sub>s</sub> + P<sub>d</sub></div>
+          </div>
+          <div class="highlight-box mt-6" style="background: linear-gradient(135deg, #b39ddb 0%, #9fa8da 100%); border: none">
+            <h3 class="text-xl font-bold mb-3 text-white">🎓 Kalimat Penutup</h3>
+            <p class="content-text text-white">Fenomena angin topan yang mengangkat atap rumah dapat dijelaskan dengan perbedaan tekanan akibat kecepatan aliran udara.</p>
+          </div>
+        </section>
+        <!-- RANGKUMAN -->
+        <section class="section-card" style="background: linear-gradient(135deg, #b39ddb 0%, #9fa8da 100%)">
+          <h2 class="section-title text-white" style="border-color: white">📌 RANGKUMAN</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-lg" style="background: #e1f5fe">
+              <h3 class="text-xl font-bold mb-3" style="color: #0277bd">Tekanan Statis</h3>
+              <p style="line-height: 1.8; color: #01579b">P<sub>statis</sub> = P₀ + ρgh</p>
+              <p class="mt-3" style="line-height: 1.8; color: #01579b">Bergantung pada kedalaman fluida</p>
+            </div>
+            <div class="p-6 rounded-lg" style="background: #f3e5f5">
+              <h3 class="text-xl font-bold mb-3" style="color: #7b1fa2">Tekanan Dinamis</h3>
+              <p style="line-height: 1.8; color: #6a1b9a">P<sub>dinamis</sub> = ½ρv²</p>
+              <p class="mt-3" style="line-height: 1.8; color: #6a1b9a">Bergantung pada kecepatan fluida</p>
+            </div>
+            <div class="p-6 rounded-lg" style="background: #ffebee">
+              <h3 class="text-xl font-bold mb-3" style="color: #c62828">Tekanan Total</h3>
+              <p style="line-height: 1.8; color: #b71c1c">P + ½ρv² + ρgh = konstan</p>
+              <p class="mt-3" style="line-height: 1.8; color: #b71c1c">Persamaan Bernoulli</p>
+            </div>
+          </div>
+          
+        </section>
+        <div class="flex justify-center mt-6">
+          <a href="hukum-bernoulli.html" window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Lanjut ke Hukum Bernoulli
+          </a>
+        </div>  
+      </div>
+    </main>
+    <!-- FOOTER -->
+    <footer class="w-full py-12 text-center" style="background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%); position: relative; z-index: 1">
+      <div class="container-fluid">
+        <p class="text-xl font-bold mb-2" style="color: #6a1b9a">FLUIDA DINAMIS</p>
+        <p style="color: #7b1fa2">Materi Pembelajaran Fisika SMA</p>
+        <p class="text-sm mt-4" style="color: #8e24aa">© 2025 - Pembelajaran Fisika Indonesia</p>
+      </div>
+    </footer>
+    <script>
+      // Data eksperimen tekanan statis
+      let currentStep = 0;
+      const experimentSteps = [
+        {
+          title: "Langkah 1: Persiapan",
+          description: "Letakkan selembar kertas di atas meja. Pastikan ruangan dalam kondisi tenang tanpa angin atau gerakan udara.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Meja -->
+            <rect x="50" y="200" width="300" height="20" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="60" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="330" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            
+            <!-- Tangan meletakkan kertas -->
+            <ellipse cx="280" cy="120" rx="30" ry="20" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <rect x="250" y="110" width="60" height="80" rx="10" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas -->
+            <rect x="120" y="170" width="160" height="30" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="130" y1="175" x2="270" y2="175" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="180" x2="270" y2="180" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="190" x2="270" y2="190" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas diletakkan di meja</text>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 2: Kondisi Tenang",
+          description: "Tidak ada angin, tidak ada gerakan. Ruangan dalam kondisi tenang dan udara stabil.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Meja -->
+            <rect x="50" y="200" width="300" height="20" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="60" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="330" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            
+            <!-- Kertas datar di meja -->
+            <rect x="120" y="180" width="160" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="130" y1="185" x2="270" y2="185" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="190" x2="270" y2="190" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="195" x2="270" y2="195" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Simbol ketenangan (gelombang datar) -->
+            <line x1="50" y1="100" x2="350" y2="100" stroke="#1565c0" stroke-width="2" stroke-dasharray="5,5"/>
+            <text x="200" y="85" text-anchor="middle" fill="#1565c0" font-size="14" font-weight="bold">Udara Tenang</text>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kondisi ruangan tenang</text>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 3: Observasi",
+          description: "Kertas tetap diam dan rata di permukaan meja. Tidak ada pergerakan atau perubahan posisi kertas.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Meja -->
+            <rect x="50" y="200" width="300" height="20" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="60" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            <rect x="330" y="220" width="10" height="60" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+            
+            <!-- Kertas datar di meja -->
+            <rect x="120" y="180" width="160" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="130" y1="185" x2="270" y2="185" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="190" x2="270" y2="190" stroke="#ccc" stroke-width="1"/>
+            <line x1="130" y1="195" x2="270" y2="195" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Panah tekanan dari atas (tekanan atmosfer) -->
+            <path d="M180,120 L180,175" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-static)"/>
+            <path d="M200,120 L200,175" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-static)"/>
+            <path d="M220,120 L220,175" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-static)"/>
+            
+            <!-- Panah tekanan dari bawah (tekanan dari meja) -->
+            <path d="M180,205 L180,210" stroke="#43a047" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <path d="M200,205 L200,210" stroke="#43a047" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <path d="M220,205 L220,210" stroke="#43a047" stroke-width="2" marker-end="url(#arrow-green)"/>
+            
+            <!-- Label -->
+            <text x="120" y="110" fill="#1565c0" font-size="12" font-weight="bold">Tekanan dari atas</text>
+            <text x="120" y="240" fill="#43a047" font-size="12" font-weight="bold">Reaksi dari meja</text>
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas tetap diam</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrow-static" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#1565c0" />
+              </marker>
+              <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#43a047" />
+              </marker>
+            </defs>
+          </svg>
+        `,
+        },
+        {
+          title: "Kesimpulan Eksperimen",
+          description:
+            "Dalam kondisi tenang, tekanan udara bekerja merata dari segala arah. Kertas menerima tekanan atmosfer dari atas dan gaya reaksi dari meja, sehingga tetap stabil tanpa pergerakan. Ini menunjukkan konsep tekanan statis.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kotak kesimpulan -->
+            <rect x="30" y="30" width="340" height="240" fill="#e3f2fd" stroke="#1565c0" stroke-width="3" rx="10"/>
+            
+            <!-- Ikon checklist -->
+            <circle cx="80" cy="80" r="25" fill="#43a047" stroke="#2e7d32" stroke-width="2"/>
+            <path d="M70,80 L77,87 L90,70" stroke="white" stroke-width="3" fill="none"/>
+            
+            <!-- Teks kesimpulan -->
+            <text x="200" y="90" text-anchor="middle" fill="#1565c0" font-size="18" font-weight="bold">Kesimpulan:</text>
+            
+            <text x="200" y="130" text-anchor="middle" fill="#333" font-size="14">Tekanan statis bekerja merata</text>
+            <text x="200" y="155" text-anchor="middle" fill="#333" font-size="14">dari segala arah pada kondisi tenang</text>
+            
+            <!-- Rumus -->
+            <rect x="100" y="180" width="200" height="60" fill="white" stroke="#1565c0" stroke-width="2" rx="5"/>
+            <text x="200" y="210" text-anchor="middle" fill="#1565c0" font-size="18" font-weight="bold">P = ρgh</text>
+            <text x="200" y="230" text-anchor="middle" fill="#666" font-size="12">Tekanan Statis</text>
+          </svg>
+        `,
+        },
+      ];
+
+      function startStaticExperiment() {
+        document.getElementById("start-static-experiment").style.display = "none";
+        document.getElementById("experiment-display").style.display = "block";
+        currentStep = 0;
+        showStep(currentStep);
+      }
+
+      function showStep(stepIndex) {
+        const step = experimentSteps[stepIndex];
+        document.getElementById("step-title").textContent = step.title;
+        document.getElementById("step-description").textContent = step.description;
+        document.getElementById("step-visual").innerHTML = step.visual;
+
+        // Tombol navigasi
+        const prevBtn = document.getElementById("prev-step");
+        const nextBtn = document.getElementById("next-step");
+        const restartBtn = document.getElementById("restart-experiment");
+
+        if (stepIndex === 0) {
+          prevBtn.style.display = "none";
+        } else {
+          prevBtn.style.display = "inline-block";
+        }
+
+        if (stepIndex === experimentSteps.length - 1) {
+          nextBtn.style.display = "none";
+          restartBtn.style.display = "inline-block";
+        } else {
+          nextBtn.style.display = "inline-block";
+          restartBtn.style.display = "none";
+        }
+      }
+
+      function nextStep() {
+        if (currentStep < experimentSteps.length - 1) {
+          currentStep++;
+          showStep(currentStep);
+        }
+      }
+
+      function prevStep() {
+        if (currentStep > 0) {
+          currentStep--;
+          showStep(currentStep);
+        }
+      }
+
+      function restartExperiment() {
+        currentStep = 0;
+        showStep(currentStep);
+      }
+
+      // Data eksperimen tekanan dinamis
+      let currentDynamicStep = 0;
+      const dynamicExperimentSteps = [
+        {
+          title: "Langkah 1: Persiapan",
+          description: "Seseorang memegang selembar kertas secara horizontal di depan wajahnya. Kertas dipegang dengan posisi rata dan stabil.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <path d="M190,165 Q200,175 210,165" stroke="#333" stroke-width="2" fill="none"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas horizontal -->
+            <rect x="100" y="170" width="200" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="110" y1="175" x2="290" y2="175" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="180" x2="290" y2="180" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="185" x2="290" y2="185" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas dipegang horizontal</text>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 2: Meniup Udara",
+          description: "Orang tersebut meniup udara dengan kuat di atas permukaan kertas. Aliran udara bergerak cepat di bagian atas kertas.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang (mulut terbuka) -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <ellipse cx="200" cy="165" rx="10" ry="8" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas horizontal -->
+            <rect x="100" y="170" width="200" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="110" y1="175" x2="290" y2="175" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="180" x2="290" y2="180" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="185" x2="290" y2="185" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Aliran udara (panah panjang) -->
+            <path d="M210,155 L240,155" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic)"/>
+            <path d="M210,145 L250,145" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic)"/>
+            <path d="M210,135 L260,135" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic)"/>
+            
+            <!-- Label angin -->
+            <text x="280" y="145" fill="#7b1fa2" font-size="14" font-weight="bold">Angin Kencang</text>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Meniup udara di atas kertas</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrow-purple-dynamic" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#7b1fa2" />
+              </marker>
+            </defs>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 3: Kertas Terangkat",
+          description: "Kertas terangkat ke atas! Udara yang bergerak cepat di atas kertas menciptakan tekanan yang lebih rendah, sementara udara di bawah kertas memiliki tekanan lebih tinggi, sehingga kertas terdorong ke atas.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang (mulut terbuka) -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <ellipse cx="200" cy="165" rx="10" ry="8" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas TERANGKAT (posisi lebih tinggi dan melengkung ke atas) -->
+            <path d="M100,170 Q200,120 300,170" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <path d="M110,168 Q200,120 290,168" stroke="#ccc" stroke-width="1" fill="none"/>
+            <path d="M110,165 Q200,117 290,165" stroke="#ccc" stroke-width="1" fill="none"/>
+            
+            <!-- Aliran udara (panah panjang) -->
+            <path d="M210,155 L260,135" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic2)"/>
+            <path d="M210,145 L270,125" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic2)"/>
+            <path d="M210,135 L280,115" stroke="#7b1fa2" stroke-width="3" marker-end="url(#arrow-purple-dynamic2)"/>
+            
+            <!-- Label tekanan rendah di atas -->
+            <text x="320" y="115" fill="#c62828" font-size="12" font-weight="bold">Tekanan ↓</text>
+            
+            <!-- Panah tekanan tinggi di bawah -->
+            <path d="M200,195 L200,180" stroke="#43a047" stroke-width="2" marker-end="url(#arrow-green-dynamic)"/>
+            <text x="210" y="200" fill="#43a047" font-size="12" font-weight="bold">Tekanan ↑</text>
+            
+            <!-- Panah gaya angkat -->
+            <path d="M200,175 L200,145" stroke="#ff6b6b" stroke-width="3" marker-end="url(#arrow-red-dynamic)"/>
+            <text x="210" y="160" fill="#ff6b6b" font-size="14" font-weight="bold">Terangkat!</text>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas terangkat ke atas!</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrow-purple-dynamic2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#7b1fa2" />
+              </marker>
+              <marker id="arrow-green-dynamic" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#43a047" />
+              </marker>
+              <marker id="arrow-red-dynamic" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#ff6b6b" />
+              </marker>
+            </defs>
+          </svg>
+        `,
+        },
+        {
+          title: "Kesimpulan Eksperimen",
+          description:
+            "Udara yang bergerak cepat di atas kertas memiliki tekanan dinamis tinggi, yang menyebabkan tekanan statis di atas kertas menjadi lebih rendah. Udara di bawah kertas yang relatif diam memiliki tekanan statis lebih tinggi. Perbedaan tekanan ini menghasilkan gaya angkat yang mendorong kertas ke atas. Inilah prinsip tekanan dinamis!",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kotak kesimpulan -->
+            <rect x="30" y="30" width="340" height="240" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="3" rx="10"/>
+            
+            <!-- Ikon checklist -->
+            <circle cx="80" cy="80" r="25" fill="#43a047" stroke="#2e7d32" stroke-width="2"/>
+            <path d="M70,80 L77,87 L90,70" stroke="white" stroke-width="3" fill="none"/>
+            
+            <!-- Teks kesimpulan -->
+            <text x="200" y="90" text-anchor="middle" fill="#7b1fa2" font-size="18" font-weight="bold">Kesimpulan:</text>
+            
+            <text x="200" y="125" text-anchor="middle" fill="#333" font-size="13">Aliran udara cepat → Tekanan statis rendah</text>
+            <text x="200" y="150" text-anchor="middle" fill="#333" font-size="13">Udara lambat → Tekanan statis tinggi</text>
+            <text x="200" y="175" text-anchor="middle" fill="#333" font-size="13">Perbedaan tekanan → Gaya angkat</text>
+            
+            <!-- Rumus -->
+            <rect x="100" y="195" width="200" height="60" fill="white" stroke="#7b1fa2" stroke-width="2" rx="5"/>
+            <text x="200" y="225" text-anchor="middle" fill="#7b1fa2" font-size="18" font-weight="bold">P<tspan baseline-shift="sub" font-size="14">d</tspan> = ½ρv²</text>
+            <text x="200" y="245" text-anchor="middle" fill="#666" font-size="12">Tekanan Dinamis</text>
+          </svg>
+        `,
+        },
+      ];
+
+      function startDynamicExperiment() {
+        document.getElementById("start-dynamic-experiment").style.display = "none";
+        document.getElementById("dynamic-experiment-display").style.display = "block";
+        currentDynamicStep = 0;
+        showDynamicStep(currentDynamicStep);
+      }
+
+      function showDynamicStep(stepIndex) {
+        const step = dynamicExperimentSteps[stepIndex];
+        document.getElementById("dynamic-step-title").textContent = step.title;
+        document.getElementById("dynamic-step-description").textContent = step.description;
+        document.getElementById("dynamic-step-visual").innerHTML = step.visual;
+
+        // Tombol navigasi
+        const prevBtn = document.getElementById("dynamic-prev-step");
+        const nextBtn = document.getElementById("dynamic-next-step");
+        const restartBtn = document.getElementById("dynamic-restart-experiment");
+
+        if (stepIndex === 0) {
+          prevBtn.style.display = "none";
+        } else {
+          prevBtn.style.display = "inline-block";
+        }
+
+        if (stepIndex === dynamicExperimentSteps.length - 1) {
+          nextBtn.style.display = "none";
+          restartBtn.style.display = "inline-block";
+        } else {
+          nextBtn.style.display = "inline-block";
+          restartBtn.style.display = "none";
+        }
+      }
+
+      function nextDynamicStep() {
+        if (currentDynamicStep < dynamicExperimentSteps.length - 1) {
+          currentDynamicStep++;
+          showDynamicStep(currentDynamicStep);
+        }
+      }
+
+      function prevDynamicStep() {
+        if (currentDynamicStep > 0) {
+          currentDynamicStep--;
+          showDynamicStep(currentDynamicStep);
+        }
+      }
+
+      function restartDynamicExperiment() {
+        currentDynamicStep = 0;
+        showDynamicStep(currentDynamicStep);
+      }
+
+      // Data eksperimen tekanan total
+      let currentTotalStep = 0;
+      const totalExperimentSteps = [
+        {
+          title: "Langkah 1: Persiapan",
+          description: "Seseorang memegang selembar kertas secara horizontal di depan wajahnya. Kertas dipegang dengan posisi rata dan stabil, siap untuk eksperimen tekanan total.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <path d="M190,165 Q200,175 210,165" stroke="#333" stroke-width="2" fill="none"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas horizontal -->
+            <rect x="100" y="170" width="200" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="110" y1="175" x2="290" y2="175" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="180" x2="290" y2="180" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="185" x2="290" y2="185" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas dipegang horizontal</text>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 2: Meniup Udara Kencang",
+          description: "Orang tersebut meniup udara dengan sangat kuat di atas permukaan kertas. Aliran udara bergerak dengan kecepatan tinggi di bagian atas kertas, menciptakan energi kinetik yang besar.",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang (mulut terbuka lebar) -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <ellipse cx="200" cy="165" rx="12" ry="10" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas horizontal -->
+            <rect x="100" y="170" width="200" height="20" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <line x1="110" y1="175" x2="290" y2="175" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="180" x2="290" y2="180" stroke="#ccc" stroke-width="1"/>
+            <line x1="110" y1="185" x2="290" y2="185" stroke="#ccc" stroke-width="1"/>
+            
+            <!-- Aliran udara sangat kencang (panah tebal dan panjang) -->
+            <path d="M210,155 L250,155" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total)"/>
+            <path d="M210,145 L260,145" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total)"/>
+            <path d="M210,135 L270,135" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total)"/>
+            <path d="M210,125 L280,125" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total)"/>
+            
+            <!-- Label angin sangat kencang -->
+            <text x="300" y="140" fill="#c62828" font-size="14" font-weight="bold">Angin Sangat</text>
+            <text x="300" y="155" fill="#c62828" font-size="14" font-weight="bold">Kencang!</text>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Meniup udara dengan kuat di atas kertas</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrow-red-total" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#c62828" />
+              </marker>
+            </defs>
+          </svg>
+        `,
+        },
+        {
+          title: "Langkah 3: Kertas Terangkat!",
+          description:
+            "Kertas terangkat ke atas dengan cepat! Udara yang bergerak sangat cepat di atas kertas memiliki tekanan dinamis tinggi (½ρv²), yang menyebabkan tekanan statis di atas kertas menjadi sangat rendah. Udara di bawah kertas yang relatif diam memiliki tekanan statis lebih tinggi. Perbedaan tekanan total ini menghasilkan gaya angkat yang kuat!",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kepala orang (mulut terbuka lebar) -->
+            <circle cx="200" cy="150" r="50" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <circle cx="185" cy="140" r="5" fill="#333"/>
+            <circle cx="215" cy="140" r="5" fill="#333"/>
+            <ellipse cx="200" cy="165" rx="12" ry="10" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+            
+            <!-- Tangan memegang kertas -->
+            <ellipse cx="120" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            <ellipse cx="280" cy="180" rx="15" ry="25" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Kertas TERANGKAT TINGGI (posisi jauh lebih tinggi dan melengkung ke atas) -->
+            <path d="M100,170 Q200,100 300,170" fill="#ffffff" stroke="#333" stroke-width="2"/>
+            <path d="M110,168 Q200,100 290,168" stroke="#ccc" stroke-width="1" fill="none"/>
+            <path d="M110,165 Q200,97 290,165" stroke="#ccc" stroke-width="1" fill="none"/>
+            
+            <!-- Aliran udara sangat kencang -->
+            <path d="M210,155 L270,125" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total2)"/>
+            <path d="M210,145 L280,115" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total2)"/>
+            <path d="M210,135 L290,105" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red-total2)"/>
+            
+            <!-- Label tekanan sangat rendah di atas -->
+            <text x="320" y="105" fill="#c62828" font-size="13" font-weight="bold">P<tspan baseline-shift="sub" font-size="10">t atas</tspan> ↓↓</text>
+            <text x="320" y="120" fill="#c62828" font-size="11">(rendah)</text>
+            
+            <!-- Panah tekanan tinggi di bawah -->
+            <path d="M200,200 L200,180" stroke="#43a047" stroke-width="3" marker-end="url(#arrow-green-total)"/>
+            <text x="210" y="205" fill="#43a047" font-size="13" font-weight="bold">P<tspan baseline-shift="sub" font-size="10">t bawah</tspan> ↑↑</text>
+            <text x="210" y="220" fill="#43a047" font-size="11">(tinggi)</text>
+            
+            <!-- Panah gaya angkat besar -->
+            <path d="M200,175 L200,135" stroke="#ff6b6b" stroke-width="4" marker-end="url(#arrow-red-lift)"/>
+            <text x="210" y="155" fill="#ff6b6b" font-size="16" font-weight="bold">Gaya Angkat!</text>
+            
+            <!-- Label -->
+            <text x="200" y="270" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">Kertas terangkat oleh perbedaan tekanan total!</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrow-red-total2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#c62828" />
+              </marker>
+              <marker id="arrow-green-total" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#43a047" />
+              </marker>
+              <marker id="arrow-red-lift" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#ff6b6b" />
+              </marker>
+            </defs>
+          </svg>
+        `,
+        },
+        {
+          title: "Kesimpulan Eksperimen",
+          description:
+            "Eksperimen ini menunjukkan konsep tekanan total (Pt = Ps + Pd). Udara yang bergerak sangat cepat di atas kertas memiliki energi kinetik besar yang menghasilkan tekanan dinamis tinggi (½ρv²). Berdasarkan prinsip Bernoulli, ketika tekanan dinamis meningkat, tekanan statis menurun. Akibatnya, tekanan total di atas kertas menjadi lebih rendah daripada tekanan total di bawah kertas yang udaranya relatif diam. Perbedaan tekanan total inilah yang menghasilkan gaya angkat dan menjelaskan mengapa atap rumah bisa terangkat saat angin topan!",
+          visual: `
+          <svg width="400" height="300" viewBox="0 0 400 300" style="max-width: 100%;">
+            <!-- Kotak kesimpulan -->
+            <rect x="30" y="30" width="340" height="240" fill="#ffebee" stroke="#c62828" stroke-width="3" rx="10"/>
+            
+            <!-- Ikon checklist -->
+            <circle cx="80" cy="80" r="25" fill="#43a047" stroke="#2e7d32" stroke-width="2"/>
+            <path d="M70,80 L77,87 L90,70" stroke="white" stroke-width="3" fill="none"/>
+            
+            <!-- Teks kesimpulan -->
+            <text x="200" y="90" text-anchor="middle" fill="#c62828" font-size="18" font-weight="bold">Kesimpulan:</text>
+            
+            <text x="200" y="120" text-anchor="middle" fill="#333" font-size="12">Tekanan Total = Tekanan Statis + Tekanan Dinamis</text>
+            <text x="200" y="140" text-anchor="middle" fill="#333" font-size="12">Udara cepat → P<tspan baseline-shift="sub" font-size="9">d</tspan> tinggi → P<tspan baseline-shift="sub" font-size="9">s</tspan> rendah → P<tspan baseline-shift="sub" font-size="9">t</tspan> rendah</text>
+            <text x="200" y="160" text-anchor="middle" fill="#333" font-size="12">Udara lambat → P<tspan baseline-shift="sub" font-size="9">d</tspan> rendah → P<tspan baseline-shift="sub" font-size="9">s</tspan> tinggi → P<tspan baseline-shift="sub" font-size="9">t</tspan> tinggi</text>
+            <text x="200" y="180" text-anchor="middle" fill="#333" font-size="12">Perbedaan P<tspan baseline-shift="sub" font-size="9">t</tspan> → Gaya angkat atap rumah!</text>
+            
+            <!-- Rumus -->
+            <rect x="80" y="195" width="240" height="60" fill="white" stroke="#c62828" stroke-width="2" rx="5"/>
+            <text x="200" y="220" text-anchor="middle" fill="#c62828" font-size="16" font-weight="bold">P<tspan baseline-shift="sub" font-size="12">t</tspan> = P<tspan baseline-shift="sub" font-size="12">s</tspan> + P<tspan baseline-shift="sub" font-size="12">d</tspan></text>
+            <text x="200" y="240" text-anchor="middle" fill="#c62828" font-size="14" font-weight="bold">P<tspan baseline-shift="sub" font-size="11">t</tspan> = ρgh + ½ρv²</text>
+            <text x="200" y="255" text-anchor="middle" fill="#666" font-size="11">Tekanan Total</text>
+          </svg>
+        `,
+        },
+      ];
+
+      function startTotalExperiment() {
+        document.getElementById("start-total-experiment").style.display = "none";
+        document.getElementById("total-experiment-display").style.display = "block";
+        currentTotalStep = 0;
+        showTotalStep(currentTotalStep);
+      }
+
+      function showTotalStep(stepIndex) {
+        const step = totalExperimentSteps[stepIndex];
+        document.getElementById("total-step-title").textContent = step.title;
+        document.getElementById("total-step-description").textContent = step.description;
+        document.getElementById("total-step-visual").innerHTML = step.visual;
+
+        // Tombol navigasi
+        const prevBtn = document.getElementById("total-prev-step");
+        const nextBtn = document.getElementById("total-next-step");
+        const restartBtn = document.getElementById("total-restart-experiment");
+
+        if (stepIndex === 0) {
+          prevBtn.style.display = "none";
+        } else {
+          prevBtn.style.display = "inline-block";
+        }
+
+        if (stepIndex === totalExperimentSteps.length - 1) {
+          nextBtn.style.display = "none";
+          restartBtn.style.display = "inline-block";
+        } else {
+          nextBtn.style.display = "inline-block";
+          restartBtn.style.display = "none";
+        }
+      }
+
+      function nextTotalStep() {
+        if (currentTotalStep < totalExperimentSteps.length - 1) {
+          currentTotalStep++;
+          showTotalStep(currentTotalStep);
+        }
+      }
+
+      function prevTotalStep() {
+        if (currentTotalStep > 0) {
+          currentTotalStep--;
+          showTotalStep(currentTotalStep);
+        }
+      }
+
+      function restartTotalExperiment() {
+        currentTotalStep = 0;
+        showTotalStep(currentTotalStep);
+      }
+
+      // Fungsi navigasi scroll smooth
+      function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const navHeight = 100; // tinggi navbar
+          const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+          const offsetPosition = elementPosition - navHeight;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }
+
+      // Konfigurasi SDK
+      const defaultConfig = {
+        main_title: "Mengapa Atap Rumah Bisa Terangkat Saat Angin Topan?",
+        subtitle: "Memahami Tekanan Statis, Dinamis, dan Total dalam Fluida Bergerak",
+        section1_title: "1. Tekanan Statis",
+        section2_title: "2. Tekanan Dinamis",
+        section3_title: "3. Tekanan Total",
+      };
+
+      async function onConfigChange(config) {
+        const mainTitle = document.getElementById("main-title");
+        const subtitle = document.getElementById("subtitle");
+        const section1Title = document.getElementById("section1-title");
+        const section2Title = document.getElementById("section2-title");
+        const section3Title = document.getElementById("section3-title");
+
+        if (mainTitle) {
+          mainTitle.textContent = config.main_title || defaultConfig.main_title;
+        }
+        if (subtitle) {
+          subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+        }
+        if (section1Title) {
+          section1Title.textContent = config.section1_title || defaultConfig.section1_title;
+        }
+        if (section2Title) {
+          section2Title.textContent = config.section2_title || defaultConfig.section2_title;
+        }
+        if (section3Title) {
+          section3Title.textContent = config.section3_title || defaultConfig.section3_title;
+        }
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["section1_title", config.section1_title || defaultConfig.section1_title],
+          ["section2_title", config.section2_title || defaultConfig.section2_title],
+          ["section3_title", config.section3_title || defaultConfig.section3_title],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b63e5f0d204b5d5',t:'MTc2NzEyMjQ2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

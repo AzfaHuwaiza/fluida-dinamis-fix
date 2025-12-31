@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluida Dinamis - Pembelajaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap");
+
+      * {
+        font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(14, 165, 233, 0.3);
+      }
+
+      .wave-animation {
+        animation: wave 3s ease-in-out infinite;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-hidden {
+        display: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        transform: scale(1.05);
+      }
+
+      .progress-bar {
+        transition: width 0.3s ease;
+      }
+
+      .flow-animation {
+        animation: flow 2s linear infinite;
+      }
+
+      @keyframes flow {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .pulse-animation {
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.05);
+        }
+      }
+
+      .slider-container input[type="range"] {
+        width: 100%;
+        height: 8px;
+        border-radius: 5px;
+        background: #e5e7eb;
+        outline: none;
+      }
+
+      .slider-container input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #0ea5e9;
+        cursor: pointer;
+      }
+
+      .slider-container input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #0ea5e9;
+        cursor: pointer;
+        border: none;
+      }
+
+      .info-box {
+        border-left: 4px solid #0ea5e9;
+      }
+
+      .warning-box {
+        border-left: 4px solid #f59e0b;
+      }
+
+      .success-box {
+        border-left: 4px solid #10b981;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full w-full overflow-auto bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="w-full min-h-full">
+      <!-- Header -->
+      <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <img src="img/logo.png" alt="" class="w-16 p-1 rounded-full bg-white wave-animation object-contain" />
+              <div>
+                <h1 id="site-title" class="text-2xl font-bold">Fluida Dinamis</h1>
+                <p class="text-sm text-blue-100">Pembelajaran Interaktif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Main Content -->
+      <main class="w-full">
+        <!-- BERANDA Section -->
+        <section id="beranda" class="fade-in">
+          <!-- Hero Section -->
+          <div class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+              <h2 id="hero-title" class="text-5xl font-bold mb-4">Selamat Datang</h2>
+              <h3 id="hero-subtitle" class="text-3xl font-semibold mb-6">Pembelajaran Fluida Dinamis Interaktif</h3>
+              <p id="hero-description" class="text-xl text-blue-100 max-w-3xl mx-auto">
+                Jelajahi dunia fluida dinamis melalui pembelajaran interaktif yang menyenangkan. Pahami konsep aliran fluida, persamaan Bernoulli, dan aplikasinya dalam kehidupan sehari-hari.
+              </p>
+            </div>
+          </div>
+          <!-- Menu Cards -->
+          <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Card 1: Deskripsi Web -->
+              <a href="deskripsi-web.html" class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto"><span class="text-4xl">📖</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-3">Deskripsi Web</h3>
+                <p class="text-gray-600 text-center">Kenali tujuan dan manfaat website pembelajaran ini</p>
+              </a>
+              <!-- Card 2: Panduan Web -->
+              <a href="panduan-web.html" class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer">
+                <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mb-4 mx-auto"><span class="text-4xl">🧭</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-3">Panduan Web</h3>
+                <p class="text-gray-600 text-center">Pelajari cara menggunakan fitur-fitur website</p>
+              </a>
+              <!-- Card 3: Kompetensi -->
+              <a href="capaian-tujuan-pembelajaran.html" class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto"><span class="text-4xl">🎯</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-3">Kompetensi Pembelajaran</h3>
+                <p class="text-gray-600 text-center">Capaian dan tujuan pembelajaran yang akan dicapai</p>
+              </a>
+              <!-- Card 4: Materi -->
+              <a href="fluida-dinamis.html" v class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer">
+                <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mb-4 mx-auto"><span class="text-4xl">📚</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-3">Materi</h3>
+                <p class="text-gray-600 text-center">Pelajari konsep fluida dinamis secara lengkap</p>
+              </a>
+              <!-- Card 5: Kuis & Games -->
+              <div class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer" data-menu="kuis">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto"><span class="text-4xl">🎮</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-3">Kuis &amp; Games</h3>
+                <p class="text-gray-600 text-center">Uji pemahamanmu dengan kuis interaktif</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- DESKRIPSI WEB Section -->
+        <section id="deskripsi" class="section-hidden">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <button class="back-btn mb-8 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">← Kembali</button>
+            <div class="bg-white rounded-2xl shadow-xl p-10 mb-8">
+              <h2 id="deskripsi-title" class="text-4xl font-bold text-gray-800 mb-6 text-center">Deskripsi Website</h2>
+              <div class="space-y-6 text-gray-700 leading-relaxed">
+                <div>
+                  <h3 class="text-2xl font-semibold text-blue-600 mb-3">🎯 Tujuan Website</h3>
+                  <p id="deskripsi-tujuan">
+                    Website ini dirancang untuk memfasilitasi pembelajaran Fluida Dinamis bagi siswa SMA dengan pendekatan interaktif dan visual. Melalui platform ini, siswa dapat memahami konsep-konsep kompleks dengan cara yang
+                    menyenangkan dan mudah dipahami.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold text-blue-600 mb-3">✨ Manfaat</h3>
+                  <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>Pembelajaran mandiri yang fleksibel dan dapat diakses kapan saja</li>
+                    <li>Visualisasi konsep fluida dinamis yang abstrak menjadi konkret</li>
+                    <li>Simulasi interaktif untuk eksperimen virtual</li>
+                    <li>Evaluasi pemahaman melalui kuis dan games edukatif</li>
+                    <li>Meningkatkan minat dan motivasi belajar fisika</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold text-blue-600 mb-3">👥 Sasaran Pengguna</h3>
+                  <p id="deskripsi-sasaran">Website ini ditujukan untuk siswa SMA kelas XI yang sedang mempelajari materi Fluida Dinamis, guru fisika sebagai media pembelajaran, serta siapa saja yang ingin memahami konsep aliran fluida.</p>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold text-blue-600 mb-3">🔧 Fungsi Website</h3>
+                  <p id="deskripsi-fungsi">
+                    Sebagai media pembelajaran digital yang menyediakan materi lengkap, simulasi interaktif, evaluasi pemahaman, dan panduan belajar terstruktur untuk membantu siswa menguasai konsep Fluida Dinamis secara komprehensif.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Profil Pengembang - 4 Orang -->
+            <div class="bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl shadow-xl p-10 text-white">
+              <h3 class="text-3xl font-bold mb-8 text-center">Profil Pengembang</h3>
+              <div class="grid md:grid-cols-2 gap-8">
+                <!-- Pengembang 1: Natasya Septiany -->
+                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
+                  <div class="flex flex-col items-center mb-4">
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center text-6xl mb-4 border-4 border-white/30">👩‍🎓</div>
+                    <h4 class="text-2xl font-bold mb-1">Natasya Septiany</h4>
+                    <p class="text-blue-100 text-sm mb-2">Pendidikan Fisika</p>
+                    <p class="text-blue-200 text-xs">Universitas Pendidikan Indonesia</p>
+                  </div>
+                  <p class="text-white/90 text-sm leading-relaxed text-center">
+                    Saya berharap website ini dapat menjadi media pembelajaran fluida dinamis yang menarik dan mudah dipahami oleh siswa. Dengan pendekatan interaktif dan visual, konsep-konsep fisika yang abstrak dapat menjadi lebih konkret
+                    dan menyenangkan untuk dipelajari.
+                  </p>
+                </div>
+                <!-- Pengembang 2: Rahmah Afiyah -->
+                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
+                  <div class="flex flex-col items-center mb-4">
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center text-6xl mb-4 border-4 border-white/30">👩‍🎓</div>
+                    <h4 class="text-2xl font-bold mb-1">Rahmah Afiyah</h4>
+                    <p class="text-blue-100 text-sm mb-2">Pendidikan Fisika</p>
+                    <p class="text-blue-200 text-xs">Universitas Pendidikan Indonesia</p>
+                  </div>
+                  <p class="text-white/90 text-sm leading-relaxed text-center">
+                    Simulasi dan visualisasi memiliki peran penting dalam membantu siswa memahami konsep fluida dinamis. Melalui website ini, siswa dapat bereksperimen secara virtual dan melihat langsung bagaimana perubahan parameter
+                    mempengaruhi aliran fluida.
+                  </p>
+                </div>
+                <!-- Pengembang 3: Aulia Kurniasih Cahyati -->
+                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
+                  <div class="flex flex-col items-center mb-4">
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center text-6xl mb-4 border-4 border-white/30">👩‍🎓</div>
+                    <h4 class="text-2xl font-bold mb-1">Aulia Kurniasih Cahyati</h4>
+                    <p class="text-blue-100 text-sm mb-2">Pendidikan Fisika</p>
+                    <p class="text-blue-200 text-xs">Universitas Pendidikan Indonesia</p>
+                  </div>
+                  <p class="text-white/90 text-sm leading-relaxed text-center">
+                    Website ini dirancang sebagai sarana belajar mandiri yang interaktif, memungkinkan siswa untuk belajar dengan kecepatan mereka sendiri. Fitur-fitur interaktif dan evaluasi yang tersedia membantu siswa mengukur pemahaman
+                    mereka secara real-time.
+                  </p>
+                </div>
+                <!-- Pengembang 4: Nuria Zahara -->
+                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
+                  <div class="flex flex-col items-center mb-4">
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center text-6xl mb-4 border-4 border-white/30">👩‍🎓</div>
+                    <h4 class="text-2xl font-bold mb-1">Nuria Zahara</h4>
+                    <p class="text-blue-100 text-sm mb-2">Pendidikan Fisika</p>
+                    <p class="text-blue-200 text-xs">Universitas Pendidikan Indonesia</p>
+                  </div>
+                  <p class="text-white/90 text-sm leading-relaxed text-center">
+                    Kami berharap website ini dapat menjadi pendukung utama dalam peningkatan pemahaman konsep fisika, khususnya fluida dinamis. Dengan materi yang terstruktur dan contoh aplikasi nyata, siswa dapat melihat relevansi fisika
+                    dalam kehidupan sehari-hari.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- PANDUAN WEB Section -->
+        <section id="panduan" class="section-hidden">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <button class="back-btn mb-8 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">← Kembali</button>
+            <div class="bg-white rounded-2xl shadow-xl p-10">
+              <h2 id="panduan-title" class="text-4xl font-bold text-gray-800 mb-8 text-center">Panduan Penggunaan Website</h2>
+              <div class="space-y-8">
+                <div class="flex gap-6 items-start">
+                  <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-3xl">🏠</span></div>
+                  <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Navigasi Menu</h3>
+                    <p class="text-gray-600">Gunakan menu card di beranda untuk mengakses berbagai fitur. Klik tombol "Kembali" atau "🏠 Beranda" untuk kembali ke halaman utama.</p>
+                  </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                  <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-3xl">📖</span></div>
+                  <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Urutan Belajar</h3>
+                    <p class="text-gray-600">Mulai dengan membaca Kompetensi Pembelajaran untuk memahami tujuan. Lanjutkan ke Materi secara berurutan, gunakan tombol "Next" di setiap akhir materi.</p>
+                  </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                  <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-3xl">🔬</span></div>
+                  <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Penggunaan Simulasi</h3>
+                    <p class="text-gray-600">Simulasi interaktif tersedia di setiap materi. Gunakan slider dan tombol kontrol untuk mengubah parameter dan amati perubahan yang terjadi.</p>
+                  </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                  <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-3xl">✍️</span></div>
+                  <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Mengerjakan Kuis</h3>
+                    <p class="text-gray-600">Setelah mempelajari materi, uji pemahaman dengan kuis. Pilih jawaban yang tepat dan lihat skor akhir. Kamu bisa mengulang kuis untuk meningkatkan nilai.</p>
+                  </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                  <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-3xl">🎮</span></div>
+                  <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Bermain Games</h3>
+                    <p class="text-gray-600">Games edukatif membantu memperkuat pemahaman dengan cara yang menyenangkan. Ikuti instruksi di setiap permainan dan raih skor tertinggi!</p>
+                  </div>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-6 mt-8">
+                  <h3 class="text-xl font-semibold text-blue-800 mb-3">💡 Tips Belajar Efektif</h3>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700 ml-4">
+                    <li>Pelajari materi secara berurutan dari awal hingga akhir</li>
+                    <li>Luangkan waktu untuk bereksperimen dengan simulasi</li>
+                    <li>Catat konsep-konsep penting yang kamu pelajari</li>
+                    <li>Kerjakan kuis setelah memahami setiap materi</li>
+                    <li>Ulangi materi yang belum dipahami dengan baik</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- KOMPETENSI Section -->
+        <section id="kompetensi" class="section-hidden">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <button class="back-btn mb-8 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">← Kembali</button>
+            <h2 id="kompetensi-title" class="text-4xl font-bold text-gray-800 mb-12 text-center">Kompetensi Pembelajaran</h2>
+            <!-- Capaian Pembelajaran -->
+            <div class="bg-white rounded-2xl shadow-xl p-10 mb-8">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center"><span class="text-3xl">🎯</span></div>
+                <h3 class="text-3xl font-bold text-gray-800">Capaian Pembelajaran</h3>
+              </div>
+              <div class="space-y-4 text-gray-700">
+                <p id="capaian-1" class="leading-relaxed"><strong>1. Memahami Konsep Fluida Dinamis:</strong> Siswa mampu menjelaskan perbedaan fluida statis dan dinamis, serta memahami karakteristik aliran fluida.</p>
+                <p id="capaian-2" class="leading-relaxed"><strong>2. Menguasai Persamaan Kontinuitas:</strong> Siswa dapat menerapkan persamaan kontinuitas untuk menghitung debit dan kecepatan aliran fluida.</p>
+                <p id="capaian-3" class="leading-relaxed"><strong>3. Memahami Persamaan Bernoulli:</strong> Siswa mampu menganalisis hubungan tekanan, kecepatan, dan ketinggian dalam aliran fluida menggunakan persamaan Bernoulli.</p>
+                <p id="capaian-4" class="leading-relaxed"><strong>4. Mengaplikasikan dalam Kehidupan:</strong> Siswa dapat mengidentifikasi dan menjelaskan penerapan fluida dinamis dalam kehidupan sehari-hari.</p>
+              </div>
+            </div>
+            <!-- Tujuan Pembelajaran -->
+            <div class="bg-white rounded-2xl shadow-xl p-10 mb-8">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center"><span class="text-3xl">📋</span></div>
+                <h3 class="text-3xl font-bold text-gray-800">Tujuan Pembelajaran</h3>
+              </div>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-50 rounded-xl p-6">
+                  <h4 class="font-semibold text-blue-800 mb-3">Kognitif</h4>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Menjelaskan konsep fluida dinamis</li>
+                    <li>Menganalisis persamaan kontinuitas</li>
+                    <li>Memahami prinsip Bernoulli</li>
+                  </ul>
+                </div>
+                <div class="bg-cyan-50 rounded-xl p-6">
+                  <h4 class="font-semibold text-cyan-800 mb-3">Psikomotorik</h4>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Melakukan simulasi aliran fluida</li>
+                    <li>Menghitung debit dan kecepatan</li>
+                    <li>Mengoperasikan tools interaktif</li>
+                  </ul>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-6">
+                  <h4 class="font-semibold text-blue-800 mb-3">Afektif</h4>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Menumbuhkan rasa ingin tahu</li>
+                    <li>Berpikir kritis dan analitis</li>
+                    <li>Menghargai aplikasi sains</li>
+                  </ul>
+                </div>
+                <div class="bg-cyan-50 rounded-xl p-6">
+                  <h4 class="font-semibold text-cyan-800 mb-3">Sosial</h4>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Belajar mandiri dan bertanggung jawab</li>
+                    <li>Berbagi pengetahuan dengan teman</li>
+                    <li>Kolaborasi dalam diskusi</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- Peta Konsep -->
+            <div class="bg-white rounded-2xl shadow-xl p-10">
+              <div class="flex items-center gap-4 mb-8">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center"><span class="text-3xl">🗺️</span></div>
+                <h3 class="text-3xl font-bold text-gray-800">Peta Konsep</h3>
+              </div>
+              <div class="flex flex-col items-center space-y-6">
+                <!-- Level 1 -->
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-8 py-4 rounded-xl shadow-lg text-center font-bold text-xl">FLUIDA DINAMIS</div>
+                <div class="text-4xl text-blue-500">↓</div>
+                <!-- Level 2 -->
+                <div class="grid md:grid-cols-3 gap-6 w-full">
+                  <div class="bg-blue-100 px-6 py-4 rounded-xl text-center font-semibold text-gray-800">Pengertian &amp; Karakteristik</div>
+                  <div class="bg-cyan-100 px-6 py-4 rounded-xl text-center font-semibold text-gray-800">Persamaan Kontinuitas</div>
+                  <div class="bg-blue-100 px-6 py-4 rounded-xl text-center font-semibold text-gray-800">Persamaan Bernoulli</div>
+                </div>
+                <div class="text-4xl text-blue-500">↓</div>
+                <!-- Level 3 -->
+                <div class="grid md:grid-cols-2 gap-6 w-full">
+                  <div class="bg-blue-50 border-2 border-blue-300 px-6 py-4 rounded-xl">
+                    <h4 class="font-semibold text-blue-800 mb-2 text-center">Konsep Dasar</h4>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                      <li>• Debit Aliran (Q)</li>
+                      <li>• Kecepatan Aliran (v)</li>
+                      <li>• Luas Penampang (A)</li>
+                    </ul>
+                  </div>
+                  <div class="bg-cyan-50 border-2 border-cyan-300 px-6 py-4 rounded-xl">
+                    <h4 class="font-semibold text-cyan-800 mb-2 text-center">Prinsip Fisika</h4>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                      <li>• Tekanan (P)</li>
+                      <li>• Energi Kinetik</li>
+                      <li>• Energi Potensial</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="text-4xl text-blue-500">↓</div>
+                <!-- Level 4 -->
+                <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-8 py-4 rounded-xl shadow-lg text-center font-bold">APLIKASI DALAM KEHIDUPAN SEHARI-HARI</div>
+                <div class="grid md:grid-cols-4 gap-4 w-full mt-4">
+                  <div class="bg-white border-2 border-blue-200 px-4 py-3 rounded-lg text-center text-sm">
+                    <div class="text-2xl mb-2">✈️</div>
+                    <div class="font-semibold text-gray-800">Pesawat Terbang</div>
+                  </div>
+                  <div class="bg-white border-2 border-cyan-200 px-4 py-3 rounded-lg text-center text-sm">
+                    <div class="text-2xl mb-2">🚿</div>
+                    <div class="font-semibold text-gray-800">Pipa Air</div>
+                  </div>
+                  <div class="bg-white border-2 border-blue-200 px-4 py-3 rounded-lg text-center text-sm">
+                    <div class="text-2xl mb-2">🏥</div>
+                    <div class="font-semibold text-gray-800">Alat Medis</div>
+                  </div>
+                  <div class="bg-white border-2 border-cyan-200 px-4 py-3 rounded-lg text-center text-sm">
+                    <div class="text-2xl mb-2">🚗</div>
+                    <div class="font-semibold text-gray-800">Karburator</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- MATERI Section -->
+        <section id="materi" class="section-hidden">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <button class="back-btn mb-8 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">← Kembali</button>
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+              <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-gray-700">Progress Pembelajaran</span> <span id="progress-text" class="text-sm font-semibold text-blue-600">0/4</span></div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div id="progress-bar" class="progress-bar bg-gradient-to-r from-blue-500 to-cyan-500 h-3 rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- Materi Content Container -->
+            <div id="materi-content"></div>
+          </div>
+        </section>
+        <!-- KUIS & GAMES Section -->
+        <section id="kuis" class="section-hidden">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <button class="back-btn mb-8 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">← Kembali</button>
+            <h2 id="kuis-title" class="text-4xl font-bold text-gray-800 mb-12 text-center">Kuis &amp; Games Interaktif</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Kuis Card -->
+              <a href="kuis.html" class="bg-white rounded-2xl shadow-xl p-8 card-hover cursor-pointer">
+                <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto"><span class="text-5xl">📝</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-4">Kuis Pemahaman</h3>
+                <p class="text-gray-600 text-center mb-6">Uji pemahamanmu tentang Fluida Dinamis melalui 20 soal</p>
+                <div class="text-center"><span class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold"> 20 Soal </span></div>
+              </a>
+              <!-- Games Card -->
+              <a href="games.html" class="bg-white rounded-2xl shadow-xl p-8 card-hover cursor-pointer" id="start-game">
+                <div class="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mb-6 mx-auto"><span class="text-5xl">🎯</span></div>
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-4">Game Edukatif</h3>
+                <p class="text-gray-600 text-center mb-6">Bermain sambil belajar dengan game interaktif tentang aliran fluida</p>
+                <div class="text-center"><span class="inline-block bg-cyan-100 text-cyan-800 px-4 py-2 rounded-full text-sm font-semibold"> Seru &amp; Menantang </span></div>
+              </a>
+            </div>
+            <!-- Kuis Container (Hidden initially) -->
+            <div id="kuis-container" class="hidden">
+              <div class="bg-white rounded-2xl shadow-xl p-10">
+                <div class="mb-8">
+                  <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Kuis Fluida Dinamis</h3>
+                    <span id="question-number" class="text-lg font-semibold text-blue-600">Soal 1/10</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div id="quiz-progress" class="bg-blue-500 h-2 rounded-full transition-all" style="width: 10%"></div>
+                  </div>
+                </div>
+                <div id="question-container" class="mb-8">
+                  <p id="question-text" class="text-xl text-gray-800 mb-6 leading-relaxed"></p>
+                  <div id="options-container" class="space-y-4"></div>
+                </div>
+                <div class="flex justify-between">
+                  <button id="prev-question" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">← Sebelumnya</button>
+                  <button id="next-question" class="px-6 py-3 btn-primary text-white rounded-lg">Selanjutnya →</button>
+                </div>
+              </div>
+              <!-- Result Container -->
+              <div id="result-container" class="hidden bg-white rounded-2xl shadow-xl p-10 text-center">
+                <div class="text-6xl mb-6">🎉</div>
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">Kuis Selesai!</h3>
+                <div class="text-5xl font-bold text-blue-600 mb-6"><span id="final-score">0</span>/10</div>
+                <p id="result-message" class="text-xl text-gray-600 mb-8"></p>
+                <button id="retry-quiz" class="px-8 py-4 btn-primary text-white rounded-lg text-lg">Coba Lagi</button>
+              </div>
+            </div>
+            <!-- Game Container (Hidden initially) -->
+            <div id="game-container" class="hidden">
+              <div class="bg-white rounded-2xl shadow-xl p-10">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6 text-center">Game: Atur Aliran Fluida</h3>
+                <p class="text-center text-gray-600 mb-8">Atur kecepatan aliran agar sesuai dengan target debit!</p>
+                <div class="bg-blue-50 rounded-xl p-8 mb-8">
+                  <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div class="text-center">
+                      <div class="text-sm text-gray-600 mb-2">Target Debit</div>
+                      <div id="target-debit" class="text-3xl font-bold text-blue-600">0.5 m³/s</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-sm text-gray-600 mb-2">Debit Saat Ini</div>
+                      <div id="current-debit" class="text-3xl font-bold text-cyan-600">0.0 m³/s</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-sm text-gray-600 mb-2">Skor</div>
+                      <div id="game-score" class="text-3xl font-bold text-green-600">0</div>
+                    </div>
+                  </div>
+                  <!-- Pipe Visualization -->
+                  <div class="relative bg-white rounded-lg p-6 mb-6">
+                    <svg class="w-full h-32" viewbox="0 0 400 100">
+                      <!-- Pipe -->
+                      <rect x="50" y="30" width="300" height="40" fill="#0ea5e9" rx="5" />
+                      <!-- Flow animation -->
+                      <circle id="flow-particle" cx="50" cy="50" r="8" fill="#ffffff">
+                        <animate attributename="cx" from="50" to="350" dur="2s" repeatcount="indefinite" />
+                      </circle>
+                      <!-- Labels -->
+                      <text x="50" y="20" font-size="12" fill="#666">A₁</text>
+                      <text x="330" y="20" font-size="12" fill="#666">A₂</text>
+                    </svg>
+                  </div>
+                  <div class="space-y-4 slider-container">
+                    <div>
+                      <label class="block text-sm font-semibold text-gray-700 mb-2">Luas Penampang A₁ (m²)</label> <input type="range" id="area1-slider" min="0.1" max="2" step="0.1" value="1" class="w-full" />
+                      <div class="text-center text-lg font-semibold text-gray-800 mt-2"><span id="area1-value">1.0</span> m²</div>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-semibold text-gray-700 mb-2">Kecepatan v₁ (m/s)</label> <input type="range" id="velocity1-slider" min="0.1" max="5" step="0.1" value="0.5" class="w-full" />
+                      <div class="text-center text-lg font-semibold text-gray-800 mt-2"><span id="velocity1-value">0.5</span> m/s</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <button id="check-answer" class="flex-1 px-6 py-4 btn-primary text-white rounded-lg text-lg">Cek Jawaban</button>
+                  <button id="new-round" class="flex-1 px-6 py-4 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition text-lg">Soal Baru</button>
+                </div>
+                <div id="game-feedback" class="mt-6 p-4 rounded-lg text-center font-semibold hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="gradient-bg text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+          <p id="footer-text" class="text-lg mb-2">© 2025 Fluida Dinamis - Pembelajaran Interaktif</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Configuration
+      const defaultConfig = {
+        site_title: "Fluida Dinamis",
+        hero_title: "Selamat Datang",
+        hero_subtitle: "Pembelajaran Fluida Dinamis Interaktif",
+        hero_description: "Jelajahi dunia fluida dinamis melalui pembelajaran interaktif yang menyenangkan. Pahami konsep aliran fluida, persamaan Bernoulli, dan aplikasinya dalam kehidupan sehari-hari.",
+        footer_text: "© 2024 Fluida Dinamis - Pembelajaran Interaktif",
+        background_color: "#f0f9ff",
+        surface_color: "#ffffff",
+        text_color: "#1f2937",
+        primary_action_color: "#0ea5e9",
+        secondary_action_color: "#0284c7",
+      };
+
+      // Materi Data - 4 Materi (sesuai permintaan awal)
+      const materiData = [
+        {
+          id: 1,
+          title: "Jenis Aliran Fluida",
+          content: `
+          <div class="bg-white rounded-2xl shadow-xl p-10">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Jenis Aliran Fluida</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              Fluida dapat mengalir dengan dua cara berbeda: laminar dan turbulen. Pemahaman tentang jenis aliran ini penting 
+              untuk menganalisis perilaku fluida dalam berbagai situasi.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div class="bg-blue-50 rounded-xl p-6">
+                <h4 class="text-xl font-bold text-blue-800 mb-3">Aliran Laminar</h4>
+                <p class="text-gray-700 mb-4">Aliran yang teratur dan berlapis-lapis, partikel bergerak sejajar.</p>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>✓ Kecepatan rendah</li>
+                  <li>✓ Viskositas tinggi</li>
+                  <li>✓ Aliran halus</li>
+                </ul>
+              </div>
+              
+              <div class="bg-orange-50 rounded-xl p-6">
+                <h4 class="text-xl font-bold text-orange-800 mb-3">Aliran Turbulen</h4>
+                <p class="text-gray-700 mb-4">Aliran tidak teratur dan bergolak, partikel bergerak acak.</p>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>✓ Kecepatan tinggi</li>
+                  <li>✓ Viskositas rendah</li>
+                  <li>✓ Aliran bergolak</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-xl p-6">
+              <h4 class="text-lg font-bold text-gray-800 mb-3">Bilangan Reynolds</h4>
+              <p class="text-gray-700 mb-3">Bilangan Reynolds menentukan jenis aliran:</p>
+              <div class="text-center text-2xl font-bold text-gray-800 mb-3">
+                Re = ρvD / η
+              </div>
+              <div class="grid md:grid-cols-3 gap-3 text-sm">
+                <div class="bg-white rounded p-3 text-center">
+                  <strong>Re &lt; 2300</strong><br/>Laminar
+                </div>
+                <div class="bg-white rounded p-3 text-center">
+                  <strong>2300-4000</strong><br/>Transisi
+                </div>
+                <div class="bg-white rounded p-3 text-center">
+                  <strong>Re &gt; 4000</strong><br/>Turbulen
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 text-right">
+              <button class="next-materi px-8 py-3 btn-primary text-white rounded-lg text-lg">
+                Next →
+              </button>
+            </div>
+          </div>
+        `,
+        },
+        {
+          id: 2,
+          title: "Kecepatan Fluida",
+          content: `
+          <div class="bg-white rounded-2xl shadow-xl p-10">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Kecepatan Fluida</h3>
+            
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-blue-800 mb-3">Pengertian</h4>
+              <p class="text-gray-700 leading-relaxed">
+                Kecepatan fluida (v) adalah besaran vektor yang menyatakan seberapa cepat partikel fluida bergerak 
+                melalui suatu titik dalam aliran. Kecepatan ini berbeda di setiap penampang.
+              </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">Rumus Kecepatan</h4>
+              <div class="text-center text-3xl font-bold text-gray-800 mb-3">
+                v = Q / A
+              </div>
+              <div class="text-center text-sm text-gray-700">
+                <p>v = kecepatan (m/s)</p>
+                <p>Q = debit (m³/s)</p>
+                <p>A = luas penampang (m²)</p>
+              </div>
+            </div>
+
+            <div class="bg-green-50 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-green-800 mb-3">Prinsip Penting</h4>
+              <p class="text-gray-700">
+                Semakin kecil luas penampang, semakin besar kecepatan aliran (dengan debit tetap). 
+                Ini menjelaskan mengapa air menyemprot lebih kencang saat ujung selang ditekan!
+              </p>
+            </div>
+
+            <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+              <h4 class="text-lg font-bold text-gray-800 mb-3">Contoh Soal</h4>
+              <p class="text-gray-700 mb-3">
+                Air mengalir dengan debit 0,6 m³/s melalui pipa dengan luas penampang 0,3 m². 
+                Berapa kecepatan air?
+              </p>
+              <div class="bg-blue-50 rounded p-4">
+                <p class="text-gray-700">v = Q / A = 0,6 / 0,3 = <strong class="text-blue-600">2 m/s</strong></p>
+              </div>
+            </div>
+
+            <div class="mt-8 text-right">
+              <button class="next-materi px-8 py-3 btn-primary text-white rounded-lg text-lg">
+                Next →
+              </button>
+            </div>
+          </div>
+        `,
+        },
+        {
+          id: 3,
+          title: "Debit Aliran",
+          content: `
+          <div class="bg-white rounded-2xl shadow-xl p-10">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Debit Aliran</h3>
+            
+            <div class="bg-cyan-50 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-cyan-800 mb-3">Pengertian</h4>
+              <p class="text-gray-700 leading-relaxed">
+                Debit aliran (Q) adalah volume fluida yang mengalir melalui suatu penampang per satuan waktu. 
+                Debit merupakan besaran skalar yang menunjukkan seberapa banyak fluida mengalir.
+              </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">Rumus Debit</h4>
+              <div class="text-center text-3xl font-bold text-gray-800 mb-3">
+                Q = A × v
+              </div>
+              <div class="text-center text-sm text-gray-700">
+                <p>Q = debit (m³/s)</p>
+                <p>A = luas penampang (m²)</p>
+                <p>v = kecepatan (m/s)</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div class="bg-blue-50 rounded-xl p-6">
+                <h5 class="font-semibold text-blue-800 mb-2">Karakteristik:</h5>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>• Besaran skalar</li>
+                  <li>• Satuan: m³/s atau liter/s</li>
+                  <li>• Selalu positif</li>
+                  <li>• Konstan dalam pipa tertutup</li>
+                </ul>
+              </div>
+              <div class="bg-cyan-50 rounded-xl p-6">
+                <h5 class="font-semibold text-cyan-800 mb-2">Aplikasi:</h5>
+                <ul class="text-sm text-gray-700 space-y-1">
+                  <li>• Mengukur aliran sungai</li>
+                  <li>• Kapasitas pompa</li>
+                  <li>• Sistem irigasi</li>
+                  <li>• Distribusi air</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-cyan-300 rounded-xl p-6">
+              <h4 class="text-lg font-bold text-gray-800 mb-3">Contoh Soal</h4>
+              <p class="text-gray-700 mb-3">
+                Pipa diameter 10 cm dialiri air dengan kecepatan 4 m/s. Hitung debit aliran! (π = 3,14)
+              </p>
+              <div class="bg-cyan-50 rounded p-4 space-y-2">
+                <p class="text-gray-700">A = πr² = 3,14 × (0,05)² = 0,00785 m²</p>
+                <p class="text-gray-700">Q = A × v = 0,00785 × 4 = <strong class="text-green-600">0,0314 m³/s</strong></p>
+              </div>
+            </div>
+
+            <div class="mt-8 text-right">
+              <button class="next-materi px-8 py-3 btn-primary text-white rounded-lg text-lg">
+                Next →
+              </button>
+            </div>
+          </div>
+        `,
+        },
+        {
+          id: 4,
+          title: "Persamaan Kontinuitas",
+          content: `
+          <div class="bg-white rounded-2xl shadow-xl p-10">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Persamaan Kontinuitas</h3>
+            
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-blue-800 mb-3">Prinsip Dasar</h4>
+              <p class="text-gray-700 leading-relaxed">
+                Persamaan Kontinuitas menyatakan bahwa untuk fluida inkompresibel dalam pipa tertutup, 
+                debit aliran di setiap penampang adalah sama. Ini merupakan konsekuensi dari Hukum Kekekalan Massa.
+              </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">Persamaan Kontinuitas</h4>
+              <div class="text-center text-3xl font-bold text-gray-800 mb-3">
+                A₁v₁ = A₂v₂
+              </div>
+              <div class="text-center text-xl font-bold text-gray-800 mb-3">
+                atau Q₁ = Q₂
+              </div>
+              <div class="text-center text-sm text-gray-700">
+                <p>A = luas penampang (m²)</p>
+                <p>v = kecepatan (m/s)</p>
+                <p>Q = debit (m³/s)</p>
+              </div>
+            </div>
+
+            <div class="bg-green-50 rounded-xl p-6 mb-6">
+              <h4 class="text-xl font-bold text-green-800 mb-3">Kesimpulan Penting</h4>
+              <div class="space-y-2 text-gray-700">
+                <p>✓ Hubungan berbanding terbalik: A mengecil → v membesar</p>
+                <p>✓ Debit tetap konstan di semua penampang</p>
+                <p>✓ Menjelaskan fenomena selang air yang ditekan</p>
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+              <h4 class="text-lg font-bold text-gray-800 mb-3">Contoh Soal</h4>
+              <p class="text-gray-700 mb-3">
+                Air mengalir dalam pipa dengan A₁ = 6 cm², v₁ = 3 m/s. Jika A₂ = 2 cm², berapa v₂?
+              </p>
+              <div class="bg-blue-50 rounded p-4 space-y-2">
+                <p class="text-gray-700">A₁v₁ = A₂v₂</p>
+                <p class="text-gray-700">v₂ = (A₁ × v₁) / A₂ = (6 × 3) / 2</p>
+                <p class="text-gray-700">v₂ = <strong class="text-green-600">9 m/s</strong></p>
+              </div>
+            </div>
+
+            <div class="mt-8 text-right">
+              <button class="next-materi px-8 py-3 btn-primary text-white rounded-lg text-lg">
+                Selesai
+              </button>
+            </div>
+          </div>
+        `,
+        },
+      ];
+
+      // Quiz Questions
+      const quizQuestions = [
+        {
+          question: "Apa yang dimaksud dengan fluida dinamis?",
+          options: ["Fluida yang diam", "Fluida yang bergerak atau mengalir", "Fluida yang memiliki tekanan tinggi", "Fluida yang memiliki massa jenis besar"],
+          correct: 1,
+        },
+        {
+          question: "Persamaan kontinuitas menyatakan bahwa...",
+          options: ["Tekanan fluida selalu konstan", "Debit aliran di setiap penampang sama", "Kecepatan fluida selalu sama", "Massa jenis fluida berubah"],
+          correct: 1,
+        },
+        {
+          question: "Jika luas penampang pipa mengecil, maka kecepatan aliran akan...",
+          options: ["Mengecil", "Tetap", "Membesar", "Menjadi nol"],
+          correct: 2,
+        },
+        {
+          question: "Satuan debit aliran dalam SI adalah...",
+          options: ["m/s", "m²/s", "m³/s", "kg/s"],
+          correct: 2,
+        },
+        {
+          question: "Bilangan Reynolds digunakan untuk menentukan...",
+          options: ["Debit aliran", "Jenis aliran (laminar/turbulen)", "Tekanan fluida", "Massa jenis fluida"],
+          correct: 1,
+        },
+        {
+          question: "Rumus debit aliran adalah...",
+          options: ["Q = A / v", "Q = v / A", "Q = A × v", "Q = A + v"],
+          correct: 2,
+        },
+        {
+          question: "Aliran laminar memiliki karakteristik...",
+          options: ["Bergolak dan tidak teratur", "Teratur dan berlapis-lapis", "Kecepatan sangat tinggi", "Tidak memiliki arah"],
+          correct: 1,
+        },
+        {
+          question: "Dalam persamaan kontinuitas A₁v₁ = A₂v₂, jika A₂ = ½A₁, maka v₂ = ...",
+          options: ["½v₁", "v₁", "2v₁", "4v₁"],
+          correct: 2,
+        },
+        {
+          question: "Mengapa air menyemprot lebih kencang saat ujung selang ditekan?",
+          options: ["Karena tekanan meningkat", "Karena luas penampang mengecil sehingga kecepatan meningkat", "Karena debit meningkat", "Karena massa jenis air berubah"],
+          correct: 1,
+        },
+        {
+          question: "Fluida inkompresibel adalah fluida yang...",
+          options: ["Tidak dapat mengalir", "Tidak dapat dimampatkan", "Tidak memiliki massa", "Tidak memiliki volume"],
+          correct: 1,
+        },
+      ];
+
+      // State Management
+      let currentSection = "beranda";
+      let currentMateri = 0;
+      let currentQuestion = 0;
+      let userAnswers = [];
+      let gameScore = 0;
+      let targetDebit = 0;
+
+      // Navigation
+      document.querySelectorAll("[data-menu]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const menu = card.dataset.menu;
+          showSection(menu);
+        });
+      });
+
+      document.querySelectorAll(".back-btn").forEach((btn) => {
+        btn.addEventListener("click", () => showSection("beranda"));
+      });
+
+      document.getElementById("home-btn").addEventListener("click", () => {
+        showSection("beranda");
+      });
+
+      function showSection(section) {
+        document.querySelectorAll("section").forEach((s) => s.classList.add("section-hidden"));
+        document.getElementById(section).classList.remove("section-hidden");
+        currentSection = section;
+
+        if (section === "materi") {
+          loadMateri(0);
+        }
+      }
+
+      // Materi Management
+      function loadMateri(index) {
+        currentMateri = index;
+        const materi = materiData[index];
+        const container = document.getElementById("materi-content");
+
+        container.innerHTML = materi.content;
+
+        // Update progress
+        const progress = ((index + 1) / materiData.length) * 100;
+        document.getElementById("progress-bar").style.width = progress + "%";
+        document.getElementById("progress-text").textContent = `${index + 1}/${materiData.length}`;
+
+        // Add next button handler
+        const nextBtn = container.querySelector(".next-materi");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            if (index < materiData.length - 1) {
+              loadMateri(index + 1);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              showSection("beranda");
+            }
+          });
+        }
+      }
+
+      // Quiz Management
+      document.getElementById("start-kuis").addEventListener("click", () => {
+        document.querySelector("#kuis .grid").classList.add("hidden");
+        document.getElementById("kuis-container").classList.remove("hidden");
+        currentQuestion = 0;
+        userAnswers = [];
+        loadQuestion();
+      });
+
+      function loadQuestion() {
+        const question = quizQuestions[currentQuestion];
+        document.getElementById("question-text").textContent = question.question;
+        document.getElementById("question-number").textContent = `Soal ${currentQuestion + 1}/10`;
+        document.getElementById("quiz-progress").style.width = ((currentQuestion + 1) / 10) * 100 + "%";
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+          const btn = document.createElement("button");
+          btn.className = "w-full text-left px-6 py-4 bg-gray-100 hover:bg-blue-100 rounded-lg transition";
+          btn.textContent = option;
+          btn.addEventListener("click", () => selectAnswer(index));
+          optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById("prev-question").disabled = currentQuestion === 0;
+      }
+
+      function selectAnswer(index) {
+        userAnswers[currentQuestion] = index;
+        document.querySelectorAll("#options-container button").forEach((btn, i) => {
+          btn.classList.remove("bg-blue-500", "text-white");
+          if (i === index) {
+            btn.classList.add("bg-blue-500", "text-white");
+          }
+        });
+      }
+
+      document.getElementById("next-question").addEventListener("click", () => {
+        if (currentQuestion < quizQuestions.length - 1) {
+          currentQuestion++;
+          loadQuestion();
+        } else {
+          showQuizResult();
+        }
+      });
+
+      document.getElementById("prev-question").addEventListener("click", () => {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          loadQuestion();
+        }
+      });
+
+      function showQuizResult() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          if (userAnswers[i] === q.correct) score++;
+        });
+
+        document.getElementById("kuis-container").classList.add("hidden");
+        document.getElementById("result-container").classList.remove("hidden");
+        document.getElementById("final-score").textContent = score;
+
+        let message = "";
+        if (score >= 8) message = "Luar biasa! Kamu sangat memahami materi!";
+        else if (score >= 6) message = "Bagus! Terus tingkatkan pemahamanmu!";
+        else message = "Tetap semangat! Coba pelajari materi lagi.";
+
+        document.getElementById("result-message").textContent = message;
+      }
+
+      document.getElementById("retry-quiz").addEventListener("click", () => {
+        document.getElementById("result-container").classList.add("hidden");
+        document.querySelector("#kuis .grid").classList.remove("hidden");
+      });
+
+      // Game Management
+      document.getElementById("start-game").addEventListener("click", () => {
+        document.querySelector("#kuis .grid").classList.add("hidden");
+        document.getElementById("game-container").classList.remove("hidden");
+        gameScore = 0;
+        document.getElementById("game-score").textContent = gameScore;
+        newGameRound();
+      });
+
+      function newGameRound() {
+        targetDebit = (Math.random() * 1.5 + 0.5).toFixed(2);
+        document.getElementById("target-debit").textContent = targetDebit + " m³/s";
+        updateGameDebit();
+      }
+
+      function updateGameDebit() {
+        const area = parseFloat(document.getElementById("area1-slider").value);
+        const velocity = parseFloat(document.getElementById("velocity1-slider").value);
+        const debit = (area * velocity).toFixed(2);
+
+        document.getElementById("area1-value").textContent = area.toFixed(1);
+        document.getElementById("velocity1-value").textContent = velocity.toFixed(1);
+        document.getElementById("current-debit").textContent = debit + " m³/s";
+      }
+
+      document.getElementById("area1-slider").addEventListener("input", updateGameDebit);
+      document.getElementById("velocity1-slider").addEventListener("input", updateGameDebit);
+
+      document.getElementById("check-answer").addEventListener("click", () => {
+        const currentDebit = parseFloat(document.getElementById("current-debit").textContent);
+        const target = parseFloat(targetDebit);
+        const difference = Math.abs(currentDebit - target);
+
+        const feedback = document.getElementById("game-feedback");
+        feedback.classList.remove("hidden");
+
+        if (difference < 0.1) {
+          feedback.className = "mt-6 p-4 rounded-lg text-center font-semibold bg-green-100 text-green-800";
+          feedback.textContent = "🎉 Sempurna! +10 poin";
+          gameScore += 10;
+        } else if (difference < 0.3) {
+          feedback.className = "mt-6 p-4 rounded-lg text-center font-semibold bg-yellow-100 text-yellow-800";
+          feedback.textContent = "👍 Hampir tepat! +5 poin";
+          gameScore += 5;
+        } else {
+          feedback.className = "mt-6 p-4 rounded-lg text-center font-semibold bg-red-100 text-red-800";
+          feedback.textContent = "❌ Coba lagi!";
+        }
+
+        document.getElementById("game-score").textContent = gameScore;
+      });
+
+      document.getElementById("new-round").addEventListener("click", () => {
+        document.getElementById("game-feedback").classList.add("hidden");
+        newGameRound();
+      });
+
+      // Initialize
+      showSection("beranda");
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b611ae9b4356d44',t:'MTc2NzA5MzE3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

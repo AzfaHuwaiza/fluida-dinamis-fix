@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penerapan Hukum Bernoulli - Fluida Dinamis</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Noto Serif", serif;
+        line-height: 1.8;
+        color: #1a1a1a;
+      }
+
+      .formula-box {
+        background: linear-gradient(135deg, #e3f2fd 0%, #f5f9ff 100%);
+        border-left: 4px solid #1565c0;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+        font-family: "Noto Serif", serif;
+      }
+
+      .concept-box {
+        background: #fff8e1;
+        border-left: 4px solid #f57c00;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+      }
+
+      .observation-box {
+        background: #f1f8e9;
+        border-left: 4px solid #558b2f;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+      }
+
+      .diagram-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1565c0;
+      }
+
+      .section-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        color: white;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-right: 1rem;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full">
+    <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%)">
+      <div class="fixed top-7 left-7 z-50">
+        <a
+          href="menu-bernoulli.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+
+          <span>Kembali</span>
+        </a>
+      </div>
+      <!-- Header -->
+      <header class="w-full" style="background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); color: white; padding: 3rem 2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)">
+        <div style="max-width: 1200px; margin: 0 auto">
+          <div style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 0.5rem 1.25rem; border-radius: 20px; font-size: 0.875rem; margin-bottom: 1rem; font-weight: 600">Fluida Dinamis | Kelas XI SMA</div>
+          <h1 id="main-title" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; font-family: 'Noto Serif', serif">Penerapan Hukum Bernoulli</h1>
+          <p style="font-size: 1.125rem; opacity: 0.95">Memahami fenomena fluida dalam kehidupan sehari-hari melalui pendekatan analitis</p>
+        </div>
+      </header>
+      <main style="max-width: 1200px; margin: 0 auto; padding: 3rem 2rem">
+        <!-- Section 1: Tangki Air Berlubang -->
+        <section style="margin-bottom: 4rem; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08)">
+          <div style="display: flex; align-items: center; margin-bottom: 2rem">
+            <span class="section-number">1</span>
+            <h2 style="font-size: 1.875rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Tangki Air Berlubang (Hukum Torricelli)</h2>
+          </div>
+          <!-- Stimulus -->
+          <div style="background: #e3f2fd; padding: 2rem; border-radius: 12px; margin-bottom: 2rem">
+            <!-- Space untuk ilustrasi paragraf 1 -->
+            <div class="flex justify-center my-6">
+              <img src="img/tangki-bocor.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Perhatikan sebuah tangki air berisi fluida yang memiliki lubang kecil pada dinding sampingnya. Tangki tersebut diisi air hingga ketinggian tertentu dari dasar. Ketika lubang pada dinding tangki dibuka, air akan menyembur
+              keluar membentuk lintasan menyerupai lintasan parabola, kemudian jatuh ke permukaan tanah pada jarak horizontal tertentu dari tangki.
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Yang menarik adalah karakteristik semburan air tersebut sangat bergantung pada posisi lubang terhadap permukaan air. Jika kita membuat beberapa lubang pada ketinggian berbeda dari dasar tangki, masing-masing lubang akan
+              menghasilkan semburan dengan jarak horizontal yang berbeda pula. Lubang yang terletak pada posisi tertentu akan menghasilkan jarak semburan maksimum, sementara lubang di posisi lain menghasilkan jarak yang lebih pendek.
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Fenomena ini dapat diamati dalam kehidupan sehari-hari, misalnya pada tangki air bocor, ember berlubang, atau sistem irigasi sederhana. Perbedaan jarak semburan ini mengindikasikan adanya perbedaan kecepatan air yang keluar
+              dari setiap lubang, yang ternyata berkaitan erat dengan selisih ketinggian antara permukaan air dan posisi lubang.
+            </p>
+            <!-- Diagram Tangki -->
+            <div style="background: white; padding: 2rem; border-radius: 8px; margin: 1.5rem 0">
+              <svg viewbox="0 0 600 450" style="max-width: 100%; height: auto">
+                <!-- Tangki -->
+                <rect x="150" y="80" width="150" height="280" fill="#e3f2fd" stroke="#1565c0" stroke-width="3" />
+                <!-- Air dalam tangki -->
+                <rect x="153" y="140" width="144" height="217" fill="#90caf9" opacity="0.7" />
+                <!-- Garis permukaan air -->
+                <line x1="150" y1="140" x2="300" y2="140" stroke="#0d47a1" stroke-width="2" stroke-dasharray="5,5" />
+                <text x="310" y="145" fill="#0d47a1" font-size="14" font-weight="600">Permukaan air</text>
+                <!-- Lubang 1 (atas) -->
+                <circle cx="300" cy="200" r="5" fill="#d32f2f" />
+                <text x="235" y="195" fill="#d32f2f" font-size="12" font-weight="600">Lubang 1</text>
+                <!-- Lubang 2 (bawah) -->
+                <circle cx="300" cy="280" r="5" fill="#d32f2f" />
+                <text x="235" y="275" fill="#d32f2f" font-size="12" font-weight="600">Lubang 2</text>
+                <!-- Lintasan parabola dari lubang 1 -->
+                <path d="M 300 200 Q 380 220, 420 280 Q 440 320, 450 360" stroke="#64b5f6" stroke-width="3" fill="none" />
+                <!-- Lintasan parabola dari lubang 2 -->
+                <path d="M 300 280 Q 340 310, 360 360" stroke="#64b5f6" stroke-width="3" fill="none" />
+                <!-- Dasar tanah -->
+                <line x1="100" y1="360" x2="500" y2="360" stroke="#424242" stroke-width="4" />
+                <text x="280" y="380" fill="#424242" font-size="13" font-weight="600">Dasar / Tanah</text>
+                <!-- Keterangan h (dari permukaan ke lubang) -->
+                <line x1="120" y1="140" x2="120" y2="200" stroke="#f57c00" stroke-width="2" />
+                <line x1="115" y1="140" x2="125" y2="140" stroke="#f57c00" stroke-width="2" />
+                <line x1="115" y1="200" x2="125" y2="200" stroke="#f57c00" stroke-width="2" />
+                <text x="105" y="175" fill="#f57c00" font-size="15" font-weight="700">h₁</text>
+                <line x1="100" y1="140" x2="100" y2="280" stroke="#f57c00" stroke-width="2" />
+                <line x1="95" y1="140" x2="105" y2="140" stroke="#f57c00" stroke-width="2" />
+                <line x1="95" y1="280" x2="105" y2="280" stroke="#f57c00" stroke-width="2" />
+                <text x="83" y="215" fill="#f57c00" font-size="15" font-weight="700">h₂</text>
+                <!-- Jarak horizontal x1 (sejajar dasar) -->
+                <line x1="300" y1="380" x2="450" y2="380" stroke="#1565c0" stroke-width="2" stroke-dasharray="3,3" />
+                <line x1="300" y1="375" x2="300" y2="385" stroke="#1565c0" stroke-width="2" />
+                <line x1="450" y1="375" x2="450" y2="385" stroke="#1565c0" stroke-width="2" />
+                <text x="360" y="400" fill="#1565c0" font-size="14" font-weight="600">x₁</text>
+                <!-- Jarak horizontal x2 (sejajar dasar) -->
+                <line x1="300" y1="400" x2="360" y2="400" stroke="#1565c0" stroke-width="2" stroke-dasharray="3,3" />
+                <line x1="300" y1="395" x2="300" y2="405" stroke="#1565c0" stroke-width="2" />
+                <line x1="360" y1="395" x2="360" y2="405" stroke="#1565c0" stroke-width="2" />
+                <text x="320" y="420" fill="#1565c0" font-size="14" font-weight="600">x₂</text>
+                <!-- Keterangan tambahan -->
+                <text x="470" y="200" fill="#555" font-size="11" font-style="italic">Lintasan</text>
+                <text x="470" y="215" fill="#555" font-size="11" font-style="italic">parabola</text>
+              </svg>
+              <p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: #555; font-style: italic">
+                Tangki air dengan dua lubang pada ketinggian berbeda menunjukkan variasi jarak semburan air.<br />
+                h diukur dari permukaan air ke lubang, x diukur sejajar dasar tanah.
+              </p>
+            </div>
+          </div>
+          <!-- Pengamatan & Analisis -->
+          <div class="observation-box">
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Dari pengamatan fenomena tangki air berlubang tersebut, dapat dianalisis beberapa pola penting yang menghubungkan posisi lubang dengan karakteristik aliran fluida. Pertama, semakin besar selisih ketinggian antara permukaan air
+              dengan lubang, semakin cepat air menyembur keluar. Hal ini terlihat dari jarak horizontal semburan yang lebih jauh ketika lubang berada pada posisi yang lebih rendah dari permukaan air (atau dengan kata lain, ketika kedalaman
+              lubang dari permukaan lebih besar).
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Kedua, kecepatan air yang keluar dari lubang tampak tidak bergantung pada tekanan atmosfer di luar tangki, melainkan lebih dipengaruhi oleh ketinggian kolom air di atasnya. Semakin tinggi kolom air (h) di atas lubang, semakin
+              besar energi potensial gravitasi per satuan massa air pada permukaan terhadap titik lubang. Energi potensial inilah yang kemudian dikonversi menjadi energi kinetik saat air mengalir keluar.
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Ketiga, jika lubang sangat kecil dibandingkan dengan luas penampang tangki, permukaan air turun sangat lambat sehingga dapat dianggap hampir diam (kecepatannya mendekati nol). Fenomena ini mengindikasikan adanya transformasi
+              energi dalam sistem fluida: energi potensial gravitasi pada permukaan air berubah menjadi energi kinetik pada lubang keluaran, dengan asumsi tidak ada energi yang hilang akibat gesekan atau turbulensi.
+            </p>
+            <p style="text-align: justify">
+              Analisis ini mengarahkan kita pada pemahaman bahwa kecepatan aliran fluida yang keluar dari lubang memiliki hubungan matematis dengan perbedaan ketinggian, yang dapat dijelaskan melalui prinsip kekekalan energi mekanik dalam
+              sistem fluida ideal.
+            </p>
+          </div>
+          <!-- Konsep -->
+          <div class="concept-box">
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Fenomena tangki air berlubang dapat dijelaskan secara sistematis menggunakan <strong>Hukum Bernoulli</strong>, yang merupakan penerapan prinsip kekekalan energi mekanik pada fluida yang mengalir. Hukum Bernoulli berlaku untuk
+              fluida ideal, yaitu fluida yang memenuhi asumsi: (1) tidak termampatkan (densitasnya konstan), (2) tidak kental (viskositas diabaikan), dan (3) alirannya tunak atau stasioner (tidak berubah terhadap waktu pada setiap titik).
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Dalam konteks tangki air berlubang, analisis dilakukan pada satu garis alir yang menghubungkan titik di permukaan air dengan titik di lubang keluaran. Pada titik permukaan air, fluida memiliki tekanan atmosfer, kecepatan yang
+              sangat kecil (mendekati nol), dan ketinggian maksimum. Sementara itu, pada titik lubang, fluida memiliki tekanan atmosfer, kecepatan tertentu yang ingin kita cari, dan ketinggian yang lebih rendah.
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Menurut Hukum Bernoulli, jumlah energi per satuan volume fluida di setiap titik pada garis alir adalah konstan. Energi ini terdiri dari tiga komponen: energi tekanan, energi kinetik per satuan volume, dan energi potensial
+              gravitasi per satuan volume. Dengan menerapkan persamaan Bernoulli pada kedua titik tersebut dan memanfaatkan fakta bahwa kedua titik berada pada tekanan atmosfer yang sama, kita dapat menurunkan hubungan antara kecepatan
+              aliran dengan perbedaan ketinggian.
+            </p>
+            <p style="text-align: justify; font-weight: 600; color: #d84315">
+              Hasil penurunan matematis dari Hukum Bernoulli untuk kasus tangki air berlubang ini dikenal sebagai <strong>Hukum Torricelli</strong>, yang menyatakan bahwa kecepatan fluida yang keluar dari lubang sama dengan kecepatan benda
+              yang jatuh bebas dari ketinggian yang setara dengan selisih ketinggian permukaan air terhadap lubang.
+            </p>
+          </div>
+          <!-- Penurunan Rumus -->
+          <div style="background: #fce4ec; padding: 2rem; border-radius: 12px; margin: 2rem 0; border-left: 4px solid #c2185b">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #c2185b; margin-bottom: 1.5rem">🔬 Penurunan Rumus Hukum Torricelli</h3>
+            <div class="flex justify-center my-6">
+              <img src="img/rumus-toriceli.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 8px">
+              <p style="margin-bottom: 1.5rem; text-align: justify; font-weight: 600; color: #424242">Langkah 1: Menuliskan Persamaan Bernoulli</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Persamaan Bernoulli untuk aliran fluida ideal pada dua titik berbeda:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1.5rem 0">
+                <p style="font-size: 1.4rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 2: Mengidentifikasi Kondisi Khusus</p>
+              <ul style="margin-left: 2rem; margin-bottom: 1.5rem">
+                <li style="margin-bottom: 0.75rem">Kedua titik berada pada tekanan atmosfer: <strong>P₁ = P₂ = P₀</strong></li>
+                <li style="margin-bottom: 0.75rem">Permukaan air hampir diam (luas penampang tangki &gt;&gt; luas lubang): <strong>v₁ ≈ 0</strong></li>
+                <li style="margin-bottom: 0.75rem">Ketinggian titik 1 dari acuan: <strong>y₁ = h</strong></li>
+                <li style="margin-bottom: 0.75rem">Ketinggian titik 2 dari acuan: <strong>y₂ = 0</strong></li>
+                <li style="margin-bottom: 0.75rem">Kecepatan air keluar dari lubang: <strong>v₂ = v</strong> (yang dicari)</li>
+              </ul>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 3: Substitusi ke Persamaan Bernoulli</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-bottom: 0.75rem">P₀ + ½ρ(0)² + ρg(h) = P₀ + ½ρv² + ρg(0)</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₀ + ρgh = P₀ + ½ρv²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 4: Menyederhanakan Persamaan</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Menghilangkan P₀ dari kedua ruas:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">ρgh = ½ρv²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 5: Menyelesaikan untuk v</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Membagi kedua ruas dengan ρ:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">gh = ½v²</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengalikan kedua ruas dengan 2:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">2gh = v²</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengakarkan kedua ruas:</p>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">v = √(2gh)</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Hukum Torricelli</p>
+              </div>
+              <div style="background: #fff3e0; padding: 1.25rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f57c00">
+                <p style="font-size: 0.95rem; color: #e65100; text-align: justify">
+                  <strong>Kesimpulan:</strong> Kecepatan air yang keluar dari lubang pada kedalaman h dari permukaan sama dengan kecepatan benda yang jatuh bebas dari ketinggian h. Ini menunjukkan konservasi energi mekanik dalam sistem
+                  fluida.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Rumus -->
+          <div class="formula-box">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #1565c0; margin-bottom: 1.5rem">📐 Persamaan Matematis</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center; margin-bottom: 1rem">
+              <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; margin-bottom: 1rem; font-family: 'Noto Serif', serif">v = √(2gh)</p>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px">
+              <p style="font-weight: 600; margin-bottom: 0.75rem; color: #1565c0">Keterangan:</p>
+              <ul style="list-style: none; padding-left: 0">
+                <li style="margin-bottom: 0.5rem"><strong>v</strong> = kecepatan aliran air keluar dari lubang (m/s)</li>
+                <li style="margin-bottom: 0.5rem"><strong>g</strong> = percepatan gravitasi (≈ 10 m/s² atau 9,8 m/s²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>h</strong> = ketinggian permukaan air terhadap lubang (m)</li>
+              </ul>
+            </div>
+            <div style="background: #fff3e0; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 3px solid #f57c00">
+              <p style="font-size: 0.9rem; color: #e65100"><strong>Catatan:</strong> Rumus ini berlaku dengan asumsi lubang sangat kecil dibandingkan luas penampang tangki, sehingga kecepatan turunnya permukaan air dapat diabaikan.</p>
+            </div>
+          </div>
+          <!-- Penjelasan Aplikasi -->
+          <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem">
+            <p style="text-align: justify; margin-bottom: 0.75rem">
+              Dari persamaan Hukum Torricelli, terlihat bahwa kecepatan aliran air berbanding lurus dengan akar kuadrat dari ketinggian. Hal ini menjelaskan mengapa lubang yang lebih dekat dengan permukaan air (h lebih besar) menghasilkan
+              semburan dengan jarak horizontal lebih jauh.
+            </p>
+            <p style="text-align: justify">Penerapan hukum ini dapat ditemukan pada sistem irigasi tradisional, pembuatan air mancur, dan berbagai sistem drainase yang memanfaatkan gravitasi.</p>
+          </div>
+        </section>
+        <!-- Section 2: Tabung Pitot -->
+        <section style="margin-bottom: 4rem; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08)">
+          <div style="display: flex; align-items: center; margin-bottom: 2rem">
+            <span class="section-number">2</span>
+            <h2 style="font-size: 1.875rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Tabung Pitot</h2>
+          </div>
+          <!-- Stimulus -->
+          <div style="background: #e3f2fd; padding: 2rem; border-radius: 12px; margin-bottom: 2rem">
+            <!-- Space untuk ilustrasi tabung pitot -->
+            <div class="flex justify-center my-6">
+              <img src="img/pesawat-pitot.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Bagaimana seorang pilot pesawat terbang dapat mengetahui kecepatan pesawat terhadap udara di sekitarnya dengan akurat? Bagaimana teknisi di industri dapat mengukur laju aliran fluida dalam pipa tanpa harus membongkar atau
+              menghentikan aliran tersebut? Pertanyaan-pertanyaan ini mengarahkan kita pada suatu perangkat pengukuran yang sangat penting dalam bidang aerodinamika dan teknik fluida, yaitu tabung Pitot.
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Tabung Pitot adalah alat yang digunakan untuk mengukur kecepatan aliran udara atau gas. Alat ini bekerja dengan cara membandingkan tekanan udara yang mengalir dengan tekanan udara yang tertahan di dalam tabung. Perangkat ini
+              terdiri dari sebuah tabung dengan dua lubang yang memiliki orientasi berbeda: lubang pertama menghadap langsung ke arah datangnya aliran fluida, dan lubang kedua terletak sejajar atau tegak lurus terhadap arah aliran.
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Kedua lubang ini dihubungkan dengan manometer pipa U yang berisi zat cair (misalnya air atau raksa). Ketika fluida mengalir dan mengenai lubang yang menghadap aliran, tekanan di lubang tersebut menjadi lebih besar dibandingkan
+              dengan tekanan di lubang yang sejajar dengan aliran. Perbedaan tekanan tersebut kemudian diteruskan ke manometer, sehingga terlihat selisih tinggi permukaan zat cair pada kedua kaki manometer.
+            </p>
+          </div>
+          <!-- Analisis -->
+          <div class="observation-box">
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Dari pengamatan fenomena tabung Pitot tersebut, dapat dianalisis beberapa pola penting yang menghubungkan kecepatan aliran dengan perbedaan tekanan. Pertama, ketika udara atau gas mengalir dengan kecepatan tertentu dan
+              menabrak lubang yang menghadap langsung ke arah aliran, terjadi perubahan energi kinetik menjadi energi tekanan. Hal ini menyebabkan tekanan di lubang depan (P₂) lebih besar dibandingkan dengan tekanan di lubang samping (P₁)
+              yang mengukur tekanan fluida yang sedang mengalir.
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Kedua, selisih tinggi permukaan zat cair pada manometer (h) menunjukkan besarnya perbedaan tekanan antara kedua lubang tersebut. Semakin besar kecepatan aliran udara atau gas, semakin besar pula perbedaan tekanan yang terjadi,
+              sehingga selisih tinggi zat cair pada manometer juga semakin besar.
+            </p>
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Ketiga, hubungan antara kecepatan aliran (v), perbedaan tekanan (P₂ - P₁), dan selisih tinggi manometer (h) dapat dijelaskan melalui prinsip Hukum Bernoulli. Energi kinetik fluida yang mengalir sebagian berubah menjadi energi
+              tekanan ketika berinteraksi dengan lubang depan tabung, dan transformasi energi inilah yang menyebabkan perbedaan tekanan dapat diukur melalui manometer.
+            </p>
+            <p style="text-align: justify; font-weight: 600; color: #2e7d32">Kesimpulan analisis: Semakin cepat aliran fluida → semakin besar perbedaan tekanan antara kedua lubang → semakin besar selisih tinggi zat cair pada manometer.</p>
+          </div>
+          <!-- Konsep -->
+          <div class="concept-box">
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Fenomena tabung Pitot dapat dijelaskan secara sistematis menggunakan <strong>Hukum Bernoulli</strong>, yang merupakan penerapan prinsip kekekalan energi mekanik pada fluida yang mengalir. Dalam konteks tabung Pitot, analisis
+              dilakukan pada dua titik pengukuran: titik pada lubang yang sejajar dengan aliran (titik 1) dan titik pada lubang yang menghadap aliran (titik 2).
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Pada titik 1, fluida mengalir dengan kecepatan normal (v) dan memiliki tekanan tertentu (P₁). Sementara pada titik 2, fluida yang menabrak lubang mengalami perlambatan, sehingga sebagian energi kinetiknya berubah menjadi
+              energi tekanan, menghasilkan tekanan yang lebih besar (P₂). Perbedaan tekanan ini yang kemudian diukur oleh manometer dalam bentuk selisih tinggi zat cair (h).
+            </p>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Berdasarkan prinsip Bernoulli dan dengan mempertimbangkan bahwa perbedaan tekanan dapat dinyatakan sebagai P₂ - P₁ = ρ'gh (dengan ρ' adalah massa jenis zat cair dalam manometer), kita dapat menurunkan hubungan matematis antara
+              kecepatan aliran dengan selisih tinggi manometer.
+            </p>
+            <p style="text-align: justify; font-weight: 600; color: #d84315">
+              Hasil analisis menunjukkan bahwa kecepatan aliran udara atau gas dapat ditentukan dari selisih tinggi permukaan zat cair dalam manometer, dengan mempertimbangkan massa jenis zat cair manometer dan massa jenis fluida yang
+              diukur.
+            </p>
+          </div>
+          <!-- Penurunan Rumus Pitot -->
+          <div style="background: #fce4ec; padding: 2rem; border-radius: 12px; margin: 2rem 0; border-left: 4px solid #c2185b">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #c2185b; margin-bottom: 1.5rem">🔬 Penurunan Rumus Tabung Pitot</h3>
+            <div class="flex justify-center my-6">
+              <img src="img/rumus-pitot.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 8px">
+              <p style="margin-bottom: 1.5rem; text-align: justify; font-weight: 600; color: #424242">Langkah 1: Menuliskan Persamaan Bernoulli</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Persamaan Bernoulli untuk aliran fluida pada ketinggian yang sama (y₁ = y₂):</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1.5rem 0">
+                <p style="font-size: 1.4rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">P₁ + ½ρv₁² = P₂ + ½ρv₂²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 2: Mengidentifikasi Kondisi Pada Titik Pengukuran</p>
+              <ul style="margin-left: 2rem; margin-bottom: 1.5rem">
+                <li style="margin-bottom: 0.75rem">Titik 1 (lubang sejajar aliran): Tekanan <strong>P₁</strong>, kecepatan <strong>v₁ = v</strong> (kecepatan aliran yang akan diukur)</li>
+                <li style="margin-bottom: 0.75rem">Titik 2 (lubang menghadap aliran): Tekanan <strong>P₂</strong>, kecepatan <strong>v₂ ≈ 0</strong> (fluida melambat)</li>
+                <li style="margin-bottom: 0.75rem">Kedua titik pada ketinggian sama: <strong>y₁ = y₂</strong></li>
+              </ul>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 3: Substitusi Kondisi ke Persamaan Bernoulli</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₁ + ½ρv² = P₂ + ½ρ(0)²</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">P₁ + ½ρv² = P₂</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 4: Mencari Perbedaan Tekanan</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Memindahkan P₁ ke ruas kanan:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">½ρv² = P₂ - P₁</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengalikan kedua ruas dengan 2:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">ρv² = 2(P₂ - P₁)</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Membagi kedua ruas dengan ρ:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">v² = 2(P₂ - P₁)/ρ</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 5: Hubungan dengan Ketinggian Manometer</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Perbedaan tekanan dapat dinyatakan dengan selisih tinggi zat cair pada manometer:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₂ - P₁ = ρ'gh</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">dengan ρ' adalah massa jenis zat cair dalam manometer.</p>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 6: Menyelesaikan untuk v</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Substitusi P₂ - P₁ = ρ'gh ke persamaan v²:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">v² = 2ρ'gh/ρ</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengakarkan kedua ruas:</p>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">v = √(2ghρ'/ρ)</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Rumus Kecepatan Tabung Pitot</p>
+              </div>
+              <div style="background: #fff3e0; padding: 1.25rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f57c00">
+                <p style="font-size: 0.95rem; color: #e65100; text-align: justify">
+                  <strong>Kesimpulan:</strong> Kecepatan aliran fluida dapat ditentukan dari selisih tinggi zat cair pada manometer (h), dengan mempertimbangkan massa jenis zat cair manometer (ρ') dan massa jenis fluida yang diukur (ρ).
+                  Semakin besar selisih tinggi manometer, semakin tinggi kecepatan aliran.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Rumus -->
+          <div class="formula-box">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #1565c0; margin-bottom: 1.5rem">📐 Persamaan Matematis</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center; margin-bottom: 1rem">
+              <p style="font-size: 1.5rem; font-weight: 700; color: #0d47a1; margin-bottom: 0.5rem; font-family: 'Noto Serif', serif">v = √(2ghρ'/ρ)</p>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px">
+              <p style="font-weight: 600; margin-bottom: 0.75rem; color: #1565c0">Keterangan:</p>
+              <ul style="list-style: none; padding-left: 0">
+                <li style="margin-bottom: 0.5rem"><strong>v</strong> = kecepatan aliran fluida (m/s)</li>
+                <li style="margin-bottom: 0.5rem"><strong>g</strong> = percepatan gravitasi (m/s²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>h</strong> = selisih ketinggian cairan dalam manometer (m)</li>
+                <li style="margin-bottom: 0.5rem"><strong>ρ'</strong> = massa jenis zat cair dalam manometer (kg/m³)</li>
+                <li style="margin-bottom: 0.5rem"><strong>ρ</strong> = massa jenis fluida yang mengalir (kg/m³)</li>
+              </ul>
+            </div>
+            <div style="background: #fff3e0; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 3px solid #f57c00">
+              <p style="font-size: 0.9rem; color: #e65100"><strong>Penting:</strong> Semakin besar kecepatan aliran udara yang mengalir, maka semakin besar pula perbedaan tinggi zat cair pada manometer.</p>
+            </div>
+          </div>
+          <!-- Identifikasi Besaran Fisika -->
+          <div style="background: #f3e5f5; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border-left: 4px solid #7b1fa2">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #7b1fa2; margin-bottom: 1rem">📊 Identifikasi Besaran Fisika</h3>
+            <p style="margin-bottom: 1rem; text-align: justify">Besaran-besaran fisika yang terlibat dalam tabung Pitot:</p>
+            <ul style="margin-left: 2rem">
+              <li style="margin-bottom: 0.5rem"><strong>Kecepatan aliran (v)</strong>: Kecepatan fluida yang akan diukur, dalam satuan meter per sekon (m/s)</li>
+              <li style="margin-bottom: 0.5rem"><strong>Tekanan pada lubang depan (P₂)</strong>: Tekanan di lubang yang menghadap aliran dalam satuan Pascal (Pa)</li>
+              <li style="margin-bottom: 0.5rem"><strong>Tekanan pada lubang samping (P₁)</strong>: Tekanan pada lubang yang sejajar aliran dalam satuan Pascal (Pa)</li>
+              <li style="margin-bottom: 0.5rem"><strong>Massa jenis fluida (ρ)</strong>: Massa per satuan volume fluida yang diukur, dalam kg/m³</li>
+              <li style="margin-bottom: 0.5rem"><strong>Massa jenis zat cair manometer (ρ')</strong>: Massa jenis zat cair dalam manometer, dalam kg/m³</li>
+              <li style="margin-bottom: 0.5rem"><strong>Selisih tinggi manometer (h)</strong>: Perbedaan ketinggian cairan dalam manometer, dalam satuan meter (m)</li>
+              <li style="margin-bottom: 0.5rem"><strong>Percepatan gravitasi (g)</strong>: Percepatan gravitasi bumi, sekitar 9,8 m/s² atau 10 m/s²</li>
+            </ul>
+          </div>
+          <!-- Penjelasan Aplikasi -->
+          <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #424242; margin-bottom: 1rem">📚 Aplikasi dalam Kehidupan</h3>
+            <p style="text-align: justify; margin-bottom: 0.75rem">Tabung Pitot memiliki aplikasi luas dalam teknologi modern:</p>
+            <ul style="margin-left: 2rem">
+              <li style="margin-bottom: 0.5rem"><strong>Penerbangan</strong>: mengukur kecepatan udara pesawat (airspeed) yang krusial untuk navigasi dan keselamatan penerbangan</li>
+              <li style="margin-bottom: 0.5rem"><strong>Meteorologi</strong>: mengukur kecepatan angin untuk prediksi cuaca</li>
+              <li style="margin-bottom: 0.5rem"><strong>Industri</strong>: mengukur laju aliran gas atau cairan dalam sistem perpipaan</li>
+              <li style="margin-bottom: 0.5rem"><strong>Otomotif</strong>: penelitian aerodinamika kendaraan di terowongan angin</li>
+            </ul>
+          </div>
+        </section>
+        <!-- Section 3: Venturimeter -->
+        <section style="margin-bottom: 4rem; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08)">
+          <div style="display: flex; align-items: center; margin-bottom: 2rem">
+            <span class="section-number">3</span>
+            <h2 style="font-size: 1.875rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Venturimeter</h2>
+          </div>
+          <!-- Stimulus -->
+          <div style="background: #e3f2fd; padding: 2rem; border-radius: 12px; margin-bottom: 2rem">
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Perhatikan sebuah pipa horizontal yang memiliki penampang berbeda: bagian lebar, kemudian menyempit, lalu melebar kembali. Ketika fluida mengalir melalui pipa tersebut, terdapat fenomena menarik pada perubahan kecepatan dan
+              tekanan di setiap penampang. Manometer yang dipasang pada kedua bagian menunjukkan perbedaan ketinggian cairan yang signifikan.
+            </p>
+            <!-- Space untuk ilustrasi venturimeter -->
+            <div class="flex justify-center my-6">
+              <img src="img/venturi.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+          </div>
+          <!-- Pengamatan & Analisis -->
+          <div class="observation-box">
+            <p style="margin-bottom: 0.75rem; text-align: justify">Dari pengamatan pada venturimeter, dapat diidentifikasi pola-pola berikut:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 1rem">
+              <li style="margin-bottom: 0.5rem">Pada penampang yang lebih sempit (A₂), kecepatan aliran fluida lebih besar dibandingkan penampang yang lebih lebar (A₁)</li>
+              <li style="margin-bottom: 0.5rem">Ketika kecepatan aliran meningkat di penampang sempit, tekanan fluida justru mengalami penurunan, ditunjukkan oleh ketinggian cairan manometer yang lebih rendah (h₂ &lt; h₁)</li>
+              <li style="margin-bottom: 0.5rem">Perbedaan ketinggian cairan pada manometer (Δh) berbanding lurus dengan perbedaan kecepatan aliran di kedua penampang</li>
+            </ul>
+            <p style="text-align: justify">Pengamatan ini menunjukkan hubungan terbalik antara kecepatan aliran dengan tekanan: semakin cepat fluida mengalir, semakin rendah tekanannya.</p>
+          </div>
+          <!-- Konsep -->
+          <div class="concept-box">
+            <p style="margin-bottom: 1rem; text-align: justify">Venturimeter merupakan aplikasi gabungan dari dua prinsip fundamental dalam mekanika fluida:</p>
+            <ol style="margin-left: 2rem; margin-bottom: 1rem">
+              <li style="margin-bottom: 0.75rem">
+                <strong>Asas Kontinuitas</strong>: Dalam fluida tak termampatkan, laju aliran volume (debit) harus konstan di setiap penampang. Hal ini menghasilkan hubungan A₁v₁ = A₂v₂. Konsekuensinya, penampang kecil menghasilkan
+                kecepatan besar, dan sebaliknya.
+              </li>
+              <li style="margin-bottom: 0.75rem">
+                <strong>Hukum Bernoulli</strong>: Jumlah tekanan, energi kinetik per satuan volume, dan energi potensial per satuan volume bernilai konstan sepanjang garis alir. Untuk pipa horizontal, peningkatan kecepatan (energi kinetik)
+                diimbangi dengan penurunan tekanan.
+              </li>
+            </ol>
+            <p style="text-align: justify; font-weight: 600; color: #d84315">Dengan mengukur perbedaan tekanan antara dua penampang menggunakan manometer, kita dapat menghitung kecepatan aliran dan debit fluida yang melewati pipa.</p>
+          </div>
+          <!-- Space untuk Identifikasi Besaran -->
+
+          <!-- Penurunan Rumus Venturimeter -->
+          <div style="background: #fce4ec; padding: 2rem; border-radius: 12px; margin: 2rem 0; border-left: 4px solid #c2185b">
+            <div class="flex justify-center my-6">
+              <img src="img/venturi.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #c2185b; margin-bottom: 1.5rem">🔬 Penurunan Rumus Venturimeter</h3>
+            <div style="background: white; padding: 2rem; border-radius: 8px">
+              <p style="margin-bottom: 1.5rem; text-align: justify; font-weight: 600; color: #424242">Langkah 1: Menuliskan Asas Kontinuitas</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Debit aliran fluida harus konstan di setiap penampang:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1.5rem 0">
+                <p style="font-size: 1.4rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Q = A₁v₁ = A₂v₂</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Dari persamaan ini, kita dapat menyatakan v₁ dalam v₂:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">v₁ = (A₂/A₁)v₂</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 2: Menuliskan Persamaan Bernoulli</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Untuk pipa horizontal (y₁ = y₂):</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1.5rem 0">
+                <p style="font-size: 1.4rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">P₁ + ½ρv₁² = P₂ + ½ρv₂²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 3: Substitusi v₁ dari Asas Kontinuitas</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₁ + ½ρ[(A₂/A₁)v₂]² = P₂ + ½ρv₂²</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">P₁ + ½ρ(A₂²/A₁²)v₂² = P₂ + ½ρv₂²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 4: Mengumpulkan Suku v₂²</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Memindahkan semua suku v₂² ke ruas kanan:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₁ - P₂ = ½ρv₂² - ½ρ(A₂²/A₁²)v₂²</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">P₁ - P₂ = ½ρv₂²[1 - A₂²/A₁²]</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">P₁ - P₂ = ½ρv₂²[(A₁² - A₂²)/A₁²]</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 5: Menyelesaikan untuk v₂</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengalikan kedua ruas dengan 2A₁²:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">2A₁²(P₁ - P₂) = ρv₂²(A₁² - A₂²)</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Membagi dengan ρ(A₁² - A₂²):</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">v₂² = 2A₁²(P₁ - P₂) / [ρ(A₁² - A₂²)]</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Mengakarkan dan menyatakan P₁ - P₂ = ρgΔh:</p>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.6rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">v₂ = A₁√(2gΔh / (A₁² - A₂²))</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Kecepatan pada Penampang Sempit</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 6: Menghitung Debit</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Debit aliran: Q = A₂v₂</p>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.6rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Q = (A₁A₂ / √(A₁² - A₂²)) √(2gΔh)</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Debit Aliran Venturimeter</p>
+              </div>
+              <div style="background: #fff3e0; padding: 1.25rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f57c00">
+                <p style="font-size: 0.95rem; color: #e65100; text-align: justify">
+                  <strong>Kesimpulan:</strong> Kecepatan dan debit aliran fluida dalam venturimeter dapat ditentukan dari perbedaan tekanan yang diukur melalui selisih ketinggian manometer (Δh) dan luas penampang pipa pada kedua titik
+                  pengukuran.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Rumus -->
+          <div class="formula-box">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #1565c0; margin-bottom: 1.5rem">📐 Persamaan Matematis</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem">
+              <p style="font-weight: 600; margin-bottom: 1rem; color: #1565c0">Kecepatan pada penampang sempit (A₂):</p>
+              <div style="text-align: center; margin-bottom: 1.5rem">
+                <p style="font-size: 1.5rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">v₂ = A₁√(2gΔh / (A₁² - A₂²))</p>
+              </div>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem">
+              <p style="font-weight: 600; margin-bottom: 1rem; color: #1565c0">Debit aliran fluida:</p>
+              <div style="text-align: center">
+                <p style="font-size: 1.5rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Q = A₂v₂ = (A₁A₂ / √(A₁² - A₂²)) √(2gΔh)</p>
+              </div>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px">
+              <p style="font-weight: 600; margin-bottom: 0.75rem; color: #1565c0">Keterangan:</p>
+              <ul style="list-style: none; padding-left: 0">
+                <li style="margin-bottom: 0.5rem"><strong>v₂</strong> = kecepatan fluida pada penampang sempit (m/s)</li>
+                <li style="margin-bottom: 0.5rem"><strong>A₁</strong> = luas penampang besar (m²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>A₂</strong> = luas penampang sempit (m²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>g</strong> = percepatan gravitasi (m/s²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>Δh</strong> = perbedaan ketinggian cairan dalam manometer (m)</li>
+                <li style="margin-bottom: 0.5rem"><strong>Q</strong> = debit aliran (m³/s)</li>
+              </ul>
+            </div>
+            <div style="background: #fff3e0; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 3px solid #f57c00">
+              <p style="font-size: 0.9rem; color: #e65100"><strong>Catatan:</strong> Rumus ini berlaku untuk pipa horizontal dan fluida ideal (tidak kental, tidak termampatkan).</p>
+            </div>
+          </div>
+          <!-- Penjelasan Aplikasi -->
+          <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #424242; margin-bottom: 1rem">📚 Aplikasi dalam Kehidupan</h3>
+            <p style="text-align: justify; margin-bottom: 0.75rem">Venturimeter banyak digunakan dalam berbagai aplikasi industri dan teknologi:</p>
+            <ul style="margin-left: 2rem">
+              <li style="margin-bottom: 0.5rem"><strong>Industri Minyak dan Gas</strong>: mengukur laju aliran fluida dalam pipa distribusi</li>
+              <li style="margin-bottom: 0.5rem"><strong>Sistem PDAM</strong>: memantau debit air dalam jaringan distribusi air bersih</li>
+              <li style="margin-bottom: 0.5rem"><strong>Karburator Kendaraan</strong>: mencampur bahan bakar dan udara dengan perbandingan yang tepat menggunakan prinsip venturi</li>
+              <li style="margin-bottom: 0.5rem"><strong>Industri Kimia</strong>: mengukur dan mengontrol laju aliran reaktan dalam proses produksi</li>
+            </ul>
+          </div>
+        </section>
+        <!-- Section 4: Gaya Angkat Sayap Pesawat -->
+        <section style="margin-bottom: 4rem; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08)">
+          <div style="display: flex; align-items: center; margin-bottom: 2rem">
+            <span class="section-number">4</span>
+            <h2 style="font-size: 1.875rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">Gaya Angkat Sayap Pesawat</h2>
+          </div>
+          <!-- Stimulus -->
+          <div style="background: #e3f2fd; padding: 2rem; border-radius: 12px; margin-bottom: 2rem">
+            <!-- Space untuk ilustrasi pesawat -->
+            <div class="flex justify-center my-6">
+              <img src="img/pesawat.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <p style="margin-bottom: 1.5rem; text-align: justify">
+              Bagaimana pesawat terbang dengan massa ratusan ton dapat terangkat dan melayang di udara? Fenomena ini menjadi salah satu pencapaian teknologi paling menakjubkan dalam sejarah manusia. Kunci dari kemampuan pesawat untuk
+              terbang terletak pada bentuk khusus sayapnya yang disebut <em>airfoil</em>.
+            </p>
+            <!-- Diagram Sayap Pesawat -->
+            <div style="background: white; padding: 2rem; border-radius: 8px; margin: 1.5rem 0">
+              <svg viewbox="0 0 650 400" style="max-width: 100%; height: auto">
+                <!-- Sayap pesawat (airfoil) -->
+                <defs>
+                  <lineargradient id="wingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color: #bbdefb; stop-opacity: 1" />
+                    <stop offset="100%" style="stop-color: #1976d2; stop-opacity: 0.8" />
+                  </lineargradient>
+                </defs>
+                <!-- Bentuk airfoil -->
+                <path d="M 150 200 Q 250 150, 450 190 Q 500 195, 530 200 Q 500 210, 450 215 Q 250 230, 150 200 Z" fill="url(#wingGrad)" stroke="#0d47a1" stroke-width="3" />
+                <!-- Aliran udara bagian atas (lebih cepat, lebih panjang) -->
+                <path d="M 50 170 Q 150 160, 250 140" stroke="#d32f2f" stroke-width="3" fill="none" marker-end="url(#arrowRed)" />
+                <path d="M 250 140 Q 350 135, 450 165" stroke="#d32f2f" stroke-width="3" fill="none" />
+                <path d="M 450 165 Q 500 175, 550 180" stroke="#d32f2f" stroke-width="3" fill="none" marker-end="url(#arrowRed)" />
+                <path d="M 50 160 Q 150 150, 250 130" stroke="#d32f2f" stroke-width="2" fill="none" opacity="0.6" marker-end="url(#arrowRed)" />
+                <path d="M 250 130 Q 350 125, 450 155" stroke="#d32f2f" stroke-width="2" fill="none" opacity="0.6" />
+                <path d="M 450 155 Q 500 165, 550 170" stroke="#d32f2f" stroke-width="2" fill="none" opacity="0.6" marker-end="url(#arrowRed)" />
+                <!-- Aliran udara bagian bawah (lebih lambat, lebih pendek) -->
+                <path d="M 50 230 Q 200 230, 350 225" stroke="#1565c0" stroke-width="3" fill="none" marker-end="url(#arrowBlue)" />
+                <path d="M 350 225 Q 450 222, 550 220" stroke="#1565c0" stroke-width="3" fill="none" marker-end="url(#arrowBlue)" />
+                <path d="M 50 240 Q 200 240, 350 235" stroke="#1565c0" stroke-width="2" fill="none" opacity="0.6" marker-end="url(#arrowBlue)" />
+                <path d="M 350 235 Q 450 232, 550 230" stroke="#1565c0" stroke-width="2" fill="none" opacity="0.6" marker-end="url(#arrowBlue)" />
+                <!-- Marker untuk panah -->
+                <defs>
+                  <marker id="arrowRed" markerwidth="10" markerheight="10" refx="9" refy="3" orient="auto" markerunits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#d32f2f" />
+                  </marker>
+                </defs>
+                <!-- Label kecepatan dan tekanan -->
+                <text x="120" y="125" fill="#d32f2f" font-size="14" font-weight="600">v₂ (lebih cepat)</text>
+                <text x="130" y="145" fill="#d32f2f" font-size="12">P₂ (tekanan rendah)</text>
+                <text x="130" y="265" fill="#1565c0" font-size="14" font-weight="600">v₁ (lebih lambat)</text>
+                <text x="130" y="285" fill="#1565c0" font-size="12">P₁ (tekanan tinggi)</text>
+                <!-- Gaya angkat - panah dari bawah sayap -->
+                <line x1="340" y1="320" x2="340" y2="250" stroke="#4caf50" stroke-width="4" marker-end="url(#arrowGreen)" />
+                <defs>
+                  <marker id="arrowGreen" markerwidth="12" markerheight="12" refx="6" refy="6" orient="auto">
+                    <path d="M0,0 L0,12 L6,6 z" fill="#4caf50" />
+                  </marker>
+                </defs>
+                <text x="350" y="300" fill="#4caf50" font-size="16" font-weight="700">F_angkat</text>
+                <!-- Perbedaan tekanan -->
+                <rect x="450" y="250" width="180" height="120" fill="#fff8e1" stroke="#f57c00" stroke-width="2" rx="5" />
+                <text x="465" y="270" fill="#424242" font-size="13" font-weight="600">Analisis Tekanan:</text>
+                <text x="465" y="290" fill="#d32f2f" font-size="11">• Bagian atas: v₂ besar</text>
+                <text x="475" y="305" fill="#d32f2f" font-size="11">→ P₂ kecil</text>
+                <text x="465" y="325" fill="#1565c0" font-size="11">• Bagian bawah: v₁ kecil</text>
+                <text x="475" y="340" fill="#1565c0" font-size="11">→ P₁ besar</text>
+                <text x="465" y="360" fill="#4caf50" font-size="11" font-weight="600">∴ P₁ &gt; P₂ → gaya angkat</text>
+                <!-- Keterangan bentuk -->
+                <text x="200" y="330" fill="#424242" font-size="12" font-weight="600">Profil airfoil:</text>
+                <text x="200" y="345" fill="#555" font-size="11">• Bagian atas melengkung (konveks)</text>
+                <text x="200" y="360" fill="#555" font-size="11">• Bagian bawah relatif datar</text>
+                <text x="200" y="375" fill="#555" font-size="11">• Lintasan atas &gt; lintasan bawah</text>
+              </svg>
+              <p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: #555; font-style: italic">Profil airfoil menunjukkan perbedaan kecepatan dan tekanan udara yang menghasilkan gaya angkat</p>
+            </div>
+          </div>
+          <!-- Pengamatan & Analisis -->
+          <div class="observation-box">
+            <p style="margin-bottom: 0.75rem; text-align: justify">Dari pengamatan bentuk sayap pesawat dan pola aliran udara di sekitarnya, dapat diidentifikasi beberapa karakteristik penting:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 1rem">
+              <li style="margin-bottom: 0.5rem">Bentuk sayap memiliki <strong>permukaan atas yang melengkung</strong> (konveks) dan <strong>permukaan bawah yang relatif datar</strong></li>
+              <li style="margin-bottom: 0.5rem">Udara yang mengalir di bagian atas sayap menempuh <strong>lintasan yang lebih panjang</strong> dibandingkan udara di bagian bawah</li>
+              <li style="margin-bottom: 0.5rem">Untuk mencapai ujung belakang sayap dalam waktu yang sama, udara di bagian atas harus bergerak <strong>lebih cepat</strong></li>
+              <li style="margin-bottom: 0.5rem">Perbedaan kecepatan ini menghasilkan <strong>perbedaan tekanan</strong> antara bagian atas dan bawah sayap</li>
+            </ul>
+            <p style="text-align: justify">Perbedaan tekanan inilah yang menciptakan gaya netto ke atas (gaya angkat) yang memungkinkan pesawat untuk terbang.</p>
+          </div>
+          <!-- Konsep -->
+          <div class="concept-box">
+            <p style="margin-bottom: 1rem; text-align: justify">
+              Gaya angkat pada sayap pesawat merupakan manifestasi langsung dari <strong>Hukum Bernoulli</strong> yang diterapkan pada aliran udara. Prinsip dasarnya dapat dijelaskan melalui urutan sebab-akibat berikut:
+            </p>
+            <ol style="margin-left: 2rem; margin-bottom: 1rem">
+              <li style="margin-bottom: 0.75rem"><strong>Geometri Sayap</strong>: Bentuk airfoil dengan permukaan atas yang melengkung menyebabkan udara di bagian atas harus menempuh jarak lebih jauh</li>
+              <li style="margin-bottom: 0.75rem">
+                <strong>Perbedaan Kecepatan</strong>: Berdasarkan asas kontinuitas dan prinsip bahwa udara yang terpisah di bagian depan harus bertemu kembali di bagian belakang dalam waktu yang sama, udara di bagian atas bergerak lebih
+                cepat (v₂ &gt; v₁)
+              </li>
+              <li style="margin-bottom: 0.75rem"><strong>Perbedaan Tekanan</strong>: Sesuai Hukum Bernoulli, kecepatan yang lebih besar di bagian atas menghasilkan tekanan yang lebih rendah (P₂ &lt; P₁)</li>
+              <li style="margin-bottom: 0.75rem"><strong>Gaya Angkat</strong>: Perbedaan tekanan ini menghasilkan gaya netto yang bekerja dari bawah ke atas, mengangkat sayap (dan pesawat) ke udara</li>
+            </ol>
+            <p style="text-align: justify; font-weight: 600; color: #d84315">Besarnya gaya angkat bergantung pada perbedaan tekanan antara bagian bawah dan atas sayap, serta luas permukaan sayap yang berinteraksi dengan udara.</p>
+          </div>
+          <!-- Penurunan Rumus Gaya Angkat -->
+          <div style="background: #fce4ec; padding: 2rem; border-radius: 12px; margin: 2rem 0; border-left: 4px solid #c2185b">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #c2185b; margin-bottom: 1.5rem">🔬 Penurunan Rumus Gaya Angkat Sayap Pesawat</h3>
+            <div class="flex justify-center my-6">
+              <img src="img/sayap.jpeg" alt="Perubahan kekentalan oli mesin" class="w-full max-w-md rounded-xl shadow-lg object-contain" />
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 8px">
+              <p style="margin-bottom: 1.5rem; text-align: justify; font-weight: 600; color: #424242">Langkah 1: Menuliskan Persamaan Bernoulli</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Untuk udara yang mengalir di bagian atas dan bawah sayap pada ketinggian yang sama (y₁ = y₂):</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1.5rem 0">
+                <p style="font-size: 1.4rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">P₁ + ½ρv₁² + ρgy = P₂ + ½ρv₂² + ρgy</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Karena y₁ = y₂, maka ρgy pada kedua ruas dapat dihilangkan:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; text-align: center; margin: 1rem 0">
+                <p style="font-size: 1.3rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">P₁ + ½ρv₁² = P₂ + ½ρv₂²</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 2: Mencari Perbedaan Tekanan</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Memindahkan semua suku tekanan ke ruas kiri dan suku kecepatan ke ruas kanan:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">P₁ - P₂ = ½ρv₂² - ½ρv₁²</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">P₁ - P₂ = ½ρ(v₂² - v₁²)</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Persamaan ini menunjukkan bahwa tekanan di bagian bawah (P₁) lebih besar dari tekanan di bagian atas (P₂) karena v₂ &gt; v₁.</p>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 3: Menghitung Gaya Angkat</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Gaya merupakan hasil kali tekanan dengan luas permukaan. Karena terdapat perbedaan tekanan antara bagian bawah dan atas sayap, maka gaya total yang bekerja:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif; margin-bottom: 0.5rem">Gaya dari bawah: F₁ = P₁ × A</p>
+                <p style="font-size: 1.2rem; color: #333; font-family: 'Noto Serif', serif">Gaya dari atas: F₂ = P₂ × A</p>
+              </div>
+              <p style="margin-bottom: 1rem; text-align: justify">Gaya angkat merupakan resultan kedua gaya tersebut (gaya netto ke atas):</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.3rem; color: #333; font-family: 'Noto Serif', serif">F = F₁ - F₂ = P₁A - P₂A</p>
+                <p style="font-size: 1.3rem; color: #333; font-family: 'Noto Serif', serif; margin-top: 0.75rem">F = (P₁ - P₂) × A</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Langkah 4: Substitusi Perbedaan Tekanan</p>
+              <p style="margin-bottom: 1rem; text-align: justify">Menggabungkan hasil dari Langkah 2 dan Langkah 3:</p>
+              <div style="background: #f5f5f5; padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0">
+                <p style="font-size: 1.3rem; color: #333; font-family: 'Noto Serif', serif">F = [½ρ(v₂² - v₁²)] × A</p>
+              </div>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">F = ½ρA(v₂² - v₁²)</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Gaya Angkat Sayap Pesawat</p>
+              </div>
+              <p style="margin-bottom: 1.5rem; margin-top: 2rem; text-align: justify; font-weight: 600; color: #424242">Bentuk Alternatif (berdasarkan perbedaan tekanan langsung):</p>
+              <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; text-align: center; margin: 1.5rem 0; border: 3px solid #1565c0">
+                <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">F = (P₁ - P₂) × A</p>
+                <p style="margin-top: 0.75rem; color: #1565c0; font-weight: 600">Gaya Angkat (Bentuk Alternatif)</p>
+              </div>
+              <div style="background: #fff3e0; padding: 1.25rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f57c00">
+                <p style="font-size: 0.95rem; color: #e65100; text-align: justify">
+                  <strong>Kesimpulan:</strong> Gaya angkat pada sayap pesawat berbanding lurus dengan massa jenis udara (ρ), luas sayap (A), dan selisih kuadrat kecepatan aliran udara di bagian atas dan bawah sayap. Semakin besar perbedaan
+                  kecepatan atau semakin luas sayap, semakin besar gaya angkat yang dihasilkan.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Rumus -->
+          <div class="formula-box">
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #1565c0; margin-bottom: 1.5rem">📐 Persamaan Matematis</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem">
+              <p style="font-weight: 600; margin-bottom: 1rem; color: #1565c0">Gaya Angkat (Lift Force):</p>
+              <div style="text-align: center; margin-bottom: 1rem">
+                <p style="font-size: 1.75rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">F = (P₁ - P₂) × A</p>
+              </div>
+              <p style="text-align: center; color: #555; margin-top: 0.75rem">atau dengan Hukum Bernoulli:</p>
+              <div style="text-align: center; margin-top: 0.75rem">
+                <p style="font-size: 1.5rem; font-weight: 700; color: #0d47a1; font-family: 'Noto Serif', serif">F = ½ρA(v₂² - v₁²)</p>
+              </div>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px">
+              <p style="font-weight: 600; margin-bottom: 0.75rem; color: #1565c0">Keterangan:</p>
+              <ul style="list-style: none; padding-left: 0">
+                <li style="margin-bottom: 0.5rem"><strong>F</strong> = gaya angkat (Newton)</li>
+                <li style="margin-bottom: 0.5rem"><strong>P₁</strong> = tekanan udara di bagian bawah sayap (Pa)</li>
+                <li style="margin-bottom: 0.5rem"><strong>P₂</strong> = tekanan udara di bagian atas sayap (Pa)</li>
+                <li style="margin-bottom: 0.5rem"><strong>A</strong> = luas permukaan sayap (m²)</li>
+                <li style="margin-bottom: 0.5rem"><strong>ρ</strong> = massa jenis udara (≈ 1,2 kg/m³ pada permukaan laut)</li>
+                <li style="margin-bottom: 0.5rem"><strong>v₁</strong> = kecepatan udara di bagian bawah sayap (m/s)</li>
+                <li style="margin-bottom: 0.5rem"><strong>v₂</strong> = kecepatan udara di bagian atas sayap (m/s)</li>
+              </ul>
+            </div>
+            <div style="background: #fff3e0; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 3px solid #f57c00">
+              <p style="font-size: 0.9rem; color: #e65100"><strong>Syarat Terbang:</strong> Gaya angkat harus lebih besar atau sama dengan berat pesawat (F ≥ W) agar pesawat dapat terangkat dan mempertahankan ketinggian.</p>
+            </div>
+          </div>
+          <!-- Faktor-faktor yang Mempengaruhi -->
+          <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #4caf50">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #2e7d32; margin-bottom: 1rem">⚙️ Faktor-faktor yang Mempengaruhi Gaya Angkat</h3>
+            <ol style="margin-left: 2rem">
+              <li style="margin-bottom: 0.75rem"><strong>Kecepatan Pesawat</strong>: Semakin tinggi kecepatan, semakin besar perbedaan kecepatan udara (v₂ - v₁), sehingga gaya angkat meningkat secara kuadratik</li>
+              <li style="margin-bottom: 0.75rem"><strong>Luas Sayap</strong>: Sayap yang lebih luas menghasilkan gaya angkat yang lebih besar</li>
+              <li style="margin-bottom: 0.75rem"><strong>Bentuk Airfoil</strong>: Kelengkungan dan profil sayap menentukan perbedaan kecepatan dan tekanan</li>
+              <li style="margin-bottom: 0.75rem"><strong>Sudut Serang (Angle of Attack)</strong>: Sudut antara sayap dengan arah aliran udara horizontal mempengaruhi pola aliran dan gaya angkat</li>
+              <li style="margin-bottom: 0.75rem"><strong>Massa Jenis Udara</strong>: Pada ketinggian yang lebih tinggi, udara lebih tipis (ρ lebih kecil), sehingga gaya angkat berkurang</li>
+            </ol>
+          </div>
+          <!-- Penjelasan Aplikasi -->
+          <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #424242; margin-bottom: 1rem">📚 Aplikasi dan Fenomena Terkait</h3>
+            <p style="text-align: justify; margin-bottom: 0.75rem">Prinsip Bernoulli pada gaya angkat tidak hanya berlaku pada pesawat terbang, tetapi juga pada berbagai fenomena dan teknologi lain:</p>
+            <ul style="margin-left: 2rem">
+              <li style="margin-bottom: 0.5rem"><strong>Helikopter</strong>: Rotor helikopter berbentuk airfoil yang berputar menghasilkan gaya angkat vertikal</li>
+              <li style="margin-bottom: 0.5rem"><strong>Kapal Layar</strong>: Layar berbentuk melengkung menghasilkan gaya dorong maju dengan prinsip serupa</li>
+              <li style="margin-bottom: 0.5rem"><strong>Bola Sepak Melengkung</strong>: Efek Magnus pada bola yang berputar memanfaatkan perbedaan kecepatan udara untuk membuat lintasan melengkung</li>
+              <li style="margin-bottom: 0.5rem"><strong>Mobil Balap</strong>: Spoiler dan sayap terbalik (inverted airfoil) menghasilkan <em>downforce</em> untuk meningkatkan traksi ban</li>
+              <li style="margin-bottom: 0.5rem"><strong>Turbin Angin</strong>: Bilah turbin dirancang dengan profil airfoil untuk mengoptimalkan konversi energi angin</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer style="background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%); color: white; padding: 2rem; text-align: center">
+        <p style="margin-bottom: 0.5rem; font-size: 0.95rem">© 2025Materi Pembelajaran Fisika SMA</p>
+        <p style="font-size: 0.875rem; opacity: 0.9">Penerapan Hukum Bernoulli dalam Kehidupan Sehari-hari</p>
+      </footer>
+    </div>
+    <script>
+      // ... kode JavaScript tetap sama ...
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b65b11cb3484acd',t:'MTc2NzE0MTI3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

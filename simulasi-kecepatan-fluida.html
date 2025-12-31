@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Kecepatan Fluida Dinamis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      * {
+        font-family: "Source Sans 3", sans-serif;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .flow-arrow {
+        transition: transform 0.3s ease;
+      }
+      @keyframes flowSlow {
+        0% {
+          transform: translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100px);
+          opacity: 0;
+        }
+      }
+      @keyframes flowMedium {
+        0% {
+          transform: translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100px);
+          opacity: 0;
+        }
+      }
+      @keyframes flowFast {
+        0% {
+          transform: translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100px);
+          opacity: 0;
+        }
+      }
+      .tab-active {
+        border-bottom: 3px solid #1e40af;
+        color: #1e40af;
+        font-weight: 600;
+      }
+      .tab-inactive {
+        border-bottom: 3px solid transparent;
+        color: #64748b;
+      }
+      .tab-inactive:hover {
+        color: #334155;
+        background-color: #f1f5f9;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-auto">
+    <div id="app-wrapper" class="w-full h-full min-h-full">
+      <div class="fixed top-7 left-7 z-50">
+        <a
+          href="aliran-fluida.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-gray-900 to-black text-white font-semibold shadow-xl hover:from-black hover:to-gray-800 hover:scale-105 transition-all duration-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+
+          <span>Kembali</span>
+        </a>
+      </div>
+      <!-- Header -->
+      <header class="bg-gradient-to-r from-blue-800 to-blue-600 text-white py-5 px-6 shadow-lg">
+        <div class="max-w-5xl mx-auto">
+          <h1 id="main-title" class="text-2xl md:text-3xl font-bold tracking-tight">Simulasi Kecepatan Fluida Dinamis</h1>
+          <p class="text-blue-100 mt-1 text-sm md:text-base">Media Pembelajaran Fisika Interaktif — Tingkat SMA</p>
+        </div>
+      </header>
+      <!-- Navigation Tabs -->
+      <nav class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto flex">
+          <button id="tab-guide" class="tab-active flex-1 py-4 px-4 text-center transition-all duration-200 text-sm md:text-base" onclick="showSection('guide')">📖 Panduan</button>
+          <button id="tab-simulation" class="tab-inactive flex-1 py-4 px-4 text-center transition-all duration-200 text-sm md:text-base" onclick="showSection('simulation')">🔬 Simulasi</button>
+          <button id="tab-conclusion" class="tab-inactive flex-1 py-4 px-4 text-center transition-all duration-200 text-sm md:text-base" onclick="showSection('conclusion')">📝 Kesimpulan</button>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="max-w-5xl mx-auto p-4 md:p-6">
+        <!-- Section 1: Panduan -->
+        <section id="section-guide" class="block">
+          <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <h2 id="guide-title" class="text-xl md:text-2xl font-bold text-blue-800 mb-6 flex items-center gap-3"><span class="bg-blue-100 p-2 rounded-lg">📖</span> Panduan Simulasi</h2>
+            <div class="space-y-6">
+              <!-- Tujuan -->
+              <div class="bg-blue-50 rounded-xl p-5 border-l-4 border-blue-500">
+                <h3 class="font-semibold text-blue-800 mb-2 text-lg">🎯 Tujuan Simulasi</h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Mengamati dan memahami bagaimana <strong>kecepatan aliran fluida berubah</strong> ketika melewati saluran dengan bentuk yang berbeda-beda. Simulasi ini membantu memvisualisasikan konsep dasar fluida dinamis secara
+                  kualitatif.
+                </p>
+              </div>
+              <!-- Asumsi Fluida -->
+              <div class="bg-gray-50 rounded-xl p-5">
+                <h3 class="font-semibold text-gray-800 mb-3 text-lg">⚙️ Asumsi Fluida dalam Simulasi</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div class="bg-white rounded-lg p-3 text-center shadow-sm">
+                    <div class="text-2xl mb-1">💧</div>
+                    <p class="text-sm text-gray-600">Fluida Ideal</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-3 text-center shadow-sm">
+                    <div class="text-2xl mb-1">📦</div>
+                    <p class="text-sm text-gray-600">Tidak Termampatkan</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-3 text-center shadow-sm">
+                    <div class="text-2xl mb-1">〰️</div>
+                    <p class="text-sm text-gray-600">Aliran Tunak</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-3 text-center shadow-sm">
+                    <div class="text-2xl mb-1">✨</div>
+                    <p class="text-sm text-gray-600">Tanpa Gesekan</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Bagian yang Diamati -->
+              <div class="bg-amber-50 rounded-xl p-5 border-l-4 border-amber-500">
+                <h3 class="font-semibold text-amber-800 mb-2 text-lg">👁️ Bagian yang Diamati</h3>
+                <ul class="text-gray-700 space-y-2">
+                  <li class="flex items-start gap-2">
+                    <span class="text-amber-600 mt-1">▸</span> <span><strong>Saluran lebar:</strong> Bagian pipa dengan penampang besar</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-amber-600 mt-1">▸</span> <span><strong>Saluran sempit:</strong> Bagian pipa dengan penampang kecil</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-amber-600 mt-1">▸</span> <span><strong>Partikel fluida:</strong> Titik-titik berwarna yang menunjukkan pergerakan fluida</span>
+                  </li>
+                </ul>
+              </div>
+              <!-- Cara Menjalankan -->
+              <div class="bg-green-50 rounded-xl p-5 border-l-4 border-green-500">
+                <h3 class="font-semibold text-green-800 mb-3 text-lg">▶️ Cara Menjalankan Simulasi</h3>
+                <ol class="text-gray-700 space-y-2">
+                  <li class="flex items-start gap-3">
+                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">1</span> <span>Klik tab <strong>"Simulasi"</strong> untuk membuka halaman simulasi</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
+                    <span>Tekan tombol <strong>"Mulai Simulasi"</strong> untuk mengaktifkan aliran fluida</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">3</span> <span>Amati pergerakan partikel fluida di setiap bagian saluran</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">4</span> <span>Bandingkan kecepatan partikel pada bagian sempit dan lebar</span>
+                  </li>
+                </ol>
+              </div>
+              <!-- Cara Membandingkan -->
+              <div class="bg-purple-50 rounded-xl p-5 border-l-4 border-purple-500">
+                <h3 class="font-semibold text-purple-800 mb-2 text-lg">🔍 Cara Membandingkan Kecepatan</h3>
+                <p class="text-gray-700 mb-3">Perhatikan indikator visual berikut:</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <p class="font-medium text-gray-800 mb-2">Partikel Bergerak Cepat:</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                      <li>• Jarak antar partikel lebih renggang</li>
+                      <li>• Partikel melintasi area dengan cepat</li>
+                      <li>• Panah aliran lebih panjang</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <p class="font-medium text-gray-800 mb-2">Partikel Bergerak Lambat:</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                      <li>• Jarak antar partikel lebih rapat</li>
+                      <li>• Partikel melintasi area dengan lambat</li>
+                      <li>• Panah aliran lebih pendek</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Section 2: Simulasi -->
+        <section id="section-simulation" class="hidden">
+          <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold text-blue-800 mb-6 flex items-center gap-3"><span class="bg-blue-100 p-2 rounded-lg">🔬</span> Simulasi Kecepatan Fluida</h2>
+            <!-- Control Panel -->
+            <div class="flex flex-wrap gap-3 mb-6">
+              <button id="btn-start" onclick="toggleSimulation()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center gap-2">
+                <span id="btn-icon">▶</span> <span id="btn-text">Mulai Simulasi</span>
+              </button>
+              <button onclick="resetSimulation()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center gap-2">🔄 Reset</button>
+            </div>
+            <!-- Simulation Canvas -->
+            <div class="bg-gradient-to-b from-slate-100 to-slate-200 rounded-xl p-4 md:p-6 mb-6 overflow-hidden">
+              <div id="simulation-container" class="relative w-full" style="height: 320px">
+                <!-- SVG Pipe -->
+                <svg id="pipe-svg" viewbox="0 0 800 280" class="w-full h-full" preserveaspectratio="xMidYMid meet">
+                  <!-- Background Grid -->
+                  <defs>
+                    <pattern id="grid" width="20" height="20" patternunits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#cbd5e1" stroke-width="0.5" />
+                    </pattern>
+                    <lineargradient id="pipeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #e2e8f0" />
+                      <stop offset="50%" style="stop-color: #f8fafc" />
+                      <stop offset="100%" style="stop-color: #e2e8f0" />
+                    </lineargradient>
+                    <lineargradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #60a5fa" />
+                      <stop offset="50%" style="stop-color: #93c5fd" />
+                      <stop offset="100%" style="stop-color: #60a5fa" />
+                    </lineargradient>
+                  </defs>
+                  <rect width="800" height="280" fill="url(#grid)" />
+                  <!-- Pipe Structure -->
+                  <!-- Wide Section 1 -->
+                  <path d="M 0 70 L 180 70 L 180 210 L 0 210 Z" fill="url(#pipeGradient)" stroke="#94a3b8" stroke-width="3" />
+                  <path d="M 5 75 L 175 75 L 175 205 L 5 205 Z" fill="url(#waterGradient)" opacity="0.6" />
+                  <!-- Transition to Narrow -->
+                  <path d="M 180 70 L 280 110 L 280 170 L 180 210 Z" fill="url(#pipeGradient)" stroke="#94a3b8" stroke-width="3" />
+                  <path d="M 185 77 L 275 113 L 275 167 L 185 203 Z" fill="url(#waterGradient)" opacity="0.6" />
+                  <!-- Narrow Section -->
+                  <path d="M 280 110 L 520 110 L 520 170 L 280 170 Z" fill="url(#pipeGradient)" stroke="#94a3b8" stroke-width="3" />
+                  <path d="M 285 115 L 515 115 L 515 165 L 285 165 Z" fill="url(#waterGradient)" opacity="0.6" />
+                  <!-- Transition to Wide -->
+                  <path d="M 520 110 L 620 70 L 620 210 L 520 170 Z" fill="url(#pipeGradient)" stroke="#94a3b8" stroke-width="3" />
+                  <path d="M 525 113 L 615 77 L 615 203 L 525 167 Z" fill="url(#waterGradient)" opacity="0.6" />
+                  <!-- Wide Section 2 -->
+                  <path d="M 620 70 L 800 70 L 800 210 L 620 210 Z" fill="url(#pipeGradient)" stroke="#94a3b8" stroke-width="3" />
+                  <path d="M 625 75 L 795 75 L 795 205 L 625 205 Z" fill="url(#waterGradient)" opacity="0.6" />
+                  <!-- Flow Direction Arrows -->
+                  <g id="flow-arrows" class="flow-arrow">
+                    <!-- Wide Section 1 Arrows -->
+                    <polygon points="50,130 80,125 80,128 100,128 100,132 80,132 80,135" fill="#1e40af" opacity="0.7" />
+                    <polygon points="50,150 80,145 80,148 100,148 100,152 80,152 80,155" fill="#1e40af" opacity="0.7" />
+                    <!-- Narrow Section Arrows (Longer = Faster) -->
+                    <polygon points="350,133 400,125 400,130 450,130 450,135 400,135 400,140" fill="#1e40af" opacity="0.9" />
+                    <!-- Wide Section 2 Arrows -->
+                    <polygon points="680,130 710,125 710,128 730,128 730,132 710,132 710,135" fill="#1e40af" opacity="0.7" />
+                    <polygon points="680,150 710,145 710,148 730,148 730,152 710,152 710,155" fill="#1e40af" opacity="0.7" />
+                  </g>
+                  <!-- Labels -->
+                  <text x="90" y="240" text-anchor="middle" fill="#475569" font-size="14" font-weight="600">LEBAR</text>
+                  <text x="90" y="255" text-anchor="middle" fill="#64748b" font-size="11">(Lambat)</text>
+                  <text x="400" y="240" text-anchor="middle" fill="#475569" font-size="14" font-weight="600">SEMPIT</text>
+                  <text x="400" y="255" text-anchor="middle" fill="#64748b" font-size="11">(Cepat)</text>
+                  <text x="710" y="240" text-anchor="middle" fill="#475569" font-size="14" font-weight="600">LEBAR</text>
+                  <text x="710" y="255" text-anchor="middle" fill="#64748b" font-size="11">(Lambat)</text>
+                  <!-- Direction Arrow -->
+                  <text x="400" y="40" text-anchor="middle" fill="#64748b" font-size="12">Arah Aliran →</text></svg
+                ><!-- Particle Container -->
+                <div id="particle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+              </div>
+            </div>
+            <!-- Legend -->
+            <div class="bg-blue-50 rounded-xl p-5">
+              <h3 class="font-semibold text-blue-800 mb-4">📊 Keterangan Visual</h3>
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-4 h-4 rounded-full bg-blue-500"></div>
+                    <span class="font-medium text-gray-800">Partikel Fluida</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Menunjukkan pergerakan fluida dalam saluran</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                  <div class="flex items-center gap-3 mb-2">
+                    <svg width="40" height="16" viewbox="0 0 40 16"><polygon points="0,8 15,4 15,6 35,6 35,10 15,10 15,12" fill="#1e40af" /></svg><span class="font-medium text-gray-800">Panah Pendek</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Kecepatan fluida lebih lambat</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                  <div class="flex items-center gap-3 mb-2">
+                    <svg width="60" height="16" viewbox="0 0 60 16"><polygon points="0,8 20,2 20,5 55,5 55,11 20,11 20,14" fill="#1e40af" /></svg><span class="font-medium text-gray-800">Panah Panjang</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Kecepatan fluida lebih cepat</p>
+                </div>
+              </div>
+            </div>
+            <!-- Observation Notes -->
+            <div class="mt-6 bg-amber-50 rounded-xl p-5 border-l-4 border-amber-500">
+              <h3 class="font-semibold text-amber-800 mb-2">💡 Petunjuk Pengamatan</h3>
+              <p class="text-gray-700">
+                Perhatikan bagaimana partikel fluida bergerak <strong>lebih cepat</strong> saat melewati bagian pipa yang sempit, dan bergerak <strong>lebih lambat</strong> saat melewati bagian pipa yang lebar. Fenomena ini menunjukkan
+                bahwa kecepatan fluida bergantung pada bentuk saluran yang dilaluinya.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- Section 3: Kesimpulan -->
+        <section id="section-conclusion" class="hidden">
+          <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <h2 id="conclusion-title" class="text-xl md:text-2xl font-bold text-blue-800 mb-6 flex items-center gap-3"><span class="bg-blue-100 p-2 rounded-lg">📝</span> Kesimpulan Simulasi</h2>
+            <div class="space-y-6">
+              <!-- Main Conclusions -->
+              <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-6 text-white">
+                <h3 class="font-bold text-xl mb-4">Hasil Pengamatan Utama</h3>
+                <div class="space-y-4">
+                  <div class="flex items-start gap-4">
+                    <div class="bg-white bg-opacity-20 rounded-full p-2 flex-shrink-0"><span class="text-xl">1️⃣</span></div>
+                    <div>
+                      <p class="font-semibold mb-1">Kecepatan Fluida Tidak Seragam</p>
+                      <p class="text-blue-100 text-sm">Kecepatan aliran fluida tidak selalu sama di setiap bagian saluran. Kecepatan dapat berubah tergantung pada karakteristik saluran yang dilaluinya.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="bg-white bg-opacity-20 rounded-full p-2 flex-shrink-0"><span class="text-xl">2️⃣</span></div>
+                    <div>
+                      <p class="font-semibold mb-1">Bentuk Saluran Memengaruhi Kecepatan</p>
+                      <p class="text-blue-100 text-sm">Bentuk dan ukuran penampang saluran menentukan seberapa cepat atau lambat fluida mengalir. Saluran sempit mempercepat aliran, sementara saluran lebar memperlambatnya.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="bg-white bg-opacity-20 rounded-full p-2 flex-shrink-0"><span class="text-xl">3️⃣</span></div>
+                    <div>
+                      <p class="font-semibold mb-1">Pemahaman Visual Mendahului Matematis</p>
+                      <p class="text-blue-100 text-sm">Perubahan kecepatan fluida dapat dipahami terlebih dahulu melalui pengamatan visual sebelum mempelajari hubungan matematis yang lebih kompleks.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Visual Summary -->
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-green-50 rounded-xl p-5 border-l-4 border-green-500">
+                  <h4 class="font-semibold text-green-800 mb-3 flex items-center gap-2"><span class="text-xl">⚡</span> Saluran Sempit</h4>
+                  <ul class="text-gray-700 space-y-2 text-sm">
+                    <li>• Fluida bergerak <strong>lebih cepat</strong></li>
+                    <li>• Partikel terlihat bergerak dengan cepat</li>
+                    <li>• Ditunjukkan dengan panah yang lebih panjang</li>
+                  </ul>
+                </div>
+                <div class="bg-orange-50 rounded-xl p-5 border-l-4 border-orange-500">
+                  <h4 class="font-semibold text-orange-800 mb-3 flex items-center gap-2"><span class="text-xl">🐢</span> Saluran Lebar</h4>
+                  <ul class="text-gray-700 space-y-2 text-sm">
+                    <li>• Fluida bergerak <strong>lebih lambat</strong></li>
+                    <li>• Partikel terlihat bergerak dengan lambat</li>
+                    <li>• Ditunjukkan dengan panah yang lebih pendek</li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Key Insight -->
+              <div class="bg-purple-50 rounded-xl p-5 border-l-4 border-purple-500">
+                <h4 class="font-semibold text-purple-800 mb-2 flex items-center gap-2"><span class="text-xl">🔑</span> Konsep Kunci</h4>
+                <p class="text-gray-700 leading-relaxed">
+                  Dalam fluida dinamis, <strong>kecepatan aliran</strong> merupakan ukuran seberapa cepat partikel-partikel fluida bergerak melalui suatu saluran. Ketika fluida mengalir dari bagian saluran yang lebar ke bagian yang sempit,
+                  kecepatannya meningkat. Sebaliknya, ketika mengalir dari bagian sempit ke bagian lebar, kecepatannya menurun. Pemahaman konsep ini menjadi fondasi penting sebelum mempelajari konsep debit dan tekanan fluida.
+                </p>
+              </div>
+              <!-- Application -->
+              <div class="bg-gray-50 rounded-xl p-5">
+                <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="text-xl">🌍</span> Aplikasi dalam Kehidupan Sehari-hari</h4>
+                <div class="grid md:grid-cols-3 gap-3">
+                  <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+                    <div class="text-3xl mb-2">🚿</div>
+                    <p class="text-sm text-gray-700">Air dari selang yang dijepit akan menyemprot lebih kencang</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+                    <div class="text-3xl mb-2">🏞️</div>
+                    <p class="text-sm text-gray-700">Air sungai mengalir lebih deras di bagian yang menyempit</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+                    <div class="text-3xl mb-2">🩸</div>
+                    <p class="text-sm text-gray-700">Aliran darah dalam pembuluh darah yang berbeda ukuran</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Next Steps -->
+              <div class="bg-blue-50 rounded-xl p-5">
+                <h4 class="font-semibold text-blue-800 mb-2 flex items-center gap-2"><span class="text-xl">📚</span> Langkah Selanjutnya</h4>
+                <p class="text-gray-700 text-sm">Setelah memahami konsep kecepatan fluida secara visual dan kualitatif, Anda dapat melanjutkan pembelajaran ke topik:</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm">Debit Fluida</span> <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm">Persamaan Kontinuitas</span>
+                  <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm">Tekanan Fluida</span> <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm">Prinsip Bernoulli</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-gray-800 text-gray-300 py-4 px-6 mt-8">
+        <div class="max-w-5xl mx-auto text-center text-sm">
+          <p>Media Pembelajaran Fisika — Simulasi Kecepatan Fluida Dinamis</p>
+          <p class="text-gray-500 mt-1">Untuk penggunaan edukatif tingkat SMA</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        main_title: "Simulasi Kecepatan Fluida Dinamis",
+        guide_title: "Panduan Simulasi",
+        conclusion_title: "Kesimpulan Simulasi",
+        background_color: "#eff6ff",
+        header_color: "#1e40af",
+        text_color: "#1e3a5f",
+        accent_color: "#3b82f6",
+        surface_color: "#ffffff",
+      };
+
+      // Simulation state
+      let isRunning = false;
+      let animationFrameId = null;
+      let particles = [];
+
+      // Particle class
+      class Particle {
+        constructor(container, svgWidth, svgHeight) {
+          this.container = container;
+          this.svgWidth = svgWidth;
+          this.svgHeight = svgHeight;
+          this.reset();
+          this.createElement();
+        }
+
+        reset() {
+          this.x = Math.random() * 50;
+          this.baseY = 90 + Math.random() * 100;
+          this.y = this.baseY;
+          this.size = 6 + Math.random() * 4;
+          this.opacity = 0.6 + Math.random() * 0.4;
+        }
+
+        createElement() {
+          this.element = document.createElement("div");
+          this.element.className = "particle";
+          this.element.style.width = this.size + "px";
+          this.element.style.height = this.size + "px";
+          this.element.style.background = `radial-gradient(circle at 30% 30%, #93c5fd, #2563eb)`;
+          this.element.style.boxShadow = "0 0 6px rgba(59, 130, 246, 0.5)";
+          this.container.appendChild(this.element);
+        }
+
+        getSpeed() {
+          // Wide section 1: 0-180
+          if (this.x < 180) return 1.2;
+          // Transition to narrow: 180-280
+          if (this.x < 280) return 1.5 + ((this.x - 180) / 100) * 1.5;
+          // Narrow section: 280-520
+          if (this.x < 520) return 3.5;
+          // Transition to wide: 520-620
+          if (this.x < 620) return 3.5 - ((this.x - 520) / 100) * 2;
+          // Wide section 2: 620-800
+          return 1.2;
+        }
+
+        getYPosition() {
+          const centerY = 140;
+          // Calculate vertical bounds based on pipe section
+          let halfHeight;
+
+          if (this.x < 180) {
+            halfHeight = 55;
+          } else if (this.x < 280) {
+            const progress = (this.x - 180) / 100;
+            halfHeight = 55 - progress * 30;
+          } else if (this.x < 520) {
+            halfHeight = 22;
+          } else if (this.x < 620) {
+            const progress = (this.x - 520) / 100;
+            halfHeight = 22 + progress * 33;
+          } else {
+            halfHeight = 55;
+          }
+
+          // Keep particle within bounds
+          const relativeY = this.baseY - 140;
+          const scaledY = (relativeY / 55) * halfHeight;
+          return centerY + scaledY;
+        }
+
+        update() {
+          const speed = this.getSpeed();
+          this.x += speed;
+          this.y = this.getYPosition();
+
+          if (this.x > 800) {
+            this.reset();
+          }
+
+          // Convert SVG coordinates to container percentage
+          const containerRect = this.container.getBoundingClientRect();
+          const scaleX = containerRect.width / 800;
+          const scaleY = containerRect.height / 280;
+
+          this.element.style.left = this.x * scaleX + "px";
+          this.element.style.top = this.y * scaleY + "px";
+          this.element.style.opacity = this.opacity;
+        }
+
+        destroy() {
+          if (this.element && this.element.parentNode) {
+            this.element.parentNode.removeChild(this.element);
+          }
+        }
+      }
+
+      // Navigation functions
+      function showSection(section) {
+        // Hide all sections
+        document.getElementById("section-guide").classList.add("hidden");
+        document.getElementById("section-simulation").classList.add("hidden");
+        document.getElementById("section-conclusion").classList.add("hidden");
+
+        // Remove active state from all tabs
+        document.getElementById("tab-guide").classList.remove("tab-active");
+        document.getElementById("tab-guide").classList.add("tab-inactive");
+        document.getElementById("tab-simulation").classList.remove("tab-active");
+        document.getElementById("tab-simulation").classList.add("tab-inactive");
+        document.getElementById("tab-conclusion").classList.remove("tab-active");
+        document.getElementById("tab-conclusion").classList.add("tab-inactive");
+
+        // Show selected section and activate tab
+        document.getElementById("section-" + section).classList.remove("hidden");
+        document.getElementById("tab-" + section).classList.add("tab-active");
+        document.getElementById("tab-" + section).classList.remove("tab-inactive");
+      }
+
+      // Simulation functions
+      function toggleSimulation() {
+        if (isRunning) {
+          stopSimulation();
+        } else {
+          startSimulation();
+        }
+      }
+
+      function startSimulation() {
+        isRunning = true;
+        document.getElementById("btn-icon").textContent = "⏸";
+        document.getElementById("btn-text").textContent = "Jeda Simulasi";
+        document.getElementById("btn-start").classList.remove("bg-blue-600", "hover:bg-blue-700");
+        document.getElementById("btn-start").classList.add("bg-amber-500", "hover:bg-amber-600");
+
+        // Create particles
+        const container = document.getElementById("particle-container");
+        const numParticles = 25;
+
+        for (let i = 0; i < numParticles; i++) {
+          const particle = new Particle(container, 800, 280);
+          particle.x = Math.random() * 800;
+          particles.push(particle);
+        }
+
+        animate();
+      }
+
+      function stopSimulation() {
+        isRunning = false;
+        document.getElementById("btn-icon").textContent = "▶";
+        document.getElementById("btn-text").textContent = "Lanjutkan Simulasi";
+        document.getElementById("btn-start").classList.add("bg-blue-600", "hover:bg-blue-700");
+        document.getElementById("btn-start").classList.remove("bg-amber-500", "hover:bg-amber-600");
+
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
+      }
+
+      function resetSimulation() {
+        stopSimulation();
+
+        // Clear all particles
+        particles.forEach((p) => p.destroy());
+        particles = [];
+
+        document.getElementById("btn-text").textContent = "Mulai Simulasi";
+      }
+
+      function animate() {
+        if (!isRunning) return;
+
+        particles.forEach((particle) => particle.update());
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      // Element SDK Integration
+      async function onConfigChange(config) {
+        const mainTitle = config.main_title || defaultConfig.main_title;
+        const guideTitle = config.guide_title || defaultConfig.guide_title;
+        const conclusionTitle = config.conclusion_title || defaultConfig.conclusion_title;
+        const bgColor = config.background_color || defaultConfig.background_color;
+        const headerColor = config.header_color || defaultConfig.header_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+        const surfaceColor = config.surface_color || defaultConfig.surface_color;
+
+        // Update text content
+        document.getElementById("main-title").textContent = mainTitle;
+        document.getElementById("guide-title").innerHTML = `<span class="bg-blue-100 p-2 rounded-lg">📖</span> ${guideTitle}`;
+        document.getElementById("conclusion-title").innerHTML = `<span class="bg-blue-100 p-2 rounded-lg">📝</span> ${conclusionTitle}`;
+
+        // Update colors
+        document.body.style.background = `linear-gradient(to bottom right, ${bgColor}, white, ${bgColor})`;
+        document.querySelector("header").style.background = `linear-gradient(to right, ${headerColor}, ${accentColor})`;
+
+        // Update tab active color
+        const tabs = document.querySelectorAll(".tab-active");
+        tabs.forEach((tab) => {
+          tab.style.borderBottomColor = headerColor;
+          tab.style.color = headerColor;
+        });
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              },
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              },
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              },
+            },
+            {
+              get: () => config.header_color || defaultConfig.header_color,
+              set: (value) => {
+                config.header_color = value;
+                window.elementSdk.setConfig({ header_color: value });
+              },
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || "Source Sans 3",
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            },
+          },
+          fontSizeable: {
+            get: () => config.font_size || 16,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            },
+          },
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["guide_title", config.guide_title || defaultConfig.guide_title],
+          ["conclusion_title", config.conclusion_title || defaultConfig.conclusion_title],
+        ]);
+      }
+
+      // Initialize SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9b612db4654b4acd',t:'MTc2NzA5Mzk0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

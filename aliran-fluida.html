@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluida Dinamis - Media Pembelajaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Arial", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #7dd3fc 100%);
+        min-height: 100vh; /* FULL layar */
+        width: 100%;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      .button-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .button-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+      }
+
+      .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        animation: float 15s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-120px) translateX(60px);
+          opacity: 0.8;
+        }
+      }
+
+      .water-particle {
+        width: 16px;
+        height: 16px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        animation: flowParticle 2s linear infinite;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      }
+
+      .water-particle:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .water-particle:nth-child(3) {
+        animation-delay: 0.8s;
+      }
+      .water-particle:nth-child(4) {
+        animation-delay: 1.2s;
+      }
+      .water-particle:nth-child(5) {
+        animation-delay: 1.6s;
+      }
+
+      @keyframes flowParticle {
+        0% {
+          transform: translateX(-100vw);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100vw);
+          opacity: 0;
+        }
+      }
+
+      .cont-particle1,
+      .cont-particle2 {
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        position: absolute;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+      }
+
+      .cont-particle1 {
+        animation: contFlow1 3s linear infinite;
+      }
+
+      .cont-particle1:nth-child(2) {
+        animation-delay: 1s;
+      }
+      .cont-particle1:nth-child(3) {
+        animation-delay: 2s;
+      }
+
+      @keyframes contFlow1 {
+        0% {
+          transform: translateX(-200px);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(200px);
+          opacity: 0;
+        }
+      }
+
+      .cont-particle2 {
+        animation: contFlow2 1.5s linear infinite;
+      }
+
+      .cont-particle2:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .cont-particle2:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      @keyframes contFlow2 {
+        0% {
+          transform: translateX(-150px);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(150px);
+          opacity: 0;
+        }
+      }
+
+      .factor-particle {
+        width: 18px;
+        height: 18px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 50%;
+        animation: factorFlow 2.5s linear infinite;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+      }
+
+      .factor-particle:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .factor-particle:nth-child(3) {
+        animation-delay: 1.2s;
+      }
+      .factor-particle:nth-child(4) {
+        animation-delay: 1.8s;
+      }
+
+      @keyframes factorFlow {
+        0% {
+          transform: translateX(-100vw);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100vw);
+          opacity: 0;
+        }
+      }
+
+      .debit-particle {
+        width: 14px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        animation: debitFlow 3s linear infinite;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+      }
+
+      .debit-particle:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .debit-particle:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .debit-particle:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+      .debit-particle:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      .debit-particle:nth-child(6) {
+        animation-delay: 1.5s;
+      }
+      .debit-particle:nth-child(7) {
+        animation-delay: 1.8s;
+      }
+      .debit-particle:nth-child(8) {
+        animation-delay: 2.1s;
+      }
+      .debit-particle:nth-child(9) {
+        animation-delay: 2.4s;
+      }
+      .debit-particle:nth-child(10) {
+        animation-delay: 2.7s;
+      }
+
+      @keyframes debitFlow {
+        0% {
+          transform: translateX(-200px);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fillContainer {
+        0% {
+          height: 0%;
+        }
+        100% {
+          height: 100%;
+        }
+      }
+
+      .water-fill {
+        animation: fillContainer 2s ease-out forwards;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+
+      .pulse-anim {
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes moveParticle {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 105%;
+        }
+      }
+
+      .moving-particle {
+        animation: moveParticle 2s linear infinite;
+      }
+
+      @keyframes airflowUpper {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 105%;
+        }
+      }
+
+      @keyframes airflowLower {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 105%;
+        }
+      }
+
+      .airflow-particle-upper {
+        animation: airflowUpper 2s linear infinite;
+      }
+
+      .airflow-particle-lower {
+        animation: airflowLower 2.5s linear infinite;
+      }
+
+      @keyframes venturiFlow1 {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes venturiFlow2 {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes venturiFlow3 {
+        0% {
+          left: -5%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      .venturi-particle-1 {
+        animation: venturiFlow1 3s linear infinite;
+      }
+
+      .venturi-particle-2 {
+        animation: venturiFlow2 1.5s linear infinite;
+      }
+
+      .venturi-particle-3 {
+        animation: venturiFlow3 3s linear infinite;
+      }
+    </style>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      @keyframes flowSmooth {
+        0% {
+          transform: translateX(-20px);
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(20px);
+          opacity: 0.3;
+        }
+      }
+
+      @keyframes flowTurbulent {
+        0% {
+          transform: translate(-15px, 0) rotate(0deg);
+          opacity: 0.3;
+        }
+        25% {
+          transform: translate(-5px, 5px) rotate(10deg);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translate(5px, -3px) rotate(-5deg);
+          opacity: 1;
+        }
+        75% {
+          transform: translate(10px, 4px) rotate(8deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translate(20px, 0) rotate(0deg);
+          opacity: 0.3;
+        }
+      }
+
+      .flow-smooth {
+        animation: flowSmooth 3s ease-in-out infinite;
+      }
+
+      .flow-turbulent {
+        animation: flowTurbulent 2.5s ease-in-out infinite;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      .card-shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+    <style>
+      view-transition {
+        navigation: auto;
+      }
+    </style>
+
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 hidden w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center z-50">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script>
+      function renderAliranFluida() {
+        return `
+        <div class="gradient-bg min-h-screen p-8">
+          <div class="top-10 left-10 pb-6">
+            <a href="fluida-dinamis.html"
+            class="inline-flex items-center gap-3 px-6 py-3 rounded-full
+                    bg-blue-500 text-white font-semibold shadow-lg
+                    hover:bg-blue-600 hover:scale-105
+                    transition-all duration-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+
+                <span>Kembali</span>
+            </a>
+            </div>
+          
+          <h2 class="text-4xl font-bold mb-6 text-blue-600">💧 Aliran Fluida</h2>
+          
+          <div class="flex flex-wrap gap-3 mb-8">
+            <button onclick="changeSection('jenis')" class="px-6 py-3 rounded-xl font-bold transition-all ${currentSection === "jenis" ? "bg-blue-600 text-white shadow-lg" : "bg-white text-blue-600 hover:bg-blue-100"}">
+              1. Jenis Aliran
+            </button>
+            <button onclick="changeSection('kecepatan')" class="px-6 py-3 rounded-xl font-bold transition-all ${currentSection === "kecepatan" ? "bg-blue-600 text-white shadow-lg" : "bg-white text-blue-600 hover:bg-blue-100"}">
+              2. Kecepatan Fluida
+            </button>
+            <button onclick="changeSection('debit')" class="px-6 py-3 rounded-xl font-bold transition-all ${currentSection === "debit" ? "bg-blue-600 text-white shadow-lg" : "bg-white text-blue-600 hover:bg-blue-100"}">
+              3. Debit
+            </button>
+            <button onclick="changeSection('kontinuitas')" class="px-6 py-3 rounded-xl font-bold transition-all ${currentSection === "kontinuitas" ? "bg-blue-600 text-white shadow-lg" : "bg-white text-blue-600 hover:bg-blue-100"}">
+              4. Kontinuitas
+            </button>
+            <button onclick="changeSection('faktor')" class="px-6 py-3 rounded-xl font-bold transition-all ${currentSection === "faktor" ? "bg-blue-600 text-white shadow-lg" : "bg-white text-blue-600 hover:bg-blue-100"}">
+              5. Faktor Pengaruh
+            </button>
+          </div>
+          
+          <div id="section-content">
+            ${renderSection()}
+          </div>
+        </div>
+      `;
+      }
+
+      function changeSection(section) {
+        currentSection = section;
+        render();
+      }
+
+      function renderSection() {
+        switch (currentSection) {
+          case "jenis":
+            return renderJenisAliran();
+          case "kecepatan":
+            return renderKecepatanFluida();
+          case "debit":
+            return renderDebit();
+          case "kontinuitas":
+            return renderKontinuitas();
+          case "faktor":
+            return renderFaktor();
+          default:
+            return renderJenisAliran();
+        }
+      }
+
+      function renderJenisAliran() {
+        return `
+        <div class="bg-white border-l-4 border-blue-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">💧 Fluida Ideal</h3>
+          <div class="relative w-full max-w-3xl mx-auto mb-6 aspect-video rounded-xl overflow-hidden shadow-lg">
+            <iframe 
+              class="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/Lon6Up4juH8"
+              title="Video Fluida Ideal"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        <div class="rounded-xl p-6 border-l-4 mt-4 border-blue-400 bg-blue-50">
+          <h3 class="font-bold text-lg mb-3">💡 Kenyataan di Dunia Nyata</h3>
+          <p class="leading-relaxed mb-4"><strong>Di dunia nyata, fluida ideal tidak benar-benar ada.</strong> Semua fluida yang kita temui dalam kehidupan sehari-hari (air, udara, minyak, dll.) memiliki viskositas dan mengalami gesekan internal.</p>
+          <p class="leading-relaxed">Namun, asumsi fluida ideal <strong>sangat berguna</strong> karena memungkinkan kita menggunakan rumus-rumus fluida dinamis, seperti <em>persamaan kontinuitas</em> dan <em>persamaan Bernoulli</em>, untuk menjelaskan berbagai fenomena dengan cukup akurat terutama ketika pengaruh viskositas relatif kecil.</p>
+        </div>
+          <p class="text-lg text-gray-800 leading-relaxed mb-4 text-blue-900 mt-3">Fluida ideal adalah model fluida yang digunakan untuk mempermudah analisis gerak fluida. Model ini membantu kita memahami prinsip dasar aliran fluida sebelum mempelajari kondisi yang lebih kompleks.</p>
+          <div class="rounded-xl p-6 border-l-4 bg-blue-50 border-blue-400 text-blue-800">
+          <h3 class="font-semibold mb-4 text-lg">Dalam fluida ideal, diasumsikan bahwa fluida:</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3"><span class="text-2xl">✨</span>
+            <div>
+            <p class="font-semibold">Tidak memiliki viskositas</p>
+            <p class="text-sm opacity-80">(tidak ada gesekan internal)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-2xl">🔒</span>
+            <div>
+            <p class="font-semibold">Tidak termampatkan</p>
+            <p class="text-sm opacity-80">(massa jenis konstan)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-2xl">➡️</span>
+            <div>
+            <p class="font-semibold">Mengalir secara teratur</p>
+            <p class="text-sm opacity-80">(aliran laminar)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-2xl">⚡</span>
+            <div>
+            <p class="font-semibold">Tidak mengalami kehilangan energi</p>
+            <p class="text-sm opacity-80">(energi mekanik konstan)</p>
+            </div>
+          </div>
+          </div>
+        </div>
+              <h3 class="font-semibold mb-4 text-lg text-center mt-4">Perbandingan: Fluida Ideal vs Fluida Nyata</h3>
+              <div class="grid md:grid-cols-2 gap-8"><!-- Fluida Ideal -->
+          <div class="rounded-xl p-6 border-2 border-blue-400">
+          <div class="text-center mb-4">
+            <h3 class="font-bold text-xl mb-2">Fluida Ideal</h3>
+            <p class="text-sm opacity-75">Model Teoretis</p>
+          </div><!-- Ilustrasi Fluida Ideal -->
+          <div class="rounded-lg p-6 mb-4" style="min-height: 200px; position: relative; overflow: hidden;">
+            <svg class="w-full h-full" viewbox="0 0 300 180" style="position: absolute; top: 0; left: 0;"><!-- Garis alir lurus --> <line x1="20" y1="60" x2="280" y2="60" stroke="#0284c7" stroke-width="2" opacity="0.3" /> <line x1="20" y1="90" x2="280" y2="90" stroke="#0284c7" stroke-width="2" opacity="0.3" /> <line x1="20" y1="120" x2="280" y2="120" stroke="#0284c7" stroke-width="2" opacity="0.3" /> <!-- Partikel mengalir halus --> <circle cx="80" cy="60" r="6" fill="#0284c7" class="flow-smooth" /> <circle cx="80" cy="90" r="6" fill="#0284c7" class="flow-smooth" style="animation-delay: 0.5s" /> <circle cx="80" cy="120" r="6" fill="#0284c7" class="flow-smooth" style="animation-delay: 1s" /> <circle cx="150" cy="60" r="6" fill="#06b6d4" class="flow-smooth" style="animation-delay: 0.3s" /> <circle cx="150" cy="90" r="6" fill="#06b6d4" class="flow-smooth" style="animation-delay: 0.8s" /> <circle cx="150" cy="120" r="6" fill="#06b6d4" class="flow-smooth" style="animation-delay: 1.3s" /> <!-- Panah arah --> <path d="M 260 90 L 275 90 L 270 85 M 275 90 L 270 95" stroke="#0284c7" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2"><span class="mt-1">✅</span> <span>Aliran halus dan teratur</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">✅</span> <span>Garis alir lurus dan sejajar</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">✅</span> <span>Tidak ada pusaran atau turbulensi</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">✅</span> <span>Energi mekanik terjaga</span></li>
+          </ul>
+          </div><!-- Fluida Nyata -->
+          <div class="rounded-xl p-6 border-2 border-red-400">
+          <div class="text-center mb-4">
+            <h3 class="font-bold text-xl mb-2">Fluida Nyata</h3>
+            <p class="text-sm opacity-75">Kondisi Sebenarnya</p>
+          </div><!-- Ilustrasi Fluida Nyata -->
+          <div class="rounded-lg p-6 mb-4" style="min-height: 200px; position: relative; overflow: hidden;">
+            <svg class="w-full h-full" viewbox="0 0 300 180" style="position: absolute; top: 0; left: 0;"><!-- Garis alir bergelombang --> <path d="M 20 60 Q 80 55, 150 60 T 280 55" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.3" /> <path d="M 20 90 Q 70 95, 140 88 T 280 92" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.3" /> <path d="M 20 120 Q 90 115, 160 122 T 280 118" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.3" /> <!-- Partikel dengan gerakan tidak teratur --> <circle cx="80" cy="60" r="5" fill="#dc2626" class="flow-turbulent" /> <circle cx="80" cy="95" r="5" fill="#dc2626" class="flow-turbulent" style="animation-delay: 0.4s" /> <circle cx="80" cy="118" r="5" fill="#dc2626" class="flow-turbulent" style="animation-delay: 0.8s" /> <circle cx="150" cy="58" r="5" fill="#ef4444" class="flow-turbulent" style="animation-delay: 0.6s" /> <circle cx="150" cy="88" r="5" fill="#ef4444" class="flow-turbulent" style="animation-delay: 1s" /> <circle cx="150" cy="122" r="5" fill="#ef4444" class="flow-turbulent" style="animation-delay: 0.2s" /> <!-- Pusaran kecil --> <circle cx="200" cy="75" r="15" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.4" /> <circle cx="200" cy="75" r="10" stroke="#dc2626" stroke-width="1.5" fill="none" opacity="0.3" /> <circle cx="230" cy="110" r="12" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.4" /> <circle cx="230" cy="110" r="7" stroke="#dc2626" stroke-width="1.5" fill="none" opacity="0.3" />
+            </svg>
+          </div>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2"><span class="mt-1">⚠️</span> <span>Ada gesekan antar lapisan fluida</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">⚠️</span> <span>Terjadi pusaran dan turbulensi</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">⚠️</span> <span>Garis alir tidak sempurna lurus</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1">⚠️</span> <span>Ada kehilangan energi akibat gesekan</span></li>
+          </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-6 border-2 border-amber-400 bg-yellow-100 mt-4">
+          <div class="flex-1">
+            <h3 class="font-bold text-xl mb-3">Penting!</h3>
+            <div class="space-y-3">
+            <p class="leading-relaxed"><strong>Rumus-rumus fluida dinamis</strong> yang dipelajari pada materi ini berlaku dengan <strong>asumsi fluida ideal</strong>.</p>
+            <p class="leading-relaxed">Pada fluida nyata, hasil perhitungan merupakan <strong>pendekatan yang cukup baik</strong> selama pengaruh gesekan (viskositas) kecil dan dapat diabaikan.</p>
+            <div class="rounded-lg p-4 mt-4 bg-sky-600 bg-opacity-20">
+              <p class="text-sm font-medium">📌 Contoh: Air yang mengalir dalam pipa dengan kecepatan tinggi dapat didekati sebagai fluida ideal karena efek viskositasnya relatif kecil.</p>
+            </div>
+            </div>
+          </div>
+          </div>
+        </div>
+        </div>
+
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-6 text-blue-600">📚 Materi: Jenis Aliran Fluida</h3>
+          
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">Dalam dinamika fluida, terdapat dua jenis aliran utama yang sangat berbeda karakteristiknya: aliran laminar dan aliran turbulen. Pemahaman tentang jenis aliran ini sangat penting dalam berbagai aplikasi teknik, mulai dari desain pipa, sistem ventilasi, hingga aerodinamika kendaraan.</p>
+          
+          <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg mb-8 border-l-4 border-green-500">
+            <h4 class="text-2xl font-bold mb-4 text-green-600">1. Aliran Laminar (Streamline Flow)</h4>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">Aliran laminar adalah aliran fluida yang teratur dan berlapis-lapis. Dalam aliran ini, setiap partikel fluida bergerak sepanjang lintasan yang halus dan tidak saling bersilangan. Bayangkan seperti lalu lintas yang tertib di jalan tol - setiap kendaraan bergerak di jalurnya sendiri tanpa berpindah jalur atau bersinggungan dengan kendaraan lain.</p>
+            
+            <div class="bg-white p-6 rounded-lg mb-6 shadow-md">
+              <p class="font-bold text-green-600 mb-4 text-lg">Visualisasi Aliran Laminar:</p>
+              <div class="relative bg-gradient-to-r from-blue-200 to-blue-300 rounded-lg" style="height: 180px; overflow: hidden;">
+                <svg width="100%" height="100%" style="position: absolute; top: 0; left: 0;">
+                  <defs>
+                    <marker id="arrowgreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                      <path d="M0,0 L0,6 L9,3 z" fill="#22C55E" />
+                    </marker>
+                  </defs>
+                  <line x1="0" y1="60" x2="95%" y2="60" stroke="#22C55E" stroke-width="3" marker-end="url(#arrowgreen)">
+                    <animate attributeName="x2" from="0" to="95%" dur="2s" repeatCount="indefinite" />
+                  </line>
+                  <line x1="0" y1="90" x2="95%" y2="90" stroke="#22C55E" stroke-width="3" marker-end="url(#arrowgreen)">
+                    <animate attributeName="x2" from="0" to="95%" dur="2s" repeatCount="indefinite" />
+                  </line>
+                  <line x1="0" y1="120" x2="95%" y2="120" stroke="#22C55E" stroke-width="3" marker-end="url(#arrowgreen)">
+                    <animate attributeName="x2" from="0" to="95%" dur="2s" repeatCount="indefinite" />
+                  </line>
+                  <line x1="0" y1="150" x2="95%" y2="150" stroke="#22C55E" stroke-width="3" marker-end="url(#arrowgreen)">
+                    <animate attributeName="x2" from="0" to="95%" dur="2s" repeatCount="indefinite" />
+                  </line>
+                </svg>
+                <div class="absolute bottom-2 right-4 bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm">
+                  Lapisan bergerak sejajar ✓
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-green-50 p-5 rounded-lg mb-4">
+              <p class="font-bold text-green-700 mb-3 text-lg">Ciri-ciri Aliran Laminar:</p>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start">
+                  <span class="text-green-600 font-bold mr-3">✓</span>
+                  <span><strong>Aliran teratur dan stabil:</strong> Partikel fluida bergerak dalam lintasan yang halus dan dapat diprediksi</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-green-600 font-bold mr-3">✓</span>
+                  <span><strong>Lapisan-lapisan sejajar:</strong> Fluida mengalir dalam lapisan-lapisan yang tidak saling bercampur</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-green-600 font-bold mr-3">✓</span>
+                  <span><strong>Tidak ada pencampuran makroskopis:</strong> Transfer momentum hanya terjadi secara molekuler</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-green-600 font-bold mr-3">✓</span>
+                  <span><strong>Kecepatan relatif rendah:</strong> Terjadi pada bilangan Reynolds rendah (Re < 2000)</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-green-600 font-bold mr-3">✓</span>
+                  <span><strong>Kehilangan energi minimal:</strong> Gesekan antar lapisan rendah</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-white p-5 rounded-lg border-2 border-green-300">
+              <p class="font-bold text-green-700 mb-3">Contoh Aliran Laminar dalam Kehidupan:</p>
+              <ul class="space-y-2 text-gray-700">
+                <li>🩸 Aliran darah dalam pembuluh kapiler</li>
+                <li>🍯 Madu yang dituangkan dari botol</li>
+                <li>🚰 Air dari keran yang dibuka sedikit</li>
+                <li>🧪 Aliran dalam pipet laboratorium</li>
+                <li>💉 Cairan dalam jarum suntik</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-red-50 to-red-100 p-6 rounded-lg border-l-4 border-red-500">
+            <h4 class="text-2xl font-bold mb-4 text-red-600">2. Aliran Turbulen (Turbulent Flow)</h4>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">Aliran turbulen adalah aliran fluida yang kacau dan tidak teratur. Partikel fluida bergerak secara acak dengan membentuk pusaran-pusaran (vortex) dan eddies. Bayangkan seperti lalu lintas yang macet dan semrawut - kendaraan bergerak tidak teratur, saling berpindah jalur, bahkan ada yang berputar-putar.</p>
+            
+            <div class="bg-white p-6 rounded-lg mb-6 shadow-md">
+              <p class="font-bold text-red-600 mb-4 text-lg">Visualisasi Aliran Turbulen:</p>
+              <div class="relative bg-gradient-to-r from-red-200 to-red-300 rounded-lg" style="height: 180px; overflow: hidden;">
+                <svg width="100%" height="100%" style="position: absolute; top: 0; left: 0;">
+                  <defs>
+                    <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                      <path d="M0,0 L0,6 L9,3 z" fill="#EF4444" />
+                    </marker>
+                  </defs>
+                  <path d="M0,60 Q50,40 100,60 T200,60 T300,60 T400,60 T500,60 T600,60" stroke="#EF4444" stroke-width="3" fill="none" marker-end="url(#arrowred)">
+                    <animate attributeName="d" 
+                             values="M0,60 Q50,40 100,60 T200,60 T300,60 T400,60 T500,60 T600,60;
+                                     M0,60 Q50,80 100,60 T200,60 T300,60 T400,60 T500,60 T600,60;
+                                     M0,60 Q50,40 100,60 T200,60 T300,60 T400,60 T500,60 T600,60"
+                             dur="2s" repeatCount="indefinite" />
+                  </path>
+                  <path d="M0,100 Q40,120 80,100 T160,100 T240,100 T320,100 T400,100 T480,100" stroke="#EF4444" stroke-width="3" fill="none" marker-end="url(#arrowred)">
+                    <animate attributeName="d" 
+                             values="M0,100 Q40,120 80,100 T160,100 T240,100 T320,100 T400,100 T480,100;
+                                     M0,100 Q40,80 80,100 T160,100 T240,100 T320,100 T400,100 T480,100;
+                                     M0,100 Q40,120 80,100 T160,100 T240,100 T320,100 T400,100 T480,100"
+                             dur="1.5s" repeatCount="indefinite" />
+                  </path>
+                  <circle cx="150" cy="90" r="15" stroke="#DC2626" stroke-width="2" fill="none">
+                    <animateTransform attributeName="transform" type="rotate" from="0 150 90" to="360 150 90" dur="3s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle cx="350" cy="130" r="20" stroke="#DC2626" stroke-width="2" fill="none">
+                    <animateTransform attributeName="transform" type="rotate" from="0 350 130" to="-360 350 130" dur="2.5s" repeatCount="indefinite"/>
+                  </circle>
+                </svg>
+                <div class="absolute bottom-2 right-4 bg-red-600 text-white px-4 py-2 rounded-lg font-bold text-sm">
+                  Pusaran & Kacau ⚠️
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-red-50 p-5 rounded-lg mb-4">
+              <p class="font-bold text-red-700 mb-3 text-lg">Ciri-ciri Aliran Turbulen:</p>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start">
+                  <span class="text-red-600 font-bold mr-3">⚠</span>
+                  <span><strong>Aliran kacau dan tidak teratur:</strong> Partikel bergerak secara acak dan sulit diprediksi</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-red-600 font-bold mr-3">⚠</span>
+                  <span><strong>Terbentuk pusaran (vortex):</strong> Energi kinetik sebagian berubah menjadi pusaran rotasi</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-red-600 font-bold mr-3">⚠</span>
+                  <span><strong>Pencampuran intensif:</strong> Lapisan-lapisan fluida saling bercampur dengan kuat</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-red-600 font-bold mr-3">⚠</span>
+                  <span><strong>Kecepatan tinggi:</strong> Terjadi pada bilangan Reynolds tinggi (Re > 4000)</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-red-600 font-bold mr-3">     </span>
+                  <span><strong>Kehilangan energi besar:</strong> Banyak energi hilang karena gesekan dan pusaran</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-white p-5 rounded-lg border-2 border-red-300">
+              <p class="font-bold text-red-700 mb-3">Contoh Aliran Turbulen dalam Kehidupan:</p>
+              <ul class="space-y-2 text-gray-700">
+                <li>🌊 Air terjun atau sungai deras</li>
+                <li>🚰 Air dari keran yang dibuka penuh</li>
+                <li>🌪️ Angin topan atau tornado</li>
+                <li>✈️ Aliran udara di belakang pesawat</li>
+                <li>     Aliran udara di sekitar mobil yang melaju cepat</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-yellow-600">🔬 Penurunan Rumus: Bilangan Reynolds</h3>
+          <div class="bg-white p-6 rounded-lg space-y-4 text-gray-700">
+            <p class="text-lg leading-relaxed mb-4">Bilangan Reynolds (Re) adalah bilangan tanpa dimensi yang digunakan untuk memprediksi jenis aliran fluida. Bilangan ini dinamai sesuai Osborne Reynolds yang mempelajari transisi aliran pada tahun 1883.</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <p class="font-bold text-blue-600 mb-2">Konsep Dasar:</p>
+              <p class="leading-relaxed">Bilangan Reynolds merepresentasikan perbandingan antara gaya inersial (kecenderungan fluida untuk mempertahankan gerakannya) dengan gaya viskos (gaya gesekan internal fluida).</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg">
+              <p class="font-bold text-green-600 mb-2">Langkah 1: Definisi Gaya Inersial</p>
+              <p class="leading-relaxed">Gaya inersial sebanding dengan: ρ × v² × L²</p>
+              <p class="text-sm mt-1">di mana ρ = massa jenis, v = kecepatan, L = panjang karakteristik</p>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg">
+              <p class="font-bold text-purple-600 mb-2">Langkah 2: Definisi Gaya Viskos</p>
+              <p class="leading-relaxed">Gaya viskos sebanding dengan: η × v × L</p>
+              <p class="text-sm mt-1">di mana η = viskositas dinamik</p>
+            </div>
+
+            <div class="bg-orange-50 p-4 rounded-lg">
+              <p class="font-bold text-orange-600 mb-2">Langkah 3: Perbandingan Gaya</p>
+              <p class="leading-relaxed">Re = Gaya Inersial / Gaya Viskos</p>
+              <p class="leading-relaxed">Re = (ρ × v² × L²) / (η × v × L)</p>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <p class="font-bold text-red-600 mb-2">Langkah 4: Penyederhanaan</p>
+              <p class="leading-relaxed">Re = (ρ × v × L) / η</p>
+              <p class="text-sm mt-1">Untuk aliran dalam pipa, L = D (diameter pipa)</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-6 rounded-lg mt-4">
+              <p class="font-bold text-center text-lg mb-3">Rumus Akhir Bilangan Reynolds:</p>
+              <p class="text-3xl font-bold text-center text-green-700">Re = (ρ × v × D) / η</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h4 class="text-2xl font-bold mb-4 text-blue-600">📐 Rumus Bilangan Reynolds & Kriteria Aliran</h4>
+          <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-lg text-center mb-6">
+            <div class="text-4xl font-bold mb-4 text-blue-700">Re = (ρ × v × D) / η</div>
+            <div class="text-gray-700 text-left mt-6 space-y-2">
+              <p><strong>Re</strong> = Bilangan Reynolds (tanpa satuan)</p>
+              <p><strong>ρ</strong> = massa jenis fluida (kg/m³)</p>
+              <p><strong>v</strong> = kecepatan aliran rata-rata (m/s)</p>
+              <p><strong>D</strong> = diameter pipa atau panjang karakteristik (m)</p>
+              <p><strong>η</strong> = viskositas dinamik (Pa·s atau N·s/m²)</p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-lg border-2 border-green-400">
+              <h5 class="font-bold text-green-700 text-xl mb-3 text-center">ALIRAN LAMINAR</h5>
+              <div class="text-center mb-3">
+                <p class="text-3xl font-bold text-green-600">Re < 2000</p>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li>✓ Aliran teratur</li>
+                <li>✓ Lapisan sejajar</li>
+                <li>✓ Kecepatan rendah</li>
+                <li>✓ Efisien & stabil</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-6 rounded-lg border-2 border-yellow-400">
+              <h5 class="font-bold text-yellow-700 text-xl mb-3 text-center">TRANSISI</h5>
+              <div class="text-center mb-3">
+                <p class="text-2xl font-bold text-yellow-600">2000 < Re < 4000</p>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li>⚡ Tidak stabil</li>
+                <li>⚡ Berganti-ganti</li>
+                <li>⚡ Sensitif gangguan</li>
+                <li>⚡ Sulit diprediksi</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gradient-to-br from-red-100 to-red-200 p-6 rounded-lg border-2 border-red-400">
+              <h5 class="font-bold text-red-700 text-xl mb-3 text-center">ALIRAN TURBULEN</h5>
+              <div class="text-center mb-3">
+                <p class="text-3xl font-bold text-red-600">Re > 4000</p>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li>⚠ Aliran kacau</li>
+                <li>⚠ Banyak pusaran</li>
+                <li>⚠ Kecepatan tinggi</li>
+                <li>⚠ Boros energi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl">
+          <h4 class="text-xl font-bold mb-4 text-blue-600">📝 Contoh Soal</h4>
+          <div class="bg-blue-50 p-6 rounded-lg">
+            <p class="mb-4 text-gray-700 leading-relaxed"><strong>Soal:</strong> Air dengan massa jenis 1000 kg/m³ dan viskositas 0,001 Pa·s mengalir dalam pipa berdiameter 2 cm dengan kecepatan 0,5 m/s. Tentukan jenis aliran yang terjadi!</p>
+            
+            <p class="mb-2 text-gray-700 mt-4"><strong>Penyelesaian:</strong></p>
+            <div class="bg-white p-4 rounded-lg my-3">
+              <p class="text-gray-700">Diketahui:</p>
+              <p class="text-gray-700">ρ = 1000 kg/m³</p>
+              <p class="text-gray-700">v = 0,5 m/s</p>
+              <p class="text-gray-700">D = 2 cm = 0,02 m</p>
+              <p class="text-gray-700">η = 0,001 Pa·s</p>
+              
+              <p class="text-gray-700 mt-4">Ditanya: Jenis aliran?</p>
+              
+              <p class="text-gray-700 mt-4">Jawab:</p>
+              <p class="text-gray-700">Re = (ρ × v × D) / η</p>
+              <p class="text-gray-700">Re = (1000 × 0,5 × 0,02) / 0,001</p>
+              <p class="text-gray-700">Re = 10 / 0,001</p>
+              <p class="font-bold text-green-600 text-xl mt-2">Re = 10.000</p>
+            </div>
+            
+            <div class="mt-4 p-4 bg-red-50 rounded-lg border-2 border-red-300">
+              <p class="font-bold text-red-600 mb-2">Kesimpulan:</p>
+              <p class="text-gray-700 leading-relaxed">Karena Re = 10.000 > 4000, maka aliran yang terjadi adalah <strong class="text-red-600">ALIRAN TURBULEN</strong>. Aliran ini akan bergejolak dengan banyak pusaran dan pencampuran intensif.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="flex justify-center mt-6">
+          <button
+            onclick="changeSection('kecepatan'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Next
+          </button>
+        </div>      `;
+      }
+
+      function renderKecepatanFluida() {
+        return `
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">🔍 Stimulus</h3>
+            <div class="relative w-full max-w-3xl mx-auto mb-6 aspect-video rounded-xl overflow-hidden shadow-lg">
+            <iframe 
+              class="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/Lon6Up4juH8"
+              title="Video Fluida Ideal"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Pernahkah kamu memperhatikan saat mencuci kendaraan menggunakan selang air? Ketika ujung selang dibiarkan terbuka lebar, air mengalir dengan tenang dan tidak terlalu jauh jangkauannya. Namun, coba tekan sebagian ujung selang dengan ibu jari - tiba-tiba air menyembur dengan deras dan mampu menjangkau jarak yang jauh, bahkan bisa membersihkan kotoran yang membandel!</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white rounded-lg p-6 shadow-lg">
+              <h4 class="font-bold text-blue-600 mb-4 text-center">🚿 Selang Terbuka Lebar</h4>
+              <div class="relative bg-gradient-to-b from-blue-100 to-blue-300 rounded-lg overflow-hidden" style="height: 200px;">
+                <div class="absolute inset-0 flex flex-col justify-center items-end pr-8">
+                  <!-- Selang besar -->
+                  <div class="relative" style="width: 120px; height: 60px;">
+                    <div class="absolute right-0 bg-gray-600 rounded-l-lg" style="width: 80px; height: 60px; border-right: 4px solid #455A64;"></div>
+                    <!-- Air keluar lambat -->
+                    <svg class="absolute" style="left: 80px; top: 10px;" width="100" height="40">
+                      <path d="M 0 5 Q 20 3, 40 5 T 80 5" stroke="#2196F3" stroke-width="3" fill="none" opacity="0.7">
+                        <animate attributeName="d" 
+                                 values="M 0 5 Q 20 3, 40 5 T 80 5;
+                                         M 0 5 Q 20 7, 40 5 T 80 5;
+                                         M 0 5 Q 20 3, 40 5 T 80 5"
+                                 dur="2s" repeatCount="indefinite"/>
+                      </path>
+                      <path d="M 0 20 Q 20 18, 40 20 T 80 20" stroke="#2196F3" stroke-width="3" fill="none" opacity="0.7">
+                        <animate attributeName="d" 
+                                 values="M 0 20 Q 20 18, 40 20 T 80 20;
+                                         M 0 20 Q 20 22, 40 20 T 80 20;
+                                         M 0 20 Q 20 18, 40 20 T 80 20"
+                                 dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                      </path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="absolute bottom-4 left-0 right-0 text-center">
+                  <div class="bg-blue-600 text-white px-4 py-2 rounded-lg inline-block font-bold">
+                    Kecepatan: RENDAH ⬇️
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-3 text-center">Luas penampang besar → Air mengalir lambat</p>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-lg">
+              <h4 class="font-bold text-red-600 mb-4 text-center">💦 Selang Ditekan (Dipersempit)</h4>
+              <div class="relative bg-gradient-to-b from-red-100 to-red-300 rounded-lg overflow-hidden" style="height: 200px;">
+                <div class="absolute inset-0 flex flex-col justify-center items-end pr-8">
+                  <!-- Selang kecil -->
+                  <div class="relative" style="width: 160px; height: 24px;">
+                    <div class="absolute right-0 bg-gray-600 rounded-l-lg" style="width: 80px; height: 24px; border-right: 4px solid #455A64;"></div>
+                    <!-- Air keluar cepat -->
+                    <svg class="absolute" style="left: 80px; top: 0px;" width="140" height="24">
+                      <line x1="0" y1="8" x2="130" y2="8" stroke="#F44336" stroke-width="4" opacity="0.8">
+                        <animate attributeName="x2" from="0" to="130" dur="0.6s" repeatCount="indefinite"/>
+                      </line>
+                      <line x1="0" y1="16" x2="130" y2="16" stroke="#F44336" stroke-width="4" opacity="0.8">
+                        <animate attributeName="x2" from="0" to="130" dur="0.6s" repeatCount="indefinite" begin="0.2s"/>
+                      </line>
+                    </svg>
+                  </div>
+                </div>
+                <div class="absolute bottom-4 left-0 right-0 text-center">
+                  <div class="bg-red-600 text-white px-4 py-2 rounded-lg inline-block font-bold">
+                    Kecepatan: TINGGI ⬆️
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-3 text-center">Luas penampang kecil → Air menyembur cepat</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+            <p class="text-lg text-gray-800 leading-relaxed">🤔 <strong>Pertanyaan:</strong> Mengapa air yang melalui lubang kecil bisa mengalir lebih cepat? Apakah ada hubungan matematis antara luas penampang dengan kecepatan aliran? Mari kita pelajari konsep <strong>kecepatan fluida</strong> untuk menjawab pertanyaan ini!</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-6 text-blue-600">📚 Materi: Kecepatan Fluida</h3>
+          
+          <div class="bg-blue-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-blue-600">Pengertian Kecepatan Fluida</h4>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">
+              <strong>Kecepatan fluida</strong> adalah besaran vektor yang menyatakan laju perpindahan partikel fluida dari satu titik ke titik lain dalam satuan waktu tertentu. Dalam konteks aliran fluida, kecepatan menunjukkan seberapa cepat fluida bergerak melewati suatu penampang atau titik tertentu dalam sistem aliran.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+              Kecepatan fluida sangat penting dalam berbagai aplikasi praktis, mulai dari desain sistem perpipaan, pengukuran debit air, hingga aerodinamika pesawat terbang. Pemahaman tentang kecepatan fluida membantu kita mengoptimalkan sistem transportasi fluida agar lebih efisien dan efektif.
+            </p>
+          </div>
+
+          <div class="bg-green-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-green-600">Karakteristik Kecepatan Fluida</h4>
+            <p class="text-gray-700 leading-relaxed mb-3">
+              Dalam aliran fluida, kecepatan tidak selalu seragam di seluruh bagian. Terdapat beberapa karakteristik penting yang perlu dipahami:
+            </p>
+            <div class="space-y-4 ml-4">
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Profil Kecepatan dalam Pipa</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Dalam aliran pipa, kecepatan fluida tidak sama di setiap titik. Fluida yang bersentuhan dengan dinding pipa memiliki kecepatan nol (kondisi no-slip), sedangkan fluida di tengah pipa memiliki kecepatan maksimum. Distribusi kecepatan ini membentuk profil parabolik untuk aliran laminar.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Kecepatan Rata-rata</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Dalam perhitungan praktis, kita sering menggunakan kecepatan rata-rata yang didefinisikan sebagai rata-rata kecepatan di seluruh penampang pipa. Kecepatan rata-rata ini yang umumnya digunakan dalam persamaan kontinuitas dan Bernoulli.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Pengaruh Viskositas</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Viskositas (kekentalan) fluida mempengaruhi distribusi kecepatan. Fluida dengan viskositas tinggi (seperti madu) memiliki profil kecepatan yang lebih datar, sedangkan fluida dengan viskositas rendah (seperti air) memiliki gradien kecepatan yang lebih tajam di dekat dinding.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-yellow-600">🔬 Penurunan Rumus Kecepatan Fluida</h3>
+          <div class="bg-white p-6 rounded-lg space-y-4 text-gray-700">
+            <p class="text-lg leading-relaxed mb-4">Kecepatan fluida dapat diturunkan dari definisi dasar kecepatan dalam kinematika. Mari kita lihat penurunan rumusnya secara sistematis:</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <p class="font-bold text-blue-600 mb-2">Definisi Kecepatan:</p>
+              <p class="leading-relaxed">Kecepatan adalah laju perubahan posisi terhadap waktu. Dalam konteks fluida, kita mempertimbangkan perpindahan partikel fluida dari satu titik ke titik lain.</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg">
+              <p class="font-bold text-green-600 mb-2">Langkah 1: Perpindahan Partikel Fluida</p>
+              <p class="leading-relaxed">Misalkan partikel fluida berpindah sejauh Δs dalam selang waktu Δt. Perpindahan ini merepresentasikan jarak yang ditempuh oleh partikel fluida sepanjang garis alir (streamline).</p>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg">
+              <p class="font-bold text-purple-600 mb-2">Langkah 2: Kecepatan Rata-rata</p>
+              <p class="leading-relaxed">Kecepatan rata-rata didefinisikan sebagai:</p>
+              <p class="text-center font-mono mt-2">v<span class="text-xs">rata-rata</span> = Δs / Δt</p>
+            </div>
+
+            <div class="bg-orange-50 p-4 rounded-lg">
+              <p class="font-bold text-orange-600 mb-2">Langkah 3: Kecepatan Sesaat</p>
+              <p class="leading-relaxed">Untuk mendapatkan kecepatan sesaat (instantaneous velocity), kita ambil limit ketika Δt mendekati nol:</p>
+              <p class="text-xl text-center mt-6 flex justify-center items-center gap-2">
+                v =
+                <span class="flex flex-col items-center leading-none">
+                  <span class="text-lg">lim</span>
+                  <span class="text-sm">Δt → 0</span>
+                </span>
+                <span class="text-xl">Δs / Δt</span>
+                =
+                <span class="text-xl">ds / dt</span>
+              </p>
+              <p class="mt-2 leading-relaxed">Dalam notasi diferensial, kecepatan sesaat adalah turunan pertama dari posisi terhadap waktu.</p>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <p class="font-bold text-red-600 mb-2">Langkah 4: Kecepatan dalam Bentuk Sederhana</p>
+              <p class="leading-relaxed">Untuk perhitungan praktis dengan perpindahan konstan, rumus disederhanakan menjadi:</p>
+              <p class="text-center font-mono mt-2">v = s / t</p>
+              <p class="mt-2 text-sm">di mana s adalah jarak tempuh dan t adalah waktu tempuh</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-6 rounded-lg mt-4">
+              <p class="font-bold text-center text-lg mb-3">Rumus Kecepatan Fluida:</p>
+              <p class="text-3xl font-bold text-center text-green-700 mb-3">v = s / t</p>
+              <div class="text-gray-700 space-y-1">
+                <p><strong>v</strong> = kecepatan fluida (m/s)</p>
+                <p><strong>s</strong> = jarak perpindahan fluida (m)</p>
+                <p><strong>t</strong> = waktu tempuh (s)</p>
+              </div>
+            </div>
+
+            <div class="bg-cyan-50 p-4 rounded-lg mt-4">
+              <p class="font-bold text-cyan-600 mb-2">Hubungan dengan Debit:</p>
+              <p class="leading-relaxed">Kecepatan fluida juga dapat dihitung dari debit aliran (Q) dan luas penampang (A):</p>
+              <p class="text-center font-mono mt-2">v = Q / A</p>
+              <p class="mt-2 leading-relaxed">Rumus ini sangat berguna dalam aplikasi praktis seperti mengukur kecepatan aliran air dalam pipa jika debit dan diameter pipa diketahui.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h4 class="text-2xl font-bold mb-4 text-blue-600">📐 Rumus Kecepatan Fluida</h4>
+          <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-lg text-center mb-6">
+            <div class="text-4xl font-bold mb-4 text-blue-700">v = s / t</div>
+            <div class="text-left text-gray-700 space-y-2 max-w-md mx-auto">
+              <p><strong>v</strong> = kecepatan fluida (m/s)</p>
+              <p><strong>s</strong> = perpindahan atau jarak tempuh (m)</p>
+              <p><strong>t</strong> = waktu tempuh (s)</p>
+            </div>
+            <div class="mt-6 pt-6 border-t-2 border-blue-300">
+              <p class="text-lg font-bold mb-2">Rumus Alternatif (dari debit):</p>
+              <div class="text-3xl font-bold text-blue-700">v = Q / A</div>
+              <div class="text-left text-gray-700 space-y-2 max-w-md mx-auto mt-4">
+                <p><strong>Q</strong> = debit aliran (m³/s)</p>
+                <p><strong>A</strong> = luas penampang (m²)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-center text-purple-600">🎮 Simulasi Interaktif: Kecepatan Fluida</h3>
+          <div class="flex justify-center mt-6">
+            <a href="simulasi-kecepatan-fluida.html" window.scrollTo({ top: 0, behavior: 'smooth' });"
+              class="px-6 py-3 rounded-xl font-bold transition-all 
+                    bg-white text-blue-600 hover:bg-blue-100 
+                    shadow-md hover:shadow-lg active:scale-95">
+              Simulasi Kontinuitas
+            </a>
+          </div> 
+        </div>
+
+        <div class="bg-orange-100 border-l-4 border-orange-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-orange-600">📋 Contoh Kasus</h3>
+          <p class="text-lg text-gray-800 mb-4"><strong>Kasus:</strong> Seorang pemadam kebakaran menggunakan selang dengan diameter 10 cm yang dihubungkan ke hidran. Untuk meningkatkan jangkauan semprotan air, mereka memasang nozzle (penyemprot) di ujung selang dengan diameter 3 cm. Mengapa dengan nozzle yang lebih kecil, air bisa menyembur lebih jauh dan lebih kencang?</p>
+          
+          <div class="bg-white p-6 rounded-lg">
+            <p class="text-gray-700 leading-relaxed mb-4"><strong>Analisis:</strong></p>
+            <p class="text-gray-700 leading-relaxed mb-3">Fenomena ini dapat dijelaskan melalui prinsip kecepatan fluida dan persamaan kontinuitas. Mari kita analisis secara sistematis:</p>
+            
+            <p class="text-gray-700 leading-relaxed mb-3"><strong>1. Kondisi Awal (Selang tanpa nozzle):</strong><br>
+            Diameter selang = 10 cm, sehingga luas penampang A₁ = π(5 cm)² = 78.5 cm². Misalkan air mengalir dengan kecepatan v₁ = 4 m/s. Dengan luas yang besar, air keluar dengan kecepatan sedang dan jangkauan terbatas.</p>
+            
+            <p class="text-gray-700 leading-relaxed mb-3"><strong>2. Setelah Dipasang Nozzle:</strong><br>
+            Diameter nozzle = 3 cm, sehingga luas penampang A₂ = π(1.5 cm)² = 7.07 cm². Luas penampang nozzle jauh lebih kecil (sekitar 1/11 dari luas selang). Berdasarkan persamaan kontinuitas (A₁v₁ = A₂v₂), jika luas mengecil, maka kecepatan harus meningkat untuk menjaga debit aliran tetap sama.</p>
+            
+            <p class="text-gray-700 leading-relaxed mb-3"><strong>3. Perhitungan Kecepatan di Nozzle:</strong><br>
+            Menggunakan A₁v₁ = A₂v₂:<br>
+            78.5 × 4 = 7.07 × v₂<br>
+            v₂ = 314/7.07 ≈ 44.4 m/s</p>
+            
+            <p class="text-gray-700 leading-relaxed mb-3"><strong>4. Mengapa Air Menyembur Lebih Jauh?</strong><br>
+            Dengan kecepatan yang meningkat drastis dari 4 m/s menjadi 44.4 m/s (lebih dari 11 kali lipat!), air memiliki energi kinetik yang jauh lebih besar. Energi kinetik yang tinggi memungkinkan air untuk melawan hambatan udara dan gravitasi lebih baik, sehingga dapat menjangkau jarak yang lebih jauh. Selain itu, kecepatan tinggi juga memberikan tekanan dinamis yang lebih besar, sehingga semprotan air lebih kuat dan efektif untuk memadamkan api.</p>
+            
+            <p class="text-gray-700 leading-relaxed"><strong>Kesimpulan:</strong><br>
+            Pemasangan nozzle mengubah energi tekanan menjadi energi kinetik dengan cara mempersempit luas penampang. Prinsip ini tidak hanya digunakan pada pemadam kebakaran, tetapi juga pada jet washer, penyemprot pestisida, dan bahkan pada roket yang menggunakan nozzle untuk mempercepat gas pembakaran agar menghasilkan gaya dorong yang besar.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-6">
+          <button
+            onclick="changeSection('debit'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Next
+          </button>
+        </div>  
+      `;
+      }
+
+      function renderDebit() {
+        return `
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">🔍 Stimulus</h3>
+          <div class="relative w-full max-w-3xl mx-auto mb-6 aspect-video rounded-xl overflow-hidden shadow-lg">
+            <iframe 
+              class="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/n7e6RWKNACQ"
+              title="Video Fluida Ideal"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Bayangkan kamu sedang mengisi bak mandi menggunakan keran air. Kamu ingin tahu berapa lama waktu yang dibutuhkan untuk mengisi bak mandi tersebut hingga penuh. Untuk menjawab pertanyaan ini, kamu perlu mengetahui seberapa banyak air yang keluar dari keran setiap detiknya. Besaran inilah yang disebut dengan debit aliran.</p>
+          
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Di kehidupan sehari-hari, konsep debit sangat penting dan sering kita jumpai. Petugas PDAM harus menghitung debit air yang mengalir melalui pipa besar untuk memastikan ribuan rumah mendapat pasokan air yang cukup. Perusahaan minyak mengukur debit aliran minyak dalam pipa panjang untuk mengetahui berapa banyak minyak yang ditransportasikan per jam. Bahkan dokter perlu memahami debit aliran darah dalam tubuh manusia untuk mendiagnosis berbagai penyakit jantung dan pembuluh darah.</p>
+
+          <p class="text-lg text-gray-800 leading-relaxed mt-6">Pertanyaan pentingnya: Bagaimana cara menghitung jumlah fluida yang mengalir per satuan waktu? Apa hubungan antara debit dengan kecepatan dan luas penampang pipa?</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-6 text-blue-600">📚 Materi: Debit Aliran Fluida</h3>
+          
+          <div class="bg-blue-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-blue-600">Pengertian Debit Aliran</h4>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">
+              <strong>Debit aliran</strong> (dilambangkan dengan Q) adalah besaran yang menyatakan volume fluida yang mengalir melalui suatu penampang tertentu dalam satu satuan waktu. Debit merupakan besaran skalar yang menunjukkan laju aliran volume fluida. Dalam kehidupan sehari-hari, kita sering mendengar istilah seperti "debit air sungai meningkat saat musim hujan" atau "debit pompa air adalah 10 liter per menit". Semua ini merujuk pada konsep yang sama: seberapa banyak fluida yang mengalir dalam periode waktu tertentu.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+              Pemahaman tentang debit sangat penting dalam berbagai bidang. Dalam teknik sipil, engineer menghitung debit aliran sungai untuk merancang jembatan dan bendungan. Dalam kedokteran, debit aliran darah menjadi indikator penting untuk kesehatan jantung dan pembuluh darah. Dalam industri, debit aliran minyak, gas, atau bahan kimia harus dikontrol dengan ketat untuk menjaga kualitas produksi. Bahkan dalam rumah tangga, memahami debit air dari keran membantu kita mengelola penggunaan air dengan lebih efisien.
+            </p>
+          </div>
+
+          <div class="bg-green-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-green-600">Karakteristik Debit Aliran</h4>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Debit aliran memiliki beberapa karakteristik penting yang perlu dipahami untuk aplikasi praktis. Pertama, debit adalah besaran yang bergantung pada dua faktor utama: volume fluida dan waktu aliran. Semakin besar volume yang mengalir dalam waktu yang sama, semakin besar debitnya. Atau, semakin singkat waktu yang diperlukan untuk mengalirkan volume yang sama, semakin besar pula debitnya.
+            </p>
+            <div class="space-y-4 ml-4">
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Hubungan dengan Kecepatan dan Luas Penampang</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Debit juga dapat dinyatakan sebagai hasil kali antara luas penampang aliran (A) dengan kecepatan aliran rata-rata (v). Hubungan ini sangat penting karena menunjukkan bahwa untuk meningkatkan debit, kita bisa memperbesar diameter pipa (menambah luas penampang) atau meningkatkan kecepatan aliran. Misalnya, pipa dengan diameter 2 kali lebih besar akan memiliki luas penampang 4 kali lebih besar, sehingga debitnya juga 4 kali lebih besar jika kecepatan sama.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Satuan Debit</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Dalam Sistem Internasional (SI), satuan debit adalah meter kubik per detik (m³/s). Namun dalam aplikasi sehari-hari, kita sering menggunakan satuan yang lebih praktis seperti liter per detik (L/s), liter per menit (L/menit), atau bahkan meter kubik per jam (m³/jam). Untuk keran air rumah tangga, debit biasanya sekitar 0.1-0.2 L/s. Untuk sungai kecil, debitnya bisa mencapai beberapa m³/s. Sedangkan sungai besar seperti Sungai Amazon memiliki debit rata-rata sekitar 200,000 m³/s!
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Debit Konstan dalam Pipa Tertutup</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Dalam sistem pipa tertutup dengan fluida inkompresibel (seperti air), debit aliran harus konstan di setiap titik sepanjang pipa. Ini adalah konsekuensi dari persamaan kontinuitas. Jika pipa menyempit, kecepatan aliran akan meningkat untuk mempertahankan debit yang sama. Sebaliknya, jika pipa melebar, kecepatan akan menurun. Prinsip ini penting dalam desain sistem perpipaan untuk memastikan distribusi yang merata.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-purple-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-purple-600">Faktor-faktor yang Mempengaruhi Debit</h4>
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">1. Luas Penampang (A)</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Luas penampang adalah area yang dilalui oleh fluida pada suatu titik dalam sistem aliran. Hubungan antara luas penampang dengan debit adalah berbanding lurus: semakin besar luas penampang, semakin besar debit (jika kecepatan konstan). Dalam pipa silinder, luas penampang dihitung dengan rumus A = πr², di mana r adalah jari-jari pipa. Ini menjelaskan mengapa pipa dengan diameter besar dapat mengalirkan air lebih banyak. Misalnya, mengganti pipa diameter 1 inci dengan pipa diameter 2 inci akan meningkatkan debit hingga 4 kali lipat (karena luas berbanding dengan kuadrat diameter).
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">2. Kecepatan Aliran (v)</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Kecepatan aliran adalah kelajuan rata-rata partikel fluida yang melewati penampang tertentu. Debit berbanding lurus dengan kecepatan: semakin cepat fluida mengalir, semakin besar debitnya. Kecepatan aliran dipengaruhi oleh beberapa faktor seperti tekanan yang mendorong fluida, hambatan dalam pipa (gesekan), dan viskositas fluida. Pompa air bekerja dengan meningkatkan kecepatan aliran melalui peningkatan tekanan. Dalam aplikasi pemadam kebakaran, nozzle digunakan untuk meningkatkan kecepatan air dengan mempersempit penampang, meskipun ini tidak mengubah debit totalnya.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">3. Perbedaan Tekanan</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Fluida mengalir karena adanya perbedaan tekanan antara dua titik. Semakin besar perbedaan tekanan, semakin cepat fluida mengalir, dan semakin besar debitnya. Dalam sistem distribusi air, tekanan di menara air harus dijaga lebih tinggi dari tekanan di rumah-rumah agar air dapat mengalir dengan debit yang cukup. Ketika banyak orang menggunakan air secara bersamaan, tekanan turun dan debit di setiap keran berkurang. Ini menjelaskan mengapa air mengalir lebih lambat saat jam-jam sibuk.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">4. Viskositas Fluida</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Viskositas adalah ukuran kekentalan atau resistensi internal fluida terhadap aliran. Fluida dengan viskositas tinggi (seperti madu atau oli) mengalir lebih lambat dan memiliki debit lebih kecil dibandingkan fluida dengan viskositas rendah (seperti air) pada kondisi yang sama. Viskositas juga dipengaruhi oleh temperatur: saat temperatur naik, viskositas umumnya turun, sehingga fluida mengalir lebih mudah dan debitnya meningkat. Ini mengapa oli mesin harus dipanaskan sebelum diganti - agar alirannya lebih lancar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-yellow-600">🔬 Penurunan Rumus Debit</h3>
+          <div class="bg-white p-6 rounded-lg space-y-4 text-gray-700">
+            <p class="text-lg leading-relaxed mb-4">Rumus debit dapat diturunkan dari dua pendekatan: pendekatan volume-waktu dan pendekatan luas-kecepatan. Mari kita lihat kedua penurunan ini secara sistematis.</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <p class="font-bold text-blue-600 mb-3 text-lg">Pendekatan 1: Definisi dari Volume dan Waktu</p>
+              <p class="leading-relaxed mb-2">Debit didefinisikan sebagai volume fluida yang mengalir per satuan waktu. Ini adalah definisi paling mendasar dari debit aliran.</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg">
+              <p class="font-bold text-green-600 mb-2">Langkah 1: Konsep Dasar</p>
+              <p class="leading-relaxed">Jika dalam waktu Δt terdapat volume fluida ΔV yang mengalir melalui suatu penampang, maka debit rata-rata adalah perbandingan volume terhadap waktu.</p>
+              <p class="text-center font-mono mt-2">Q<span class="text-xs">rata-rata</span> = ΔV / Δt</p>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg">
+              <p class="font-bold text-purple-600 mb-2">Langkah 2: Debit Sesaat</p>
+              <p class="leading-relaxed">Untuk mendapatkan debit sesaat (instantaneous discharge), kita ambil limit ketika interval waktu mendekati nol:</p>
+              <p class="text-xl text-center mt-6 flex justify-center items-center gap-2">
+                Q =
+                <span class="flex flex-col items-center leading-none">
+                  <span class="text-lg">lim</span>
+                  <span class="text-sm">Δt → 0</span>
+                </span>
+                <span class="inline-flex flex-col items-center leading-tight mx-1">
+                  <span class="border-b border-black px-1">ΔV</span>
+                  <span class="px-1">Δt</span>
+                </span>
+                =
+                <span class="inline-flex flex-col items-center leading-tight mx-1">
+                  <span class="border-b border-black px-1">dV</span>
+                  <span class="px-1">dt</span>
+                </span>
+              </p>
+              <p class="mt-2 leading-relaxed text-sm">Dalam notasi kalkulus, debit adalah turunan pertama volume terhadap waktu.</p>
+            </div>
+
+            <div class="bg-orange-50 p-4 rounded-lg">
+              <p class="font-bold text-orange-600 mb-2">Langkah 3: Bentuk Sederhana untuk Aliran Steady</p>
+              <p class="leading-relaxed">Untuk aliran yang steady (tunak) di mana debit konstan, rumus dapat disederhanakan menjadi:</p>
+              <p class="text-center font-mono mt-2 text-xl">Q = V / t</p>
+              <p class="mt-2 text-sm">di mana V adalah total volume dan t adalah total waktu</p>
+            </div>
+
+            <div class="bg-cyan-50 p-4 rounded-lg mt-4">
+              <p class="font-bold text-cyan-600 mb-3 text-lg">Pendekatan 2: Dari Luas Penampang dan Kecepatan</p>
+              <p class="leading-relaxed mb-2">Pendekatan kedua menghubungkan debit dengan geometri aliran (luas penampang) dan kinematika aliran (kecepatan).</p>
+            </div>
+
+            <div class="bg-indigo-50 p-4 rounded-lg">
+              <p class="font-bold text-indigo-600 mb-2">Langkah 1: Tinjau Elemen Fluida</p>
+              <p class="leading-relaxed">Misalkan fluida mengalir melalui pipa dengan luas penampang A dan kecepatan rata-rata v. Dalam waktu Δt, fluida bergerak sejauh Δs = v·Δt</p>
+            </div>
+
+            <div class="bg-pink-50 p-4 rounded-lg">
+              <p class="font-bold text-pink-600 mb-2">Langkah 2: Hitung Volume yang Mengalir</p>
+              <p class="leading-relaxed">Volume fluida yang melewati penampang A dalam waktu Δt adalah:</p>
+              <p class="text-center font-mono mt-2">ΔV = A × Δs = A × (v·Δt)</p>
+              <p class="mt-2 leading-relaxed text-sm">Volume berbentuk silinder dengan luas alas A dan tinggi v·Δt</p>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <p class="font-bold text-red-600 mb-2">Langkah 3: Substitusi ke Definisi Debit</p>
+              <p class="leading-relaxed">Debit adalah volume per satuan waktu:</p>
+              <p class="text-center font-mono mt-2">Q = ΔV / Δt = (A × v·Δt) / Δt</p>
+              <p class="text-center font-mono mt-2">Q = A × v</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-6 rounded-lg mt-4">
+              <p class="font-bold text-center text-lg mb-3">Rumus Debit (Dua Bentuk Ekuivalen):</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg">
+                  <p class="text-center text-sm text-gray-600 mb-2">Bentuk 1: Volume-Waktu</p>
+                  <p class="text-3xl font-bold text-center text-green-700">Q = V / t</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                  <p class="text-center text-sm text-gray-600 mb-2">Bentuk 2: Luas-Kecepatan</p>
+                  <p class="text-3xl font-bold text-center text-blue-700">Q = A × v</p>
+                </div>
+              </div>
+              <div class="text-gray-700 mt-4 space-y-1 bg-white p-4 rounded-lg">
+                <p><strong>Q</strong> = debit aliran (m³/s atau L/s)</p>
+                <p><strong>V</strong> = volume fluida (m³ atau L)</p>
+                <p><strong>t</strong> = waktu (s)</p>
+                <p><strong>A</strong> = luas penampang (m² atau cm²)</p>
+                <p><strong>v</strong> = kecepatan aliran (m/s)</p>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+              <p class="font-bold text-yellow-700 mb-2">Hubungan Kedua Bentuk:</p>
+              <p class="leading-relaxed">Kedua rumus ini ekuivalen dan dapat digunakan bergantian. Jika kita mengetahui volume dan waktu, gunakan Q = V/t. Jika kita mengetahui geometri pipa dan kecepatan aliran, gunakan Q = A×v. Dalam banyak kasus praktis, kita dapat mengukur salah satu set variabel dan menghitung yang lain menggunakan hubungan Q = V/t = A×v.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h4 class="text-2xl font-bold mb-4 text-blue-600">📐 Rumus Debit</h4>
+          <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-lg text-center mb-6">
+            <div class="text-4xl font-bold mb-4 text-blue-700">Q = V / t = A × v</div>
+            <div class="text-left text-gray-700 space-y-2 max-w-md mx-auto">
+              <p><strong>Q</strong> = debit aliran (m³/s atau liter/detik)</p>
+              <p><strong>V</strong> = volume fluida (m³ atau liter)</p>
+              <p><strong>t</strong> = waktu (sekon)</p>
+              <p><strong>A</strong> = luas penampang (m² atau cm²)</p>
+              <p><strong>v</strong> = kecepatan aliran (m/s)</p>
+            </div>
+            <div class="mt-6 bg-white p-4 rounded-lg">
+              <p class="text-sm text-gray-600 mb-2">Untuk pipa silinder:</p>
+              <p class="text-lg font-mono text-gray-800">A = πr² atau A = π(d/2)²</p>
+              <p class="text-sm text-gray-600 mt-1">r = jari-jari, d = diameter</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-green-100 to-teal-100 rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-center text-green-600">🎮 Simulasi Debit Aliran</h3>
+
+          <div class="flex justify-center mt-6">
+            <a href="simulasi-debit.html" window.scrollTo({ top: 0, behavior: 'smooth' });"
+              class="px-6 py-3 rounded-xl font-bold transition-all 
+                    bg-white text-blue-600 hover:bg-blue-100 
+                    shadow-md hover:shadow-lg active:scale-95">
+              Simulasi Kontinuitas
+            </a>
+          </div> 
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl">
+          <h4 class="text-xl font-bold mb-3 text-blue-600">📝 Contoh Soal</h4>
+          <div class="bg-blue-50 p-6 rounded-lg">
+            <p class="mb-3 text-gray-700"><strong>Soal:</strong> Air mengalir melalui pipa dengan luas penampang 20 cm² dengan kecepatan 3 m/s. Hitunglah debit aliran air tersebut!</p>
+            
+            <p class="mb-2 text-gray-700"><strong>Penyelesaian:</strong></p>
+            <p class="text-gray-700">Diketahui: A = 20 cm² = 0,002 m², v = 3 m/s</p>
+            <p class="text-gray-700">Ditanya: Q = ?</p>
+            <p class="mt-3 text-gray-700">Jawab:</p>
+            <p class="text-gray-700">Q = A × v = 0,002 × 3</p>
+            <p class="font-bold text-green-600 text-lg">Q = 0,006 m³/s = 6 liter/s</p>
+          </div>
+        </div>
+
+        <div class="bg-orange-100 border-l-4 border-orange-500 p-6 rounded-lg mb-8 mt-8">
+          <h3 class="text-2xl font-bold mb-4 text-orange-600">📋 Contoh Kasus</h3>
+          <p class="text-lg text-gray-800 mb-4"><strong>Kasus:</strong> Seorang petani ingin mengairi sawahnya menggunakan pompa air dari sungai. Sawah tersebut membutuhkan 3600 liter air untuk terairi dengan baik. Petani memiliki dua pilihan pompa: Pompa A dengan debit 2 liter/detik dan Pompa B dengan debit 5 liter/detik, tetapi harga sewa Pompa B lebih mahal. Pompa mana yang sebaiknya dipilih petani, dan berapa lama waktu yang dibutuhkan masing-masing pompa?</p>
+          
+          <div class="bg-white p-6 rounded-lg">
+            <p class="text-gray-700 leading-relaxed mb-4"><strong>Analisis:</strong></p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-blue-600 mb-2">Analisis Pompa A (Debit = 2 liter/detik):</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Pompa A memiliki debit yang relatif kecil yaitu 2 liter per detik. Untuk menghitung waktu yang diperlukan, kita gunakan rumus dasar debit: Q = V/t, sehingga t = V/Q.</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Waktu yang diperlukan: t = 3600 liter / 2 liter/detik = 1800 detik = 30 menit</p>
+              <p class="text-gray-700 leading-relaxed">Dengan Pompa A, petani membutuhkan waktu 30 menit untuk mengairi sawahnya. Waktu ini cukup lama, tetapi biaya sewanya lebih murah.</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-green-600 mb-2">Analisis Pompa B (Debit = 5 liter/detik):</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Pompa B memiliki debit yang lebih besar yaitu 5 liter per detik, yang berarti pompa ini dapat mengalirkan air 2.5 kali lebih cepat dibandingkan Pompa A.</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Waktu yang diperlukan: t = 3600 liter / 5 liter/detik = 720 detik = 12 menit</p>
+              <p class="text-gray-700 leading-relaxed">Dengan Pompa B, petani hanya membutuhkan waktu 12 menit untuk mengairi sawahnya. Waktu ini jauh lebih singkat, menghemat 18 menit dibandingkan Pompa A.</p>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-yellow-600 mb-2">Pertimbangan Pemilihan:</p>
+              <p class="text-gray-700 leading-relaxed mb-2"><strong>Efisiensi Waktu:</strong> Pompa B menghemat 18 menit (60% lebih cepat). Jika petani harus mengairi sawah beberapa kali sehari atau memiliki banyak lahan, penghematan waktu ini sangat signifikan.</p>
+              <p class="text-gray-700 leading-relaxed mb-2"><strong>Biaya Operasional:</strong> Pompa B lebih mahal, tetapi bekerja lebih singkat sehingga konsumsi bahan bakar atau listrik per volume air yang sama bisa lebih hemat karena efisiensi pompa yang lebih baik.</p>
+              <p class="text-gray-700 leading-relaxed"><strong>Fleksibilitas:</strong> Dengan waktu yang lebih singkat, petani memiliki lebih banyak waktu untuk kegiatan pertanian lainnya.</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-4 rounded-lg border-2 border-green-400">
+              <p class="font-bold text-green-700 mb-2 text-lg">Kesimpulan dan Rekomendasi:</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Meskipun Pompa B lebih mahal, perbedaan waktu yang sangat signifikan (18 menit lebih cepat) menjadikannya pilihan yang lebih baik untuk jangka panjang. Petani dapat mengairi sawah lebih sering dalam waktu yang sama, atau menggunakan waktu yang tersisa untuk aktivitas pertanian lainnya. </p>
+              <p class="text-gray-700 leading-relaxed">Konsep debit sangat penting dalam pengambilan keputusan seperti ini. Debit yang lebih besar (5 L/s vs 2 L/s) memberikan produktivitas yang jauh lebih tinggi. Dalam dunia pertanian modern, efisiensi waktu sering kali lebih berharga daripada biaya awal yang sedikit lebih tinggi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-6">
+          <button
+            onclick="changeSection('kontinuitas'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Next
+          </button>
+        </div>  
+      `;
+      }
+
+      function renderKontinuitas() {
+        return `
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">🔍 Stimulus</h3>
+          <div class="flex justify-center my-6">
+            <img 
+              src="img/sungai-kontinuitas.jpeg" 
+              alt="Perubahan kekentalan oli mesin"
+              class="w-full max-w-md rounded-xl shadow-lg object-contain"
+            />
+          </div>
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Pernahkah kamu mengamati sungai yang mengalir dari daerah pegunungan menuju dataran? Di bagian pegunungan di mana sungai masih sempit, air mengalir dengan sangat deras dan berbusa, bahkan bisa membawa batu-batu besar. Namun ketika sungai melebar di dataran, air yang sama mengalir dengan tenang dan perlahan, meskipun volume air yang lewat per detiknya tetap sama.</p>
+          
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Fenomena yang sama terjadi ketika kamu menyiram tanaman dengan selang. Saat ujung selang kamu biarkan terbuka lebar, air mengalir dengan tenang dan tidak terlalu jauh jangkauannya. Tetapi begitu kamu tutup sebagian ujung selang dengan ibu jari (memperkecil luas penampang), tiba-tiba air menyembur dengan kencang dan bisa menjangkau jarak yang jauh!</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white rounded-lg p-6 shadow-lg">
+              <h4 class="font-bold text-blue-600 mb-4 text-center">🏞️ Sungai Lebar (Dataran)</h4>
+              <div class="relative bg-gradient-to-b from-cyan-100 to-cyan-300 rounded-lg overflow-hidden" style="height: 200px;">
+                <div class="absolute inset-0 flex flex-col justify-center items-center">
+                  <!-- Sungai lebar -->
+                  <div class="relative w-full" style="height: 140px;">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-blue-500 opacity-80"></div>
+                    <!-- Air mengalir lambat -->
+                    <svg width="100%" height="100%" class="absolute inset-0">
+                      <defs>
+                        <marker id="arrow-slow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                          <path d="M0,0 L0,8 L8,4 z" fill="#1E40AF" />
+                        </marker>
+                      </defs>
+                      <line x1="0" y1="40" x2="90%" y2="40" stroke="#1E40AF" stroke-width="3" marker-end="url(#arrow-slow)">
+                        <animate attributeName="x2" from="0" to="90%" dur="3s" repeatCount="indefinite" />
+                      </line>
+                      <line x1="0" y1="70" x2="90%" y2="70" stroke="#1E40AF" stroke-width="3" marker-end="url(#arrow-slow)">
+                        <animate attributeName="x2" from="0" to="90%" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+                      </line>
+                      <line x1="0" y1="100" x2="90%" y2="100" stroke="#1E40AF" stroke-width="3" marker-end="url(#arrow-slow)">
+                        <animate attributeName="x2" from="0" to="90%" dur="3s" repeatCount="indefinite" begin="1s"/>
+                      </line>
+                    </svg>
+                  </div>
+                </div>
+                <div class="absolute bottom-4 left-0 right-0 text-center">
+                  <div class="bg-blue-600 text-white px-4 py-2 rounded-lg inline-block font-bold">
+                    Luas: BESAR → Kecepatan: RENDAH
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-3 text-center">Penampang lebar, air mengalir tenang</p>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-lg">
+              <h4 class="font-bold text-red-600 mb-4 text-center">⛰️ Sungai Sempit (Pegunungan)</h4>
+              <div class="relative bg-gradient-to-b from-orange-100 to-orange-300 rounded-lg overflow-hidden" style="height: 200px;">
+                <div class="absolute inset-0 flex flex-col justify-center items-center">
+                  <!-- Sungai sempit -->
+                  <div class="relative w-full" style="height: 60px;">
+                    <div class="absolute inset-0 bg-gradient-to-r from-red-400 to-red-500 opacity-80"></div>
+                    <!-- Air mengalir cepat -->
+                    <svg width="100%" height="100%" class="absolute inset-0">
+                      <defs>
+                        <marker id="arrow-fast" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                          <path d="M0,0 L0,8 L8,4 z" fill="#B91C1C" />
+                        </marker>
+                      </defs>
+                      <line x1="0" y1="30" x2="95%" y2="30" stroke="#B91C1C" stroke-width="4" marker-end="url(#arrow-fast)">
+                        <animate attributeName="x2" from="0" to="95%" dur="0.8s" repeatCount="indefinite" />
+                      </line>
+                    </svg>
+                    <!-- Percikan air -->
+                    <div class="absolute top-0 left-1/4 w-2 h-2 bg-white rounded-full animate-ping"></div>
+                    <div class="absolute top-2 right-1/3 w-2 h-2 bg-white rounded-full animate-ping" style="animation-delay: 0.3s;"></div>
+                  </div>
+                </div>
+                <div class="absolute bottom-4 left-0 right-0 text-center">
+                  <div class="bg-red-600 text-white px-4 py-2 rounded-lg inline-block font-bold">
+                    Luas: KECIL     Kecepatan: TINGGI
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-3 text-center">Penampang sempit, air mengalir deras</p>
+            </div>
+          </div>
+
+          <p class="text-lg text-gray-800 leading-relaxed mb-4 pt-8">Pada sungai lebar (dataran), garis-garis aliran berjauhan karena luas penampang besar, sehingga kecepatan aliran kecil dan air tampak mengalir tenang. Sebaliknya, pada sungai sempit (pegunungan), garis-garis aliran menjadi rapat karena luas penampang kecil, sehingga kecepatan aliran meningkat dan air mengalir deras.</p>
+
+
+          <div class="mt-6 bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+            <p class="text-lg text-gray-800 leading-relaxed">🤔 <strong>Pertanyaan Kunci:</strong> Mengapa air yang melewati bagian sempit menjadi lebih cepat? Apakah jumlah air yang mengalir berbeda? Mari kita pelajari <strong>Persamaan Kontinuitas</strong> untuk memahami fenomena ini!</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-6 text-blue-600">📚 Materi: Persamaan Kontinuitas</h3>
+          
+          <div class="bg-blue-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-blue-600">Pengertian Persamaan Kontinuitas</h4>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">
+              <strong>Persamaan Kontinuitas</strong> adalah prinsip fundamental dalam dinamika fluida yang menyatakan bahwa massa fluida yang mengalir harus kekal (konservasi massa). Untuk fluida inkompresibel - yaitu fluida yang massa jenisnya tidak berubah seperti air, minyak, dan sebagian besar cairan - prinsip konservasi massa ini dapat dinyatakan dalam bentuk yang lebih sederhana: debit aliran harus tetap konstan di setiap titik sepanjang pipa atau saluran tertutup.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">
+              Bayangkan air mengalir melalui pipa. Jika dalam satu detik ada 10 liter air yang masuk ke pipa, maka dalam detik yang sama harus ada 10 liter air yang keluar dari pipa. Air tidak bisa menghilang atau muncul tiba-tiba di tengah pipa - inilah esensi dari prinsip kontinuitas. Volume fluida yang masuk harus sama dengan volume yang keluar.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+              Persamaan kontinuitas sangat penting dalam berbagai aplikasi teknik seperti desain sistem perpipaan, analisis aliran darah dalam pembuluh, perancangan sistem irigasi, hingga pemodelan aliran sungai dan saluran air. Persamaan ini membantu engineer dan scientist memprediksi bagaimana fluida akan berperilaku ketika melewati saluran dengan ukuran yang berubah-ubah.
+            </p>
+          </div>
+
+          <div class="bg-green-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-green-600">Prinsip Dasar Kontinuitas</h4>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Prinsip kontinuitas didasarkan pada hukum kekekalan massa yang merupakan salah satu hukum paling fundamental dalam fisika. Dalam konteks aliran fluida, hukum ini menyatakan bahwa massa fluida tidak dapat diciptakan atau dimusnahkan. Untuk fluida yang mengalir dalam sistem tertutup (seperti pipa), jumlah massa yang masuk harus sama dengan jumlah massa yang keluar.
+            </p>
+            <div class="space-y-4 ml-4">
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Debit Aliran Konstan</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Debit (Q) didefinisikan sebagai volume fluida yang melewati suatu penampang per satuan waktu. Menurut persamaan kontinuitas, debit di setiap titik dalam sistem aliran tertutup harus sama. Jika Q₁ adalah debit di titik 1 dan Q₂ adalah debit di titik 2, maka Q₁ = Q₂. Ini berarti bahwa meskipun pipa menyempit atau melebar, volume air yang melewati setiap penampang per detik tetap sama.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Hubungan Terbalik Luas-Kecepatan</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Karena debit Q = A × v (luas penampang kali kecepatan), dan debit harus konstan, maka luas penampang dan kecepatan memiliki hubungan berbanding terbalik. Ketika pipa menyempit (A mengecil), kecepatan harus meningkat (v membesar) agar hasil kalinya tetap sama. Sebaliknya, ketika pipa melebar (A membesar), kecepatan harus menurun (v mengecil). Inilah mengapa air menyembur kencang dari ujung selang yang dipersempit.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Asumsi Fluida Inkompresibel</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Persamaan kontinuitas dalam bentuk A₁v₁ = A₂v₂ hanya berlaku untuk fluida inkompresibel, yaitu fluida yang massa jenisnya konstan dan tidak berubah meskipun tekanan berubah. Air, minyak, dan sebagian besar cairan adalah fluida inkompresibel. Untuk gas yang dapat dimampatkan (kompresibel), persamaan kontinuitas harus mempertimbangkan perubahan massa jenis: ρ₁A₁v₁ = ρ₂A₂v₂, di mana ρ adalah massa jenis.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800 mb-1">• Aliran Steady (Tunak)</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Persamaan kontinuitas mengasumsikan aliran steady, yaitu aliran di mana kecepatan di setiap titik tidak berubah terhadap waktu. Dalam aliran steady, fluida yang melewati suatu titik tertentu selalu memiliki kecepatan yang sama, meskipun kecepatan bisa berbeda di titik lain dalam sistem. Sebagian besar sistem perpipaan dalam kehidupan sehari-hari dapat dianggap memiliki aliran steady.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-purple-50 p-6 rounded-lg mb-6">
+            <h4 class="text-xl font-bold mb-4 text-purple-600">Aplikasi dan Konsekuensi Kontinuitas</h4>
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">1. Prediksi Kecepatan Aliran</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Persamaan kontinuitas memungkinkan kita memprediksi kecepatan aliran di satu titik jika kita mengetahui luas penampang dan kecepatan di titik lain. Ini sangat berguna dalam desain sistem perpipaan. Misalnya, jika kita ingin mengetahui kecepatan air di ujung pipa yang menyempit, kita dapat menghitungnya tanpa harus mengukur langsung, asalkan kita tahu kecepatan di bagian pipa yang lebar. Rumus v₂ = (A₁/A₂) × v₁ memberikan kita alat prediksi yang powerful.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">2. Desain Sistem Perpipaan</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Engineer menggunakan persamaan kontinuitas untuk merancang sistem perpipaan yang efisien. Dengan mengubah diameter pipa di berbagai titik, mereka dapat mengontrol kecepatan aliran. Kecepatan tinggi diinginkan untuk transportasi jarak jauh (mengurangi waktu tempuh), tetapi kecepatan rendah lebih baik di tempat distribusi akhir (mengurangi erosi dan kebisingan). Persamaan kontinuitas membantu menentukan diameter optimal di setiap bagian sistem.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">3. Pengukuran Debit</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Dengan mengukur kecepatan aliran di satu titik dan mengetahui luas penampang, kita dapat menghitung debit total menggunakan Q = A × v. Sebaliknya, jika kita mengetahui debit dan luas penampang, kita dapat menghitung kecepatan. Prinsip ini digunakan dalam berbagai alat pengukur debit seperti flow meter dan venturimeter. Kontinuitas juga memungkinkan kita mengukur debit di titik yang mudah diakses, kemudian memprediksi kondisi di titik lain yang sulit dijangkau.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">4. Analisis Aliran Sungai</p>
+                <p class="text-gray-700 leading-relaxed">
+                  Persamaan kontinuitas digunakan dalam hidrologi untuk menganalisis aliran sungai. Ketika sungai melewati daerah dengan lebar yang berbeda-beda, persamaan kontinuitas membantu memprediksi kecepatan aliran dan ketinggian air. Ini penting untuk perencanaan pengendalian banjir, desain jembatan, dan pengelolaan sumber daya air. Di bagian sungai yang sempit, air mengalir cepat dan dapat mengikis tebing. Di bagian yang lebar, air mengalir lambat dan cenderung mengendapkan sedimen.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-yellow-600">🔬 Penurunan Rumus Persamaan Kontinuitas</h3>
+          <div class="flex justify-center my-6">
+            <img 
+              src="img/pembuktian-pers-kontinuitas.png" 
+              alt="Perubahan kekentalan oli mesin"
+              class="w-full max-w-md rounded-xl shadow-lg object-contain"
+            />
+          </div>
+          <div class="bg-white p-6 rounded-lg space-y-4 text-gray-700">
+            <p class="text-lg leading-relaxed mb-4">Persamaan kontinuitas dapat diturunkan dari prinsip kekekalan massa. Mari kita buktikan melalui langkah demi langkah dengan pendekatan yang sistematis:</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <p class="font-bold text-blue-600 mb-2">Konsep Dasar: Hukum Kekekalan Massa</p>
+              <p class="leading-relaxed">Untuk sistem tertutup, massa yang masuk harus sama dengan massa yang keluar. Dalam fluida, massa = massa jenis × volume, sehingga kita perlu mempertimbangkan massa jenis (ρ), luas penampang (A), dan kecepatan (v).</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg">
+              <p class="font-bold text-green-600 mb-2">Langkah 1: Tinjau Elemen Fluida di Titik 1</p>
+              <p class="leading-relaxed mb-2">Pada titik 1, fluida memiliki:</p>
+              <ul class="list-disc ml-6 space-y-1">
+                <li>Luas penampang: A₁</li>
+                <li>Kecepatan aliran: v₁</li>
+                <li>Massa jenis: ρ₁</li>
+              </ul>
+              <p class="leading-relaxed mt-2">Dalam waktu Δt, fluida bergerak sejauh Δs₁ = v₁ × Δt</p>
+              <p class="leading-relaxed">Volume yang melewati titik 1: ΔV₁ = A₁ × v₁ × Δt</p>
+              <p class="leading-relaxed">Massa yang melewati titik 1: Δm₁ = ρ₁ × A₁ × v₁ × Δt</p>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg">
+              <p class="font-bold text-purple-600 mb-2">Langkah 2: Tinjau Elemen Fluida di Titik 2</p>
+              <p class="leading-relaxed mb-2">Pada titik 2 (di hilir), fluida memiliki:</p>
+              <ul class="list-disc ml-6 space-y-1">
+                <li>Luas penampang: A₂</li>
+                <li>Kecepatan aliran: v₂</li>
+                <li>Massa jenis: ρ₂</li>
+              </ul>
+              <p class="leading-relaxed mt-2">Dalam waktu yang sama Δt, fluida bergerak sejauh Δs₂ = v₂ × Δt</p>
+              <p class="leading-relaxed">Volume yang melewati titik 2: ΔV₂ = A₂ × v₂ × Δt</p>
+              <p class="leading-relaxed">Massa yang melewati titik 2: Δm₂ = ρ₂ × A₂ × v₂ × Δt</p>
+            </div>
+
+            <div class="bg-orange-50 p-4 rounded-lg">
+              <p class="font-bold text-orange-600 mb-2">Langkah 3: Terapkan Kekekalan Massa</p>
+              <p class="leading-relaxed">Menurut hukum kekekalan massa, massa yang masuk di titik 1 harus sama dengan massa yang keluar di titik 2 (untuk sistem tanpa kebocoran):</p>
+              <p class="text-center font-mono mt-2">Δm₁ = Δm₂</p>
+              <p class="text-center font-mono mt-1">ρ₁ × A₁ × v₁ × Δt = ρ₂ × A₂ × v₂ × Δt</p>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <p class="font-bold text-red-600 mb-2">Langkah 4: Sederhanakan Persamaan</p>
+              <p class="leading-relaxed">Bagi kedua ruas dengan Δt:</p>
+              <p class="text-center font-mono mt-2">ρ₁ × A₁ × v₁ = ρ₂ × A₂ × v₂</p>
+              <p class="leading-relaxed mt-3">Ini adalah <strong>Persamaan Kontinuitas Umum</strong> yang berlaku untuk semua fluida, termasuk gas yang kompresibel.</p>
+            </div>
+
+            <div class="bg-cyan-50 p-4 rounded-lg">
+              <p class="font-bold text-cyan-600 mb-2">Langkah 5: Kasus Khusus untuk Fluida Inkompresibel</p>
+              <p class="leading-relaxed">Untuk fluida inkompresibel (seperti air), massa jenis tidak berubah, sehingga ρ₁ =   ₂ = ρ (konstan). Kita dapat membagi kedua ruas dengan ρ:</p>
+              <p class="text-center font-mono mt-2">A₁ × v₁ = A₂ × v₂</p>
+              <p class="leading-relaxed mt-3">Ini adalah bentuk sederhana dari persamaan kontinuitas yang paling sering digunakan.</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-6 rounded-lg mt-4">
+              <p class="font-bold text-center text-lg mb-3">Persamaan Kontinuitas</p>
+              <div class="space-y-4">
+                <div class="bg-white p-4 rounded-lg">
+                  <p class="text-center text-sm text-gray-600 mb-2">Bentuk Umum (Semua Fluida):</p>
+                  <p class="text-3xl font-bold text-center text-blue-700">ρ₁A₁v₁ = ρ₂A₂v₂</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                  <p class="text-center text-sm text-gray-600 mb-2">Bentuk untuk Fluida Inkompresibel:</p>
+                  <p class="text-3xl font-bold text-center text-green-700">A₁v₁ = A₂v₂</p>
+                  <p class="text-center text-sm text-gray-600 mt-2">atau dapat ditulis: Q₁ = Q₂ (debit konstan)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+              <p class="font-bold text-yellow-700 mb-2">Interpretasi Fisika:</p>
+              <p class="leading-relaxed">Persamaan A₁v₁ = A₂v₂ memberitahu kita bahwa hasil kali luas penampang dan kecepatan selalu konstan. Ini berarti:</p>
+              <ul class="list-disc ml-6 mt-2 space-y-1">
+                <li>Jika A mengecil (pipa menyempit), v harus membesar agar A×v tetap konstan</li>
+                <li>Jika A membesar (pipa melebar), v harus mengecil agar A×v tetap konstan</li>
+                <li>Secara matematis: v₂/v₁ = A₁/A₂ (rasio kecepatan berbanding terbalik dengan rasio luas)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h4 class="text-2xl font-bold mb-4 text-blue-600">📐 Rumus Persamaan Kontinuitas</h4>
+          <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-8 rounded-lg">
+            <div class="text-center mb-6">
+              <div class="text-4xl font-bold mb-4 text-blue-700">A₁ × v₁ = A₂ × v₂</div>
+              <div class="text-sm text-gray-600 mb-4">atau dapat ditulis:</div>
+              <div class="text-3xl font-bold text-green-700">Q₁ = Q₂ = konstan</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
+              <div class="bg-white p-4 rounded-lg">
+                <p><strong>A₁, A₂</strong> = luas penampang di titik 1 dan 2 (m²)</p>
+                <p><strong>v₁, v₂</strong> = kecepatan aliran di titik 1 dan 2 (m/s)</p>
+                <p><strong>Q</strong> = debit aliran (m³/s)</p>
+                <p class="mt-2 text-sm text-gray-600">Untuk pipa silinder: A = πr² = π(d/2)²</p>
+              </div>
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold mb-2">Hubungan Penting:</p>
+                <p>• A₁v₁ = A₂v₂ (kontinuitas volume)</p>
+                <p>• Q = A × v (definisi debit)</p>
+                <p>• v₂ = (A₁/A₂) × v₁ (mencari v₂)</p>
+                <p>• A besar → v kecil</p>
+                <p>• A kecil → v besar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-center text-indigo-600">🎮 Simulasi Persamaan Kontinuitas</h3>
+          <div class="flex justify-center mt-6">
+            <a href="simulasi-kontinuitas.html" window.scrollTo({ top: 0, behavior: 'smooth' });"
+              class="px-6 py-3 rounded-xl font-bold transition-all 
+                    bg-white text-blue-600 hover:bg-blue-100 
+                    shadow-md hover:shadow-lg active:scale-95">
+              Simulasi Kontinuitas
+            </a>
+          </div>    
+          
+        </div>
+
+        <div class="bg-orange-100 border-l-4 border-orange-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-orange-600">📋 Contoh Kasus</h3>
+          <p class="text-lg text-gray-800 mb-4"><strong>Kasus:</strong> Sebuah sistem irigasi pertanian mengalirkan air dari saluran utama berdiameter 40 cm menuju saluran cabang berdiameter 10 cm. Petani mengamati bahwa air di saluran utama mengalir dengan tenang (kecepatan 2 m/s), tetapi di saluran cabang air mengalir sangat deras hingga bisa mengikis tanah. Mengapa hal ini terjadi? Berapa kecepatan air di saluran cabang?</p>
+          
+          <div class="bg-white p-6 rounded-lg">
+            <p class="text-gray-700 leading-relaxed mb-4"><strong>Analisis:</strong></p>
+            
+            <p class="text-gray-700 leading-relaxed mb-3">Fenomena ini dapat dijelaskan dengan sempurna menggunakan Persamaan Kontinuitas. Mari kita analisis langkah demi langkah:</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-blue-600 mb-2">Langkah 1: Identifikasi Data</p>
+              <p class="text-gray-700 leading-relaxed">• Saluran utama (titik 1): d₁ = 40 cm = 0,4 m, sehingga r₁ = 0,2 m</p>
+              <p class="text-gray-700 leading-relaxed">• Saluran cabang (titik 2): d₂ = 10 cm = 0,1 m, sehingga r₂ = 0,05 m</p>
+              <p class="text-gray-700 leading-relaxed">• Kecepatan di saluran utama: v₁ = 2 m/s</p>
+              <p class="text-gray-700 leading-relaxed">• Kecepatan di saluran cabang: v₂ = ?</p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-green-600 mb-2">Langkah 2: Hitung Luas Penampang</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Luas penampang lingkaran dihitung dengan rumus A = πr²</p>
+              <p class="text-gray-700 leading-relaxed">• A₁ = π × (0,2)² = π × 0,04 = 0,126 m²</p>
+              <p class="text-gray-700 leading-relaxed">• A₂ = π × (0,05)² = π × 0,0025 = 0,00785 m²</p>
+              <p class="text-gray-700 leading-relaxed mt-2">Perhatikan: A₁ ≈ 16 × A₂ (saluran utama 16 kali lebih luas!)</p>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-purple-600 mb-2">Langkah 3: Terapkan Persamaan Kontinuitas</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Persamaan kontinuitas menyatakan bahwa debit di semua titik harus sama:</p>
+              <p class="text-gray-700 font-mono text-center my-2">A₁ × v₁ = A₂ × v₂</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Substitusi nilai yang diketahui:</p>
+              <p class="text-gray-700 leading-relaxed">0,126 × 2 = 0,00785 × v₂</p>
+              <p class="text-gray-700 leading-relaxed">0,252 = 0,00785 × v₂</p>
+              <p class="text-gray-700 leading-relaxed">v₂ = 0,252 / 0,00785</p>
+              <p class="text-gray-700 font-bold text-lg text-center mt-2">v₂ = 32 m/s</p>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <p class="font-bold text-yellow-600 mb-2">Langkah 4: Interpretasi Hasil</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Kecepatan air di saluran cabang adalah 32 m/s, yang merupakan 16 kali lebih cepat dari kecepatan di saluran utama (2 m/s). Ini sangat masuk akal karena luas penampang saluran cabang adalah 1/16 dari saluran utama.</p>
+              <p class="text-gray-700 leading-relaxed">Kecepatan 32 m/s setara dengan 115,2 km/jam - ini sangat cepat! Tidak heran air bisa mengikis tanah di saluran cabang. Kecepatan setinggi ini terjadi karena volume air yang sama (debit sama) harus melewati area yang jauh lebih kecil dalam waktu yang sama.</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-teal-100 p-4 rounded-lg border-2 border-green-400">
+              <p class="font-bold text-green-700 mb-2 text-lg">Kesimpulan dan Solusi Praktis:</p>
+              <p class="text-gray-700 leading-relaxed mb-2">Kecepatan air di saluran cabang sangat tinggi (32 m/s) karena luas penampangnya jauh lebih kecil. Untuk mencegah erosi tanah, petani dapat:</p>
+              <ul class="list-disc ml-6 text-gray-700 space-y-1">
+                <li>Memperbesar diameter saluran cabang untuk mengurangi kecepatan</li>
+                <li>Melapisi saluran dengan beton atau batu untuk menahan erosi</li>
+                <li>Memasang beberapa saluran cabang paralel untuk membagi debit</li>
+                <li>Menambahkan bak peredam di persimpangan untuk mengurangi kecepatan</li>
+              </ul>
+              <p class="text-gray-700 leading-relaxed mt-2">Prinsip kontinuitas ini sangat penting dalam desain sistem irigasi, perpipaan, dan sistem distribusi fluida lainnya untuk memastikan aliran yang efisien dan aman.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl">
+          <h4 class="text-xl font-bold mb-3 text-blue-600">📝 Contoh Soal</h4>
+          <div class="bg-blue-50 p-6 rounded-lg">
+            <p class="mb-3 text-gray-700"><strong>Soal:</strong> Air mengalir dengan kecepatan 4 m/s melalui pipa berdiameter 10 cm. Jika diameter pipa mengecil menjadi 5 cm, berapakah kecepatan air?</p>
+            
+            <p class="mb-2 text-gray-700"><strong>Penyelesaian:</strong></p>
+            <p class="text-gray-700">A₁ = πr₁² = π(5)² = 78.5 cm²</p>
+            <p class="text-gray-700">A₂ = πr₂² = π(2.5)² = 19.6 cm²</p>
+            <p class="mt-3 text-gray-700">A₁ × v₁ = A₂ × v₂</p>
+            <p class="text-gray-700">78.5 × 4 = 19.6 × v₂</p>
+            <p class="font-bold text-green-600 text-lg">v₂ = 16 m/s</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-6">
+          <button
+            onclick="changeSection('faktor'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Next
+          </button>
+        </div>  
+      `;
+      }
+
+      function renderFaktor() {
+        return `
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-6 rounded-lg mb-8">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">🔍 Stimulus</h3>
+          <p class="text-lg text-gray-800 leading-relaxed mb-4">Pernahkah kamu memperhatikan perbedaan cara mengalir antara berbagai jenis cairan? Saat kamu menuangkan air dari gelas, air mengalir dengan cepat dan mudah. Namun, ketika kamu menuangkan madu atau sirup dari botol, cairan ini mengalir jauh lebih lambat, bahkan kadang perlu kamu miringkan botol lebih jauh agar cairan mau keluar. Mengapa demikian?</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <div class="bg-white rounded-lg p-4 shadow-md">
+              <div class="relative bg-gradient-to-b from-blue-100 to-blue-300 rounded-lg overflow-hidden" style="height: 180px;">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <div class="text-center mb-2">
+                    <p class="font-bold text-blue-800 mb-2">💧 Air</p>
+                  </div>
+                  <svg width="80" height="120">
+                    <rect x="30" y="0" width="20" height="30" fill="#607D8B" stroke="#455A64" stroke-width="2"/>
+                    <line x1="35" y1="30" x2="35" y2="120" stroke="#2196F3" stroke-width="4">
+                      <animate attributeName="y2" from="30" to="120" dur="0.8s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="40" y1="30" x2="40" y2="120" stroke="#2196F3" stroke-width="4">
+                      <animate attributeName="y2" from="30" to="120" dur="0.8s" repeatCount="indefinite" begin="0.2s"/>
+                    </line>
+                    <line x1="45" y1="30" x2="45" y2="120" stroke="#2196F3" stroke-width="4">
+                      <animate attributeName="y2" from="30" to="120" dur="0.8s" repeatCount="indefinite" begin="0.4s"/>
+                    </line>
+                  </svg>
+                  <p class="text-sm text-gray-700 mt-2">Viskositas Rendah<br/>Mengalir Cepat ⚡</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 shadow-md">
+              <div class="relative bg-gradient-to-b from-orange-100 to-orange-300 rounded-lg overflow-hidden" style="height: 180px;">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <div class="text-center mb-2">
+                    <p class="font-bold text-orange-800 mb-2">    Sirup</p>
+                  </div>
+                  <svg width="80" height="120">
+                    <rect x="30" y="0" width="20" height="30" fill="#607D8B" stroke="#455A64" stroke-width="2"/>
+                    <line x1="37" y1="30" x2="37" y2="120" stroke="#FF9800" stroke-width="6" opacity="0.8">
+                      <animate attributeName="y2" from="30" to="120" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="43" y1="30" x2="43" y2="120" stroke="#FF9800" stroke-width="6" opacity="0.8">
+                      <animate attributeName="y2" from="30" to="120" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                    </line>
+                  </svg>
+                  <p class="text-sm text-gray-700 mt-2">Viskositas Sedang<br/>Mengalir Sedang 🚶</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 shadow-md">
+              <div class="relative bg-gradient-to-b from-yellow-100 to-yellow-300 rounded-lg overflow-hidden" style="height: 180px;">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <div class="text-center mb-2">
+                    <p class="font-bold text-yellow-800 mb-2">🍯 Madu</p>
+                  </div>
+                  <svg width="80" height="120">
+                    <rect x="30" y="0" width="20" height="30" fill="#607D8B" stroke="#455A64" stroke-width="2"/>
+                    <line x1="40" y1="30" x2="40" y2="90" stroke="#FFC107" stroke-width="8" opacity="0.9">
+                      <animate attributeName="y2" from="30" to="90" dur="4s" repeatCount="indefinite"/>
+                    </line>
+                  </svg>
+                  <p class="text-sm text-gray-700 mt-2">Viskositas Tinggi<br/>Mengalir Lambat 🐌</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-lg text-gray-800 leading-relaxed mb-4 pt-8">Fenomena serupa juga terjadi pada oli mesin kendaraan. Ketika mesin masih dingin di pagi hari, oli terasa sangat kental dan mengalir lambat. Namun setelah mesin dipanaskan beberapa saat, oli menjadi lebih encer dan mengalir lebih lancar ke seluruh bagian mesin. Perubahan ini sangat penting untuk kinerja mesin yang optimal.</p>
+
+          <div class="flex justify-center my-6">
+            <img 
+              src="img/oli-mesin.jpeg" 
+              alt="Perubahan kekentalan oli mesin"
+              class="w-full max-w-md rounded-xl shadow-lg object-contain"
+            />
+          </div>
+
+          <div class="mt-6 bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+            <p class="text-lg text-gray-800 leading-relaxed">🤔 <strong>Pertanyaan Kunci:</strong> Mengapa cairan yang berbeda mengalir dengan kecepatan yang berbeda? Faktor-faktor apa saja yang mempengaruhi kecepatan aliran fluida? Mari kita eksplorasi berbagai faktor yang berperan dalam menentukan karakteristik aliran fluida!</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+          <h3 class="text-2xl font-bold mb-6 text-blue-600">📚 Materi: Faktor-Faktor yang Mempengaruhi Aliran Fluida</h3>
+          
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">Aliran fluida adalah fenomena kompleks yang dipengaruhi oleh berbagai faktor fisik. Pemahaman mendalam tentang faktor-faktor ini sangat penting dalam desain sistem perpipaan, pemilihan pompa, optimasi proses industri, dan berbagai aplikasi teknik lainnya. Mari kita eksplorasi setiap faktor secara detail dan bagaimana mereka berinteraksi dalam menentukan karakteristik aliran.</p>
+
+          <div class="space-y-6">
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg border-l-4 border-blue-500">
+              <h4 class="text-2xl font-bold mb-4 text-blue-600">1. Viskositas Fluida (η)</h4>
+              <div class="flex justify-center my-6">
+                <img 
+                  src="img/viskositas.jpeg" 
+                  alt="Perubahan kekentalan oli mesin"
+                  class="w-full max-w-md rounded-xl shadow-lg object-contain"
+                />
+              </div>
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Viskositas adalah ukuran resistensi internal fluida terhadap aliran atau deformasi. Secara sederhana, viskositas menggambarkan "kekentalan" fluida - seberapa sulit fluida untuk mengalir. Viskositas timbul dari gaya gesekan antarmolekular dalam fluida yang menahan pergerakan relatif antar lapisan fluida.</p>
+
+              <div class="bg-white p-4 rounded-lg mb-4">
+                <p class="font-bold text-blue-600 mb-2">Mekanisme Fisika:</p>
+                <p class="text-gray-700 leading-relaxed mb-3">Ketika fluida mengalir, lapisan-lapisan fluida bergerak dengan kecepatan yang berbeda. Lapisan yang bersentuhan dengan dinding pipa tidak bergerak (kondisi no-slip), sedangkan lapisan di tengah bergerak paling cepat. Viskositas adalah gaya yang diperlukan untuk menggeser satu lapisan fluida relatif terhadap lapisan lainnya. Semakin besar viskositas, semakin besar gaya yang diperlukan, dan semakin lambat fluida mengalir.</p>
+                
+          
+              </div>
+
+              <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                <p class="font-bold text-blue-700 mb-3">Faktor yang Mempengaruhi Viskositas:</p>
+                <div class="space-y-3 ml-4">
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Temperatur</p>
+                    <p class="text-gray-700 leading-relaxed">Untuk cairan, viskositas menurun seiring peningkatan temperatur. Pada temperatur tinggi, molekul bergerak lebih cepat dan ikatan antarmolekular melemah, sehingga fluida lebih mudah mengalir. Ini sebabnya oli mesin harus dipanaskan terlebih dahulu sebelum diganti. Untuk gas, viskositas justru meningkat dengan temperatur karena tumbukan molekular yang lebih intens.</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Tekanan</p>
+                    <p class="text-gray-700 leading-relaxed">Untuk cairan, viskositas relatif tidak terpengaruh oleh tekanan dalam rentang tekanan normal. Namun pada tekanan ekstrem tinggi, viskositas cairan dapat meningkat signifikan. Untuk gas, viskositas meningkat sedikit dengan tekanan.</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Komposisi Kimia</p>
+                    <p class="text-gray-700 leading-relaxed">Struktur molekul sangat mempengaruhi viskositas. Molekul yang lebih besar dan kompleks (seperti polimer) menghasilkan viskositas lebih tinggi. Keberadaan aditif seperti pengental atau pelarut juga dapat mengubah viskositas secara drastis.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-blue-600 mb-2">Contoh Praktis:</p>
+                <ul class="space-y-2 text-gray-700">
+                  <li>🔹 Air pada 20°C: η ≈ 0.001 Pa·s (viskositas sangat rendah, mengalir cepat)</li>
+                  <li>🔹 Oli SAE 30 pada 20°C: η ≈ 0.29 Pa·s (viskositas tinggi, mengalir lambat)</li>
+                  <li>🔹 Madu pada 20°C: η ≈ 2-10 Pa·s (viskositas sangat tinggi, mengalir sangat lambat)</li>
+                  <li>🔹 Gliserin pada 20°C: η ≈ 1.5 Pa·s (viskositas tinggi)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg border-l-4 border-green-500">
+              <h4 class="text-2xl font-bold mb-4 text-green-600">2. Luas Penampang (A) dan Diameter Pipa (D)</h4>
+              <div class="flex justify-center my-6">
+                <img 
+                  src="img/luas-penampang-diameter-pipa.jpeg" 
+                  alt="Perubahan kekentalan oli mesin"
+                  class="w-full max-w-md rounded-xl shadow-lg object-contain"
+                />
+              </div>
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Luas penampang adalah area permukaan yang tegak lurus terhadap arah aliran fluida. Untuk pipa silinder yang paling umum digunakan, luas penampang dihitung dengan A = πr² = π(D/2)², di mana D adalah diameter pipa. Diameter pipa adalah salah satu parameter desain paling penting dalam sistem perpipaan.</p>
+
+              <div class="bg-white p-4 rounded-lg mb-4">
+                <p class="font-bold text-green-600 mb-2">Pengaruh terhadap Kecepatan Aliran:</p>
+                <p class="text-gray-700 leading-relaxed mb-3">Berdasarkan persamaan kontinuitas (A₁v₁ = A₂v₂), untuk debit yang tetap, luas penampang berbanding terbalik dengan kecepatan aliran. Ketika pipa menyempit (A mengecil), kecepatan harus meningkat untuk mempertahankan debit yang sama. Sebaliknya, ketika pipa melebar (A membesar), kecepatan menurun.</p>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-lg border-l-4 border-yellow-500">
+              <h4 class="text-2xl font-bold mb-4 text-yellow-600">3. Perbedaan Tekanan (ΔP)</h4>
+              <div class="flex justify-center my-6">
+            <img 
+              src="img/perbedaan-tekanan.png" 
+              alt="Perubahan kekentalan oli mesin"
+              class="w-full max-w-md rounded-xl shadow-lg object-contain"
+            />
+          </div>
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Perbedaan tekanan (gradient tekanan) adalah driving force yang menyebabkan fluida mengalir. Fluida selalu mengalir dari daerah bertekanan tinggi ke daerah bertekanan rendah. Semakin besar perbedaan tekanan antara dua titik, semakin besar gaya yang mendorong fluida, dan semakin cepat fluida akan mengalir.</p>
+
+              <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                <p class="font-bold text-yellow-700 mb-3">Sumber Perbedaan Tekanan:</p>
+                <div class="space-y-3 ml-4">
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Pompa Mekanis</p>
+                    <p class="text-gray-700 leading-relaxed">Pompa mengubah energi mekanis (dari motor listrik atau mesin) menjadi energi tekanan fluida. Pompa menciptakan daerah bertekanan tinggi di outlet dan bertekanan rendah di inlet, mendorong fluida mengalir melalui sistem. Kapasitas pompa (head pressure) menentukan seberapa besar perbedaan tekanan yang dapat dihasilkan.</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Perbedaan Ketinggian (Tekanan Hidrostatik)</p>
+                    <p class="text-gray-700 leading-relaxed">Fluida pada ketinggian lebih tinggi memiliki energi potensial gravitasi yang lebih besar. Ketika fluida turun, energi potensial ini berubah menjadi energi tekanan dan kinetik, menyebabkan fluida mengalir. Perbedaan tekanan hidrostatik: ΔP = ρgh, di mana h adalah perbedaan ketinggian.</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-800 mb-1">• Tekanan Atmosfer</p>
+                    <p class="text-gray-700 leading-relaxed">Dalam sistem terbuka, perbedaan tekanan atmosfer dapat mendorong fluida mengalir. Contohnya pada sifon, perbedaan tekanan atmosfer di kedua ujung tabung menyebabkan fluida mengalir dari tempat tinggi ke tempat rendah.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-yellow-600 mb-2">Aplikasi dan Contoh:</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Sistem Water Tower:</strong> Menara air dibangun tinggi untuk memanfaatkan tekanan hidrostatik (P = ρgh). Ketinggian menara menentukan tekanan air di keran rumah-rumah.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Pompa Sentrifugal:</strong> Menciptakan perbedaan tekanan hingga beberapa bar, mampu mengalirkan air ke gedung bertingkat tinggi atau jarak jauh.</p>
+                <p class="text-gray-700 leading-relaxed">• <strong>Sistem Sprinkler:</strong> Memerlukan tekanan minimal (biasanya 1-2 bar) untuk menghasilkan semprotan yang efektif. Perbedaan tekanan yang cukup memastikan jangkauan semprotan optimal.</p>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-red-50 to-red-100 p-6 rounded-lg border-l-4 border-red-500">
+              <h4 class="text-2xl font-bold mb-4 text-red-600">4. Ketinggian dan Energi Potensial (h)</h4>
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Ketinggian fluida dalam medan gravitasi bumi memberikan energi potensial gravitasi pada fluida tersebut. Energi potensial per satuan volume adalah ρgh, di mana ρ adalah massa jenis, g adalah percepatan gravitasi (9.8 m/s²), dan h adalah ketinggian dari titik acuan. Perbedaan ketinggian menyebabkan perbedaan energi potensial yang dapat dikonversi menjadi energi kinetik (kecepatan) dan energi tekanan.</p>
+
+              <div class="bg-red-50 p-4 rounded-lg mb-4">
+                <p class="font-bold text-red-700 mb-2">Pengaruh dalam Sistem Perpipaan:</p>
+                <p class="text-gray-700 leading-relaxed mb-3">Dalam sistem pipa yang menghubungkan dua titik dengan ketinggian berbeda:</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Aliran Turun (Downhill Flow):</strong> Gravitasi membantu aliran. Energi potensial dikonversi menjadi energi kinetik dan tekanan, mengurangi kebutuhan energi pompa atau bahkan memungkinkan aliran gravitasi tanpa pompa.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Aliran Naik (Uphill Flow):</strong> Pompa harus bekerja melawan gravitasi. Pompa harus menyediakan energi untuk mengangkat fluida ditambah energi untuk mengatasi gesekan pipa. Head requirement pompa mencakup static head (ketinggian) dan friction head.</p>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-red-600 mb-2">Contoh Aplikasi Ketinggian:</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Air Terjun:</strong> Air jatuh dari ketinggian tinggi, energi potensial dikonversi menjadi energi kinetik dengan kecepatan sangat tinggi. Pembangkit listrik tenaga air (hydroelectric) memanfaatkan konversi energi ini.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Tangki Air Elevated:</strong> Ditempatkan di ketinggian untuk memanfaatkan tekanan gravitasi. Tekanan di outlet: P = ρgh, semakin tinggi tangki, semakin besar tekanan.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Sistem Irigasi Gravitasi:</strong> Saluran irigasi didesain dengan kemiringan agar air mengalir secara alami tanpa pompa, menghemat energi.</p>
+                <p class="text-gray-700 leading-relaxed">• <strong>Dam dan Bendungan:</strong> Air ditahan pada ketinggian tinggi untuk menyimpan energi potensial yang besar, kemudian dilepaskan melalui turbin untuk menghasilkan listrik.</p>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-lg border-l-4 border-purple-500">
+              <h4 class="text-2xl font-bold mb-4 text-purple-600">5. Temperatur (T)</h4>
+              <div class="flex justify-center my-6">
+                <img 
+                  src="img/temperatur.png" 
+                  alt="Perubahan kekentalan oli mesin"
+                  class="w-full max-w-md rounded-xl shadow-lg object-contain"
+                />
+              </div>
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Temperatur adalah ukuran energi kinetik rata-rata molekul dalam fluida. Temperatur mempengaruhi aliran fluida terutama melalui pengaruhnya terhadap viskositas dan, dalam kasus gas, terhadap massa jenis fluida. Hubungan temperatur dengan viskositas berbeda untuk cairan dan gas.</p>
+
+              <div class="bg-white p-4 rounded-lg">
+                <p class="font-bold text-purple-600 mb-2">Aplikasi Praktis Kontrol Temperatur:</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Pelumasan Mesin:</strong> Oli mesin harus dipanaskan pada suhu operasi untuk mencapai viskositas optimal - cukup encer untuk mengalir ke semua bagian, namun cukup kental untuk memberikan lapisan pelumas yang efektif.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Pipa Minyak/Oli:</strong> Dalam transportasi minyak mentah jarak jauh, pipa sering dilengkapi pemanas untuk menurunkan viskositas dan memudahkan pemompaan, mengurangi kebutuhan tekanan pompa.</p>
+                <p class="text-gray-700 leading-relaxed mb-2">• <strong>Proses Industri:</strong> Banyak proses seperti pencetakan, coating, dan mixing dilakukan pada temperatur terkontrol untuk mengoptimalkan viskositas bahan.</p>
+                <p class="text-gray-700 leading-relaxed">• <strong>Sistem HVAC:</strong> Temperatur refrigerant dikontrol ketat karena mempengaruhi viskositas dan efisiensi transfer panas dalam sistem pendingin.</p>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 p-6 rounded-lg border-l-4 border-indigo-500">
+              <h4 class="text-2xl font-bold mb-4 text-indigo-600">6. Panjang dan Geometri Saluran (L)</h4>
+              
+              <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Pengertian:</strong> Panjang saluran (L) dan kompleksitas geometri (belokan, sambungan, perubahan diameter) menentukan total hambatan yang harus diatasi fluida saat mengalir. Setiap segmen pipa, setiap belokan, dan setiap fitting memberikan kontribusi hambatan yang mengurangi tekanan sepanjang aliran.</p>
+
+            
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-8">
+        
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-green-50 p-4 rounded-lg border-2 border-green-300">
+              <p class="font-bold text-green-700 mb-3 text-center">Faktor yang Meningkatkan Aliran:</p>
+              <ul class="space-y-2 text-gray-700">
+                <li>✓ Diameter pipa lebih besar (Q ∝ R⁴)</li>
+                <li>✓ Perbedaan tekanan lebih besar (Q ∝ ΔP)</li>
+                <li>✓ Viskositas lebih rendah (Q ∝ 1/η)</li>
+                <li>✓ Pipa lebih pendek (Q ∝ 1/L)</li>
+                <li>✓ Temperatur lebih tinggi (menurunkan η)</li>
+                <li>✓ Geometri smooth (mengurangi L_equivalent)</li>
+              </ul>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg border-2 border-red-300">
+              <p class="font-bold text-red-700 mb-3 text-center">Faktor yang Mengurangi Aliran:</p>
+              <ul class="space-y-2 text-gray-700">
+                <li>✗ Diameter pipa lebih kecil</li>
+                <li>✗ Tekanan pompa lemah (ΔP kecil)</li>
+                <li>✗ Viskositas tinggi (fluida kental)</li>
+                <li>✗ Pipa terlalu panjang</li>
+                <li>✗ Banyak belokan dan fitting</li>
+                <li>✗ Temperatur rendah (meningkatkan η)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-6">
+          <a href="tekanan.html" window.scrollTo({ top: 0, behavior: 'smooth' });"
+            class="px-6 py-3 rounded-xl font-bold transition-all 
+                  bg-white text-blue-600 hover:bg-blue-100 
+                  shadow-md hover:shadow-lg active:scale-95">
+            Lanjut ke Tekanan Fluida
+          </a>
+        </div>  
+
+      `;
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9afeef52053d4acd',t:'MTc2NjA2Mzc4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+    <script>
+      let currentSection = "jenis";
+
+      function render() {
+        document.getElementById("app").innerHTML = renderAliranFluida();
+      }
+
+      function navigateTo(page) {
+        if (page === "beranda") {
+          location.reload(); // sementara
+        }
+      }
+
+      // render pertama kali
+      render();
+    </script>
+    <script>
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.remove("hidden");
+          backToTop.classList.add("flex");
+        } else {
+          backToTop.classList.remove("flex");
+          backToTop.classList.add("hidden");
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
